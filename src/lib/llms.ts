@@ -1,0 +1,89 @@
+import { faqs } from "@/lib/faqs";
+import { site } from "@/lib/site";
+
+// Plain-Markdown descriptions for AI assistants (https://llmstxt.org). Facts only: what ships today, what's planned.
+
+const summary = `Savvo is a free, open-source UPI expense tracker for Android, launching soon on the Play Store. It reads the user's bank SMS, logs every UPI payment by itself, sorts it into categories and points out spending patterns. There is no account and no server: payments are stored only on the phone. Formerly called Nazar.`;
+
+const features = `## What it does today
+
+- Logs UPI payments automatically from bank SMS (business senders only, never messages from people).
+- Tested SMS formats: HDFC Bank, SBI, ICICI Bank, Axis Bank, SBI Card and Paytm, plus a generic reader for other banks.
+- Reads payment-app alerts for small payments banks don't text about (Google Pay, PhonePe, Paytm, BHIM, Amazon Pay, CRED, MobiKwik, Freecharge, super.money, Navi and the HDFC, SBI, ICICI, Axis and Kotak bank apps). Alerts that aren't payments are dropped.
+- Asks "Did you pay with Google Pay?" when a payment app was open and nothing was logged (optional Usage access; times only, never the screen).
+- Shows a "Missing amount" card when the bank balance drops more than the logged payments explain. Never adds a payment on its own.
+- Merges the same payment arriving as an SMS and an app alert, so nothing is counted twice; self transfers are left out of totals.
+- 19 built-in categories plus custom ones; correcting a payee once teaches Savvo for good.
+- Quick add in plain words ("200 petrol" becomes ₹200 in Fuel, today) and a home-screen widget.
+- Months can start on the user's salary day; budgets, Insights and exports follow it.
+- Money in and money out, Insights by week/month/year, export to Excel or PDF.
+- "Savvo noticed" nudges, light and dark mode, a short guided tour with badges.`;
+
+const privacy = `## Privacy
+
+- No account, no sign-up, no servers. Data lives in an on-device database.
+- Android and iCloud backups are switched off for Savvo, so history is never copied off the phone silently.
+- Nothing leaves the phone unless the user exports a report.
+- Open source under the ${site.license} license: ${site.repo}`;
+
+const roadmap = `## Planned (not shipped yet)
+
+- Logging while the app is closed, with a notification per payment.
+- Play Store launch after a two-week test with friends.
+- Quick add by voice, including Hinglish ("doodh wale ko 600 diye").
+- Ask questions about spending, answered from totals and categories only.
+- iPhone support through a Shortcuts automation (iPhones don't let apps read SMS).
+- Monthly report saved automatically, and opt-in backup.`;
+
+export function llmsTxt() {
+  return `# ${site.fullName}
+
+> ${summary}
+
+Tagline: ${site.tagline}.
+
+## Links
+
+- [Website](${site.url}/): what Savvo does, how it works, privacy and FAQ
+- [How it works](${site.url}/#how): from bank SMS to a sorted payment
+- [Features](${site.url}/#features)
+- [Privacy](${site.url}/#privacy)
+- [FAQ](${site.url}/#faq)
+- [Source code](${site.repo}): Flutter app, MIT licensed
+- [Releases](${site.releases}): watch for the launch
+- [Full text for LLMs](${site.url}/llms-full.txt)
+
+## Key facts
+
+- Platform: Android (iPhone planned). Price: free. Country: India (UPI).
+- Status: launching soon on the Play Store; not available to download yet.
+- Data: stays on the phone; no account or server.
+`;
+}
+
+export function llmsFullTxt() {
+  const faq = faqs.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n");
+  return `# ${site.fullName}
+
+> ${summary}
+
+Tagline: ${site.tagline}. Website: ${site.url}/. Source: ${site.repo}
+
+## How it works
+
+1. You pay with any UPI app, card or bank app. Your bank texts you.
+2. Savvo reads the SMS: amount, who you paid, the account (masked) and whether money went out or came in.
+3. The payment is sorted into a category; tap to confirm, or correct it once and Savvo learns that payee.
+4. Savvo tells you what it noticed: spending creeping up, budgets on track, small habits that add up.
+
+${features}
+
+${privacy}
+
+${roadmap}
+
+## FAQ
+
+${faq}
+`;
+}

@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   creator: "oxvishall",
   publisher: site.name,
   category: "finance",
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", types: { "text/plain": [{ url: "/llms.txt", title: "Savvo for LLMs" }] } },
   robots: {
     index: true,
     follow: true,
