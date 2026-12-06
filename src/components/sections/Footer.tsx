@@ -29,8 +29,8 @@ const columns = [
 export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-forest text-white">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 pt-20 pb-10 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div>
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-12 px-5 pt-20 pb-10 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="col-span-2 md:col-span-1">
           <div className="flex items-center gap-3">
             <Mark size={40} variant="dark" />
             <Wordmark size={30} tone="light" />

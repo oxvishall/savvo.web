@@ -106,8 +106,8 @@ export function HeroDemo() {
 
   return (
     <div ref={ref} className="relative flex flex-col items-center">
-      <div className="relative">
-        <Phone className="origin-top scale-[.86] sm:scale-100">
+      <div className="relative h-[561px] w-[275px] sm:h-auto sm:w-auto">
+        <Phone className="absolute top-0 left-0 origin-top-left scale-[.86] sm:relative sm:scale-100">
           <AppHome spent={BASE.spent + out} today={BASE.today + out} latest={latest} freshId={last?.id} />
           <AnimatePresence>
             {current && (
@@ -144,7 +144,7 @@ export function HeroDemo() {
         </div>
       </div>
 
-      <div className="-mt-20 flex h-10 items-center sm:mt-4 xl:hidden" aria-live="polite">
+      <div className="mt-4 flex h-10 items-center xl:hidden" aria-live="polite">
         <AnimatePresence mode="wait">
           {last && (
             <motion.span

@@ -145,8 +145,8 @@ export function HowItWorks() {
               <h3 className="mt-3 text-[26px] leading-tight font-bold tracking-[-0.015em] text-forest">{s.title}</h3>
               <p className="mt-2 text-[16px] leading-relaxed text-ink2">{s.body}</p>
             </Reveal>
-            <Reveal delay={0.1} className="mt-6 flex h-[420px] justify-center overflow-hidden">
-              <Phone className="origin-top scale-[.64]">
+            <Reveal delay={0.1} className="relative mx-auto mt-6 h-[418px] w-[205px]">
+              <Phone className="absolute top-0 left-0 origin-top-left scale-[.64]">
                 <s.Screen />
               </Phone>
             </Reveal>
