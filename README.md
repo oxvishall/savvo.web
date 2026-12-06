@@ -44,6 +44,10 @@ src/
   `payment_apps.dart`.
 - **Made-up data only.** Every SMS, account number, reference and name in the mockups is invented.
 - **Mobile first.** Check every change at 360–390px wide; pinned scroll scenes are desktop-only and stack on phones.
+- **Android only, for now.** Mockups show an Android phone (`components/phone/Phone.tsx`), never an iPhone.
+- **Both themes.** Use the colour roles (`surface`, `heading`, `accent`, `line`, `btn`) so dark mode works;
+  mint panels get `on-mint`. Check every change in light and dark.
+- **Keep it plain.** No eyebrow labels, decorative blobs, gradients, grain, emoji or slogan headings.
 - **Respect reduced motion.** Smooth scroll, pinning and scrubbed effects switch off for `prefers-reduced-motion`.
 - **No trackers, no forms.** Like the app, the site collects nothing.
 
