@@ -17,7 +17,7 @@ const inView = (delay = 0) => ({
 function Alert({ app, text, tone = "forest" }: { app: string; text: string; tone?: "forest" | "blue" | "purple" }) {
   const bg = { forest: "bg-forest", blue: "bg-[#1a73e8]", purple: "bg-[#5f259f]" }[tone];
   return (
-    <div className="flex items-center gap-2.5 rounded-2xl bg-white p-3 ring-1 ring-black/5">
+    <div className="flex items-center gap-2.5 rounded-2xl bg-surface p-3 ring-1 ring-line">
       <span className={`grid size-8 shrink-0 place-items-center rounded-full text-[12px] font-bold text-white ${bg}`}>
         ₹
       </span>
@@ -33,7 +33,7 @@ function Btn({ children, primary }: { children: ReactNode; primary?: boolean }) 
   return (
     <span
       className={`grid h-10 flex-1 place-items-center rounded-full text-[13px] font-semibold ${
-        primary ? "bg-forest text-white" : "bg-ios text-ink"
+        primary ? "bg-btn text-btn-fg" : "bg-ios text-ink"
       }`}
     >
       {children}
@@ -51,10 +51,10 @@ const cards: { title: string; body: string; ui: ReactNode; tint: string }[] = [
         <motion.div {...inView(0)}>
           <Alert app="Google Pay" text="₹20 paid to Raju Tea Stall" />
         </motion.div>
-        <motion.div {...inView(0.35)} className="flex justify-center text-deep" aria-hidden>
+        <motion.div {...inView(0.35)} className="flex justify-center text-accent" aria-hidden>
           ↓
         </motion.div>
-        <motion.div {...inView(0.6)} className="flex items-center gap-3 rounded-2xl bg-white p-3">
+        <motion.div {...inView(0.6)} className="flex items-center gap-3 rounded-2xl bg-surface p-3">
           <span className="grid size-9 place-items-center rounded-[11px] bg-peach text-ink/80">
             <CategoryIcon name="chai" className="size-[18px]" />
           </span>
@@ -72,7 +72,7 @@ const cards: { title: string; body: string; ui: ReactNode; tint: string }[] = [
     body: "Some apps don't send any alert when you send money. If you allow it, Savvo sees when a payment app was open (the time only, never the screen) and simply asks. You decide; nothing is added on its own.",
     tint: "bg-sky/50",
     ui: (
-      <motion.div {...inView(0.1)} className="rounded-2xl bg-white p-4">
+      <motion.div {...inView(0.1)} className="rounded-2xl bg-surface p-4">
         <p className="text-[11px] font-semibold text-ink2">11:31 AM · 1 of 2</p>
         <p className="mt-1 text-[16px] font-bold text-ink">Did you pay with Google Pay?</p>
         <p className="mt-1 text-[12.5px] text-ink2">Nothing was logged around then.</p>
@@ -88,7 +88,7 @@ const cards: { title: string; body: string; ui: ReactNode; tint: string }[] = [
     body: "When your bank balance drops more than the logged payments explain, Home shows the gap. Add it as an expense, mark it as cash, or ignore it. Never guessed for you.",
     tint: "bg-butter/60",
     ui: (
-      <motion.div {...inView(0.1)} className="rounded-2xl bg-white p-4">
+      <motion.div {...inView(0.1)} className="rounded-2xl bg-surface p-4">
         <p className="text-[11px] font-bold tracking-wider text-[#b25000] uppercase">Missing amount</p>
         <p className="mt-1 text-[22px] font-bold text-ink">₹120</p>
         <p className="text-[12.5px] text-ink2">left HDFC ·· 4821 without a payment logged.</p>
@@ -117,7 +117,7 @@ const cards: { title: string; body: string; ui: ReactNode; tint: string }[] = [
           className="mt-3 flex items-center justify-between rounded-2xl bg-forest px-4 py-3 text-white"
         >
           <span className="text-[13.5px] font-semibold">Anita Sharma · ₹450</span>
-          <span className="rounded-full bg-mint px-2 py-0.5 text-[11px] font-bold text-forest">Logged once</span>
+          <span className="on-mint rounded-full bg-mint px-2 py-0.5 text-[11px] font-bold text-heading">Logged once</span>
         </motion.div>
       </div>
     ),
@@ -162,7 +162,7 @@ export function SmallPayments() {
     >
       <div className="mx-auto w-full max-w-6xl px-5">
         <Reveal className="max-w-2xl">
-          <h2 className="text-[36px] leading-[1.05] font-extrabold tracking-[-0.025em] text-forest sm:text-[52px]">
+          <h2 className="text-[36px] leading-[1.05] font-extrabold tracking-[-0.025em] text-heading sm:text-[52px]">
             Small payments are caught too
           </h2>
         </Reveal>
@@ -178,10 +178,10 @@ export function SmallPayments() {
             delay={i * 0.05}
             className={`flex shrink-0 flex-col justify-between gap-6 rounded-[28px] ${c.tint} p-6 sm:p-8 lg:w-[440px]`}
           >
-            <div className="rounded-3xl bg-white/60 p-4">{c.ui}</div>
+            <div className="rounded-3xl bg-surface/60 p-4">{c.ui}</div>
             <div>
-              <h3 className="text-[24px] leading-tight font-bold tracking-[-0.015em] text-forest">{c.title}</h3>
-              <p className="mt-2 text-[15.5px] leading-relaxed text-forest/75">{c.body}</p>
+              <h3 className="text-[24px] leading-tight font-bold tracking-[-0.015em] text-heading">{c.title}</h3>
+              <p className="mt-2 text-[15.5px] leading-relaxed text-heading/75">{c.body}</p>
             </div>
           </Reveal>
         ))}

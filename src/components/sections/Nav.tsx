@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { useState } from "react";
 import { Mark } from "@/components/brand/Mark";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { GitHubIcon } from "@/components/ui";
 import { site } from "@/lib/site";
 
@@ -27,13 +28,13 @@ export function Nav() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.33, 1, 0.68, 1] }}
         className={`relative mx-auto flex max-w-6xl items-center justify-between overflow-hidden rounded-full px-4 py-2.5 transition-all duration-300 sm:px-5 ${
-          scrolled || open ? "bg-white/90 shadow-sm ring-1 ring-forest/5 backdrop-blur" : ""
+          scrolled || open ? "bg-surface/90 shadow-sm ring-1 ring-line backdrop-blur" : ""
         }`}
         aria-label="Main"
       >
         <a href="#top" className="flex min-h-11 items-center gap-2" aria-label="Savvo home">
           <Mark size={30} />
-          <span className="text-[22px] font-extrabold tracking-[-0.005em] text-forest">savvo</span>
+          <span className="text-[22px] font-extrabold tracking-[-0.005em] text-heading">savvo</span>
         </a>
 
         <ul className="hidden items-center gap-1 md:flex">
@@ -41,7 +42,7 @@ export function Nav() {
             <li key={l.href}>
               <a
                 href={l.href}
-                className="rounded-full px-4 py-2 text-[15px] font-medium text-forest/75 transition-colors hover:bg-forest/5 hover:text-forest"
+                className="rounded-full px-4 py-2 text-[15px] font-medium text-heading/75 transition-colors hover:bg-line hover:text-heading"
               >
                 {l.label}
               </a>
@@ -49,19 +50,20 @@ export function Nav() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
+          <ThemeToggle />
           <a
             href={site.repo}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden min-h-11 items-center gap-2 rounded-full bg-forest px-4 text-[14px] font-semibold text-white transition-colors hover:bg-forest-2 sm:inline-flex"
+            className="hidden min-h-11 items-center gap-2 rounded-full bg-btn px-4 text-[14px] font-semibold text-btn-fg transition-colors hover:bg-btn-hover sm:inline-flex"
           >
             <GitHubIcon className="size-4" /> Star on GitHub
           </a>
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
-            className="grid size-11 place-items-center rounded-full text-forest md:hidden"
+            className="grid size-11 place-items-center rounded-full text-heading md:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -89,7 +91,7 @@ export function Nav() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.98 }}
             transition={{ duration: 0.25, ease: [0.33, 1, 0.68, 1] }}
-            className="mx-auto mt-2 max-w-6xl rounded-3xl bg-white/90 p-3 shadow-xl ring-1 ring-forest/5 backdrop-blur-xl md:hidden"
+            className="mx-auto mt-2 max-w-6xl rounded-3xl bg-surface/90 p-3 shadow-xl ring-1 ring-line backdrop-blur-xl md:hidden"
           >
             {links.map((l, i) => (
               <motion.a
@@ -99,7 +101,7 @@ export function Nav() {
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.04 * i }}
-                className="flex min-h-12 items-center rounded-2xl px-4 text-lg font-semibold text-forest active:bg-mint/40"
+                className="flex min-h-12 items-center rounded-2xl px-4 text-lg font-semibold text-heading active:bg-mint/40"
               >
                 {l.label}
               </motion.a>
@@ -108,7 +110,7 @@ export function Nav() {
               href={site.repo}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-forest text-[15px] font-semibold text-white"
+              className="mt-2 flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-btn text-[15px] font-semibold text-btn-fg"
             >
               <GitHubIcon className="size-4" /> Star on GitHub
             </a>

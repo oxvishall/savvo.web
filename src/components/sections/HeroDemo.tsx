@@ -117,7 +117,7 @@ export function HeroDemo() {
                 animate={{ y: 0, opacity: 1, scale: 1 }}
                 exit={{ y: 120, opacity: 0, scale: 0.6, filter: "blur(4px)" }}
                 transition={{ type: "spring", stiffness: 260, damping: 26 }}
-                className="absolute inset-x-2 top-10 z-40 rounded-[24px] bg-white p-3.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,.35)] ring-1 ring-black/5 backdrop-blur"
+                className="absolute inset-x-2 top-10 z-40 rounded-[24px] bg-surface p-3.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,.35)] ring-1 ring-line backdrop-blur"
               >
                 <Notification source={current.source} />
               </motion.div>
@@ -134,9 +134,9 @@ export function HeroDemo() {
                 initial={{ opacity: 0, x: 16 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -16 }}
-                className="rounded-2xl bg-white/80 px-3.5 py-2.5 text-[13px] font-semibold text-forest shadow-lg ring-1 ring-forest/5 backdrop-blur"
+                className="rounded-2xl bg-surface/80 px-3.5 py-2.5 text-[13px] font-semibold text-heading shadow-lg ring-1 ring-line backdrop-blur"
               >
-                <span className="mb-0.5 block text-[11px] font-bold tracking-wider text-deep uppercase">Logged ✓</span>
+                <span className="mb-0.5 block text-[11px] font-bold tracking-wider text-accent uppercase">Logged ✓</span>
                 {last.source.label}
               </motion.div>
             )}
@@ -152,7 +152,7 @@ export function HeroDemo() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              className="rounded-full bg-white/80 px-4 py-2 text-[13px] font-semibold text-forest shadow ring-1 ring-forest/5"
+              className="rounded-full bg-surface/80 px-4 py-2 text-[13px] font-semibold text-heading shadow ring-1 ring-line"
             >
               ✓ {last.payee} logged · {last.source.label}
             </motion.span>

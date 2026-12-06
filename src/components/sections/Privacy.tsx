@@ -87,10 +87,10 @@ export function Privacy() {
           ))}
         </div>
 
-        <Reveal className="mt-4 flex flex-col items-start justify-between gap-6 rounded-[28px] bg-mint p-6 text-forest sm:flex-row sm:items-center sm:p-8">
+        <Reveal className="mt-4 flex flex-col items-start justify-between gap-6 on-mint rounded-[28px] bg-mint p-6 text-heading sm:flex-row sm:items-center sm:p-8">
           <div>
             <h3 className="text-[24px] font-extrabold tracking-[-0.015em]">Open source</h3>
-            <p className="mt-1.5 max-w-xl text-[15.5px] text-forest/75">
+            <p className="mt-1.5 max-w-xl text-[15.5px] text-heading/75">
               Savvo is free and open source under the {site.license} license. Every rule for reading SMS is in the
               repo, with tests.
             </p>

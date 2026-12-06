@@ -37,9 +37,9 @@ type ButtonProps = {
 /** Pill link-button. Primary is forest on light backgrounds; light is white on dark ones. */
 export function Button({ href, children, variant = "primary", external, className = "" }: ButtonProps) {
   const styles = {
-    primary: "bg-forest text-white shadow-[0_10px_30px_-10px_rgba(15,61,46,.6)] hover:bg-forest-2",
-    glass: "bg-white text-forest ring-1 ring-forest/15 hover:bg-mint/30",
-    light: "bg-mint text-forest hover:bg-white",
+    primary: "bg-btn text-btn-fg shadow-[0_10px_30px_-12px_rgba(15,61,46,.5)] hover:bg-btn-hover",
+    glass: "bg-surface text-heading ring-1 ring-line hover:bg-mint/30",
+    light: "on-mint bg-mint text-heading hover:bg-white",
   }[variant];
   return (
     <motion.a

@@ -46,7 +46,7 @@ export function Hero() {
     >
       {/* Slow drifting light. */}
       <motion.div
-        className="absolute -top-40 -left-40 size-[620px] rounded-full bg-white/40 blur-2xl"
+        className="absolute -top-40 -left-40 size-[620px] rounded-full bg-surface/40 blur-2xl"
         animate={reduce ? undefined : { x: [0, 40, 0], y: [0, 30, 0] }}
         transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
         aria-hidden
@@ -64,9 +64,9 @@ export function Hero() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease }}
-            className="inline-flex items-center gap-2 rounded-full bg-white/65 py-1.5 pr-4 pl-2 text-[13px] font-semibold text-forest ring-1 ring-forest/10 backdrop-blur"
+            className="inline-flex items-center gap-2 rounded-full bg-surface/65 py-1.5 pr-4 pl-2 text-[13px] font-semibold text-heading ring-1 ring-line backdrop-blur"
           >
-            <span className="relative grid size-5 place-items-center rounded-full bg-forest text-white">
+            <span className="relative grid size-5 place-items-center rounded-full bg-btn text-btn-fg">
               <AndroidIcon className="size-3" />
             </span>
             Launching soon on Android
@@ -76,7 +76,7 @@ export function Hero() {
             </span>
           </motion.div>
 
-          <h1 className="mt-6 text-[44px] leading-[1.02] font-extrabold tracking-[-0.03em] text-forest sm:text-[64px] lg:text-[80px]">
+          <h1 className="mt-6 text-[44px] leading-[1.02] font-extrabold tracking-[-0.03em] text-heading sm:text-[64px] lg:text-[80px]">
             <Words text="Get savvy" delay={0.1} />
             <br />
             <Words text="with your money" delay={0.3} />
@@ -86,9 +86,9 @@ export function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.7, ease }}
-            className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-forest/80 sm:text-[19px] lg:mx-0"
+            className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-heading/80 sm:text-[19px] lg:mx-0"
           >
-            <strong className="font-semibold text-forest">Savvo is a UPI expense tracker that fills itself in.</strong>{" "}
+            <strong className="font-semibold text-heading">Savvo is a UPI expense tracker that fills itself in.</strong>{" "}
             It reads your bank SMS, logs every payment, sorts it into categories and tells you what it noticed. You
             just glance.
           </motion.p>
@@ -111,7 +111,7 @@ export function Hero() {
             initial="hidden"
             animate="show"
             variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 1 } } }}
-            className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[14px] font-medium text-forest/75 lg:justify-start"
+            className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[14px] font-medium text-heading/75 lg:justify-start"
           >
             {points.map((p) => (
               <motion.li
@@ -119,7 +119,7 @@ export function Hero() {
                 variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0 } }}
                 className="flex items-center gap-1.5"
               >
-                <svg viewBox="0 0 16 16" className="size-4 text-deep" fill="currentColor" aria-hidden>
+                <svg viewBox="0 0 16 16" className="size-4 text-accent" fill="currentColor" aria-hidden>
                   <path d="M6.4 11.2 3.2 8l1.1-1.1 2.1 2.1 5.3-5.3L12.8 4.8z" />
                 </svg>
                 {p}

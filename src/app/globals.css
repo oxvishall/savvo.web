@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /* Savvo palette: the same tokens as the app (lib/core/theme in savvo.app). */
 @theme {
   --color-mint: #a8e6cf;
@@ -22,6 +24,15 @@
   --color-out: #ff3b30;
   --color-in: #34c759;
 
+  /* Semantic roles that change with the theme. */
+  --color-surface: #ffffff;
+  --color-heading: #0f3d2e;
+  --color-accent: #17785a;
+  --color-line: rgb(15 61 46 / 0.1);
+  --color-btn: #0f3d2e;
+  --color-btn-fg: #ffffff;
+  --color-btn-hover: #0a2c21;
+
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 
   --ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
@@ -30,11 +41,55 @@
 
 html {
   -webkit-tap-highlight-color: transparent;
+  --mark-top: #a8e6cf;
+  --mark-bottom: #17785a;
+}
+
+/* Dark theme: same roles, darker values (set by the inline script in layout.tsx). */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #0d1412;
+  --color-surface: #151e1b;
+  --color-ios: #0a0f0d;
+  --color-track: #26302c;
+  --color-ink: #eef3f0;
+  --color-ink2: #9aa7a1;
+  --color-heading: #e8f5ee;
+  --color-accent: #86dcb8;
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-btn: #a8e6cf;
+  --color-btn-fg: #0f3d2e;
+  --color-btn-hover: #c4efdc;
+  --color-mint-soft: #10211b;
+  --color-peach: #4a3325;
+  --color-sky: #1d3447;
+  --color-sage: #24382a;
+  --color-butter: #423b1f;
+  --color-lav: #35294d;
+  --color-rose: #4a2830;
+  --mark-top: #1f5a45;
+  --mark-bottom: #a8e6cf;
+}
+
+/* Mint panels look the same in both themes, so their contents use the light roles. */
+.on-mint {
+  --color-heading: #0f3d2e;
+  --color-ink: #1c1c1e;
+  --color-ink2: #3d5a4f;
+  --color-surface: #ffffff;
+  --color-accent: #17785a;
+  --color-line: rgb(15 61 46 / 0.12);
+  --color-btn: #0f3d2e;
+  --color-btn-fg: #ffffff;
+  --color-btn-hover: #0a2c21;
+  --mark-top: #a8e6cf;
+  --mark-bottom: #17785a;
 }
 
 body {
   background: var(--color-paper);
   color: var(--color-ink);
+  transition: background-color 0.3s ease;
   overflow-x: hidden;
 }
 

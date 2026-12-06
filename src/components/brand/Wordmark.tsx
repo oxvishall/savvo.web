@@ -2,8 +2,8 @@ import { site } from "@/lib/site";
 
 /** "savvo | UPI expense tracker": the name never appears without saying what the app does. */
 export function Wordmark({ size = 26, tone = "ink" }: { size?: number; tone?: "ink" | "light" }) {
-  const name = tone === "light" ? "text-white" : "text-forest";
-  const accent = tone === "light" ? "text-mint" : "text-deep";
+  const name = tone === "light" ? "text-white" : "text-heading";
+  const accent = tone === "light" ? "text-mint" : "text-accent";
   const rule = tone === "light" ? "bg-mint/70" : "bg-deep";
   return (
     <span className="inline-flex items-center">

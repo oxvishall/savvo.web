@@ -41,9 +41,9 @@ const items: { title: string; body: string; status: Status }[] = [
 ];
 
 const chip: Record<Status, string> = {
-  "Building now": "bg-forest text-white",
-  Next: "bg-mint text-forest",
-  Later: "bg-white text-forest ring-1 ring-forest/10",
+  "Building now": "bg-btn text-btn-fg",
+  Next: "on-mint bg-mint text-heading",
+  Later: "bg-surface text-heading ring-1 ring-line",
 };
 
 export function Roadmap() {
@@ -67,7 +67,7 @@ export function Roadmap() {
     <section ref={root} className="bg-paper py-24 sm:py-32">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[1fr_1.3fr]">
         <Reveal className="lg:sticky lg:top-32 lg:self-start">
-          <h2 className="text-[36px] leading-[1.05] font-extrabold tracking-[-0.025em] text-forest sm:text-[52px]">
+          <h2 className="text-[36px] leading-[1.05] font-extrabold tracking-[-0.025em] text-heading sm:text-[52px]">
             What&apos;s next
           </h2>
           <p className="mt-4 max-w-md text-[17px] leading-relaxed text-ink2">
@@ -76,18 +76,18 @@ export function Roadmap() {
         </Reveal>
 
         <div data-timeline className="relative pl-9">
-          <div className="absolute top-2 bottom-2 left-[11px] w-[2px] rounded-full bg-forest/10" aria-hidden>
+          <div className="absolute top-2 bottom-2 left-[11px] w-[2px] rounded-full bg-line" aria-hidden>
             <div data-line className="h-full w-full origin-top rounded-full bg-deep" />
           </div>
           <ol className="space-y-5">
             {items.map((it, i) => (
               <li key={it.title} className="relative">
-                <Reveal delay={i * 0.04} className="relative rounded-[24px] bg-white p-5 ring-1 ring-forest/5 sm:p-6">
+                <Reveal delay={i * 0.04} className="relative rounded-[24px] bg-surface p-5 ring-1 ring-line sm:p-6">
                   <span className="absolute top-7 -left-[33px] size-4 rounded-full border-[3px] border-paper bg-deep" aria-hidden />
                   <span className={`inline-block rounded-full px-3 py-1 text-[12px] font-bold ${chip[it.status]}`}>
                     {it.status}
                   </span>
-                  <h3 className="mt-3 text-[20px] leading-tight font-bold tracking-[-0.01em] text-forest">{it.title}</h3>
+                  <h3 className="mt-3 text-[20px] leading-tight font-bold tracking-[-0.01em] text-heading">{it.title}</h3>
                   <p className="mt-1.5 text-[15px] leading-relaxed text-ink2">{it.body}</p>
                 </Reveal>
               </li>

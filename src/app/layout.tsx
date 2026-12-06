@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/lib/site";
+import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
 // Poppins, the app's own font (OFL, see src/fonts/OFL-Poppins.txt), self-hosted.
@@ -33,12 +34,18 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#a8e6cf",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#d6f3e6" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d1412" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${poppins.variable} antialiased`}>
+    <html lang="en-IN" data-theme="light" suppressHydrationWarning className={`${poppins.variable} antialiased`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-dvh font-sans">
         <SmoothScroll />
         {children}

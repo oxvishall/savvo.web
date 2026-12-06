@@ -10,7 +10,7 @@ const ease = [0.33, 1, 0.68, 1] as const;
 /** A plain card. */
 function Tile({ className = "", children }: { className?: string; children: ReactNode }) {
   return (
-    <div className={`relative flex flex-col overflow-hidden rounded-[24px] bg-white p-6 ring-1 ring-forest/5 sm:p-7 ${className}`}>
+    <div className={`relative flex flex-col overflow-hidden rounded-[24px] bg-surface p-6 ring-1 ring-line sm:p-7 ${className}`}>
       {children}
     </div>
   );
@@ -19,7 +19,7 @@ function Tile({ className = "", children }: { className?: string; children: Reac
 function Text({ title, body }: { title: string; body: string }) {
   return (
     <div className="mt-auto pt-6">
-      <h3 className="text-[21px] leading-tight font-bold tracking-[-0.01em] text-forest">{title}</h3>
+      <h3 className="text-[21px] leading-tight font-bold tracking-[-0.01em] text-heading">{title}</h3>
       <p className="mt-1.5 text-[15px] leading-relaxed text-ink2">{body}</p>
     </div>
   );
@@ -48,13 +48,13 @@ function Categories() {
           transition={{ delay: i * 0.05, type: "spring", stiffness: 300, damping: 20 }}
           className={`inline-flex items-center gap-1.5 rounded-full py-1.5 pr-3.5 pl-1.5 text-[13.5px] font-semibold text-ink ${tileColor[g]}`}
         >
-          <span className="grid size-6 place-items-center rounded-full bg-white/70">
+          <span className="grid size-6 place-items-center rounded-full bg-surface/70">
             <CategoryIcon name={g} className="size-3.5" />
           </span>
           {label}
         </motion.span>
       ))}
-      <span className="inline-flex items-center rounded-full border border-dashed border-forest/25 px-3.5 py-1.5 text-[13.5px] font-semibold text-forest/60">
+      <span className="inline-flex items-center rounded-full border border-dashed border-line px-3.5 py-1.5 text-[13.5px] font-semibold text-heading/60">
         + your own
       </span>
     </div>
@@ -106,7 +106,7 @@ function SalaryDay() {
             viewport={{ once: true }}
             transition={{ delay: (d - 22) * 0.03 }}
             className={`grid aspect-square place-items-center rounded-xl ${
-              pay ? "bg-forest text-white" : day >= 25 || d > 31 ? "bg-mint/50 text-forest" : "bg-ios text-ink2"
+              pay ? "bg-btn text-btn-fg" : day >= 25 || d > 31 ? "bg-mint/50 text-heading" : "bg-ios text-ink2"
             }`}
           >
             {day}
@@ -123,7 +123,7 @@ function InOut() {
       {[
         { label: "Money out", v: "₹18,729", arrow: "↗", c: "text-out bg-out/10" },
         { label: "Money in", v: "₹51,500", arrow: "↙", c: "text-[#248a3d] bg-in/15" },
-        { label: "Left of income", v: "₹32,771", arrow: "=", c: "text-forest bg-mint/50" },
+        { label: "Left of income", v: "₹32,771", arrow: "=", c: "text-heading bg-mint/50" },
       ].map((r, i) => (
         <motion.div
           key={r.label}
@@ -154,7 +154,7 @@ function Insights() {
     <div className="space-y-2.5">
       <div className="inline-flex rounded-full bg-ios p-1 text-[12px] font-semibold">
         {["Week", "Month", "Year"].map((t) => (
-          <span key={t} className={`rounded-full px-3 py-1 ${t === "Month" ? "bg-white text-ink shadow-sm" : "text-ink2"}`}>
+          <span key={t} className={`rounded-full px-3 py-1 ${t === "Month" ? "bg-surface text-ink shadow-sm" : "text-ink2"}`}>
             {t}
           </span>
         ))}
@@ -202,11 +202,11 @@ function Export() {
 
 function Widget() {
   return (
-    <div className="w-44 rounded-[26px] bg-mint p-3.5">
-      <p className="text-[12px] font-bold text-forest">Savvo</p>
+    <div className="on-mint w-44 rounded-[26px] bg-mint p-3.5">
+      <p className="text-[12px] font-bold text-heading">Savvo</p>
       <div className="mt-2 grid grid-cols-3 gap-1.5">
         {(["food", "travel", "fuel", "groceries", "bills", "shopping"] as Glyph[]).map((g) => (
-          <span key={g} className="grid aspect-square place-items-center rounded-xl bg-white/70 text-forest">
+          <span key={g} className="grid aspect-square place-items-center rounded-xl bg-surface/70 text-heading">
             <CategoryIcon name={g} className="size-4" />
           </span>
         ))}
@@ -244,7 +244,7 @@ function Theme() {
 function Badges() {
   return (
     <div className="w-full max-w-xs">
-      <div className="flex items-center justify-between text-[13px] font-semibold text-forest">
+      <div className="flex items-center justify-between text-[13px] font-semibold text-heading">
         <span>Level 2</span>
         <span className="text-ink2">140 / 200 XP</span>
       </div>
@@ -273,7 +273,7 @@ export function Features() {
     <section id="features" className="relative bg-paper py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5">
         <Reveal className="max-w-2xl">
-          <h2 className="text-[36px] leading-[1.05] font-extrabold tracking-[-0.025em] text-forest sm:text-[52px]">
+          <h2 className="text-[36px] leading-[1.05] font-extrabold tracking-[-0.025em] text-heading sm:text-[52px]">
             What&apos;s in the app
           </h2>
           <p className="mt-4 text-[17px] leading-relaxed text-ink2">
@@ -341,7 +341,7 @@ export function Features() {
               <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
                 <Badges />
                 <div className="sm:max-w-md">
-                  <h3 className="text-[21px] leading-tight font-bold tracking-[-0.01em] text-forest">
+                  <h3 className="text-[21px] leading-tight font-bold tracking-[-0.01em] text-heading">
                     Learn it in a minute, with a little fun
                   </h3>
                   <p className="mt-1.5 text-[15px] leading-relaxed text-ink2">

@@ -105,7 +105,7 @@ export function AppHome({
         <Mark size={26} />
       </div>
 
-      <div className="mx-3 flex items-center justify-between rounded-[20px] bg-white px-4 py-3.5 shadow-[0_1px_2px_rgba(0,0,0,.04)]">
+      <div className="mx-3 flex items-center justify-between rounded-[20px] bg-surface px-4 py-3.5 shadow-[0_1px_2px_rgba(0,0,0,.04)]">
         <div>
           <p className="text-[11.5px] text-ink2">Spent in December</p>
           <AnimatedRupees value={spent} className="block text-[30px] leading-tight font-bold tracking-[-0.02em] text-ink" />
@@ -120,7 +120,7 @@ export function AppHome({
         ✦ 2 need review ›
       </div>
 
-      <div className="mx-3 mt-2.5 rounded-[20px] bg-white px-4 pt-3 pb-2.5">
+      <div className="mx-3 mt-2.5 rounded-[20px] bg-surface px-4 pt-3 pb-2.5">
         <div className="flex items-start justify-between">
           <div>
             <p className="text-[11px] text-ink2">Today</p>
@@ -138,7 +138,7 @@ export function AppHome({
                 className={`w-full rounded-[6px] transition-[height] duration-700 ease-[var(--ease-out-back)] ${i === 6 ? "bg-deep" : "bg-mint"}`}
                 style={{ height: `${Math.max(i === 6 ? Math.min(0.2 + today / 2500, 1) : h, 0.06) * 46}px` }}
               />
-              <span className={`text-[9.5px] ${i === 6 ? "font-bold text-deep" : "text-ink2"}`}>
+              <span className={`text-[9.5px] ${i === 6 ? "font-bold text-accent" : "text-ink2"}`}>
                 {"MTWTFSS"[i]}
               </span>
             </div>
@@ -147,7 +147,7 @@ export function AppHome({
       </div>
 
       <p className="mt-3 px-4 pb-1.5 text-[16px] font-bold text-ink">Latest</p>
-      <div className="mx-3 overflow-hidden rounded-[20px] bg-white">
+      <div className="mx-3 overflow-hidden rounded-[20px] bg-surface">
         <AnimatePresence initial={false}>
           {latest.slice(0, 4).map((p) => (
             <motion.div
@@ -173,7 +173,7 @@ export function AppHome({
 function TabBar() {
   const tabs = ["Home", "Activity", "", "Insights", "Settings"];
   return (
-    <div className="absolute inset-x-3 bottom-5 flex h-[62px] items-center justify-around rounded-[31px] bg-white/80 shadow-[0_8px_24px_rgba(0,0,0,.08)] backdrop-blur-md">
+    <div className="absolute inset-x-3 bottom-5 flex h-[62px] items-center justify-around rounded-[31px] bg-surface/80 shadow-[0_8px_24px_rgba(0,0,0,.08)] backdrop-blur-md">
       {tabs.map((t, i) =>
         t === "" ? (
           <span key={i} className="grid size-11 place-items-center rounded-full bg-deep text-2xl leading-none text-white">
@@ -182,7 +182,7 @@ function TabBar() {
         ) : (
           <span
             key={t}
-            className={`rounded-full px-2.5 py-1.5 text-[10px] font-semibold ${i === 0 ? "bg-mint/50 text-deep" : "text-ink2"}`}
+            className={`rounded-full px-2.5 py-1.5 text-[10px] font-semibold ${i === 0 ? "bg-mint/50 text-accent" : "text-ink2"}`}
           >
             {t}
           </span>

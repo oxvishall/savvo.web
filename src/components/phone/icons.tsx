@@ -28,6 +28,6 @@ export const tileColor: Record<Glyph, string> = {
   fuel: "bg-sky",
   groceries: "bg-sage",
   bills: "bg-butter",
-  salary: "bg-mint",
+  salary: "bg-mint/50",
   shopping: "bg-lav",
 };

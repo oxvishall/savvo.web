@@ -109,7 +109,7 @@ export function HowItWorks() {
     <section ref={root} id="how" className="relative bg-paper">
       <div className="mx-auto max-w-6xl px-5 pt-24 lg:pt-28">
         <Reveal className="max-w-2xl">
-          <h2 className="text-[36px] leading-[1.05] font-extrabold tracking-[-0.025em] text-forest sm:text-[52px]">
+          <h2 className="text-[36px] leading-[1.05] font-extrabold tracking-[-0.025em] text-heading sm:text-[52px]">
             How it works
           </h2>
         </Reveal>
@@ -119,7 +119,7 @@ export function HowItWorks() {
       <div ref={pin} className="hidden h-[100svh] items-center lg:flex">
         <div className="mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto] items-center gap-16 px-5">
           <div className="relative pl-10">
-            <div className="absolute top-2 bottom-2 left-3 w-[3px] rounded-full bg-forest/10">
+            <div className="absolute top-2 bottom-2 left-3 w-[3px] rounded-full bg-line">
               <div ref={rail} className="h-full w-full origin-top scale-y-0 rounded-full bg-deep" />
             </div>
             <ol className="space-y-9">
@@ -130,12 +130,12 @@ export function HowItWorks() {
                 >
                   <span
                     className={`absolute top-1 -left-[37px] grid size-[22px] place-items-center rounded-full text-[11px] font-bold transition-colors duration-500 ${
-                      i <= active ? "bg-deep text-white" : "bg-white text-forest/50 ring-2 ring-forest/10"
+                      i <= active ? "bg-deep text-white" : "bg-surface text-heading/50 ring-2 ring-line"
                     }`}
                   >
                     {i + 1}
                   </span>
-                  <h3 className="text-[26px] leading-tight font-bold tracking-[-0.015em] text-forest">{s.title}</h3>
+                  <h3 className="text-[26px] leading-tight font-bold tracking-[-0.015em] text-heading">{s.title}</h3>
                   <p
                     className={`mt-2 max-w-md text-[16.5px] leading-relaxed text-ink2 transition-[max-height,opacity] duration-500 ${
                       still || i === active ? "max-h-40 opacity-100" : "max-h-0 overflow-hidden opacity-0"
@@ -178,7 +178,7 @@ export function HowItWorks() {
               <span className="grid size-8 place-items-center rounded-full bg-deep text-[13px] font-bold text-white">
                 {i + 1}
               </span>
-              <h3 className="mt-3 text-[26px] leading-tight font-bold tracking-[-0.015em] text-forest">{s.title}</h3>
+              <h3 className="mt-3 text-[26px] leading-tight font-bold tracking-[-0.015em] text-heading">{s.title}</h3>
               <p className="mt-2 text-[16px] leading-relaxed text-ink2">{s.body}</p>
             </Reveal>
             <Reveal delay={0.1} className="relative mx-auto mt-6 h-[418px] w-[205px]">

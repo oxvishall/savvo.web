@@ -25,7 +25,7 @@ function Row({ items, label }: { items: string[]; label: string }) {
   return (
     <ul className="mx-auto flex max-w-4xl flex-wrap justify-center gap-2 px-5" aria-label={label}>
       {items.map((name) => (
-        <li key={name} className="rounded-full bg-white px-4 py-2 text-[14.5px] font-medium text-forest ring-1 ring-forest/10">
+        <li key={name} className="rounded-full bg-surface px-4 py-2 text-[14.5px] font-medium text-heading ring-1 ring-line">
           {name}
         </li>
       ))}
@@ -37,7 +37,7 @@ export function WorksWith() {
   return (
     <section className="bg-paper py-24 sm:py-28">
       <Reveal className="mx-auto max-w-3xl px-5 text-center">
-        <h2 className="text-[32px] leading-[1.1] font-extrabold tracking-[-0.025em] text-forest sm:text-[44px]">
+        <h2 className="text-[32px] leading-[1.1] font-extrabold tracking-[-0.025em] text-heading sm:text-[44px]">
           Works with your bank and payment apps
         </h2>
       </Reveal>

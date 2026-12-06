@@ -43,21 +43,21 @@ const faqs = [
 function Item({ q, a, open, onToggle }: { q: string; a: string; open: boolean; onToggle: () => void }) {
   const id = useId();
   return (
-    <div className="border-b border-forest/10">
+    <div className="border-b border-line">
       <h3>
         <button
           type="button"
           onClick={onToggle}
           aria-expanded={open}
           aria-controls={id}
-          className="flex min-h-16 w-full items-center justify-between gap-6 py-5 text-left text-[17.5px] font-semibold text-forest sm:text-[19px]"
+          className="flex min-h-16 w-full items-center justify-between gap-6 py-5 text-left text-[17.5px] font-semibold text-heading sm:text-[19px]"
         >
           {q}
           <motion.span
             animate={{ rotate: open ? 45 : 0 }}
             transition={{ type: "spring", stiffness: 300, damping: 20 }}
             className={`grid size-9 shrink-0 place-items-center rounded-full text-xl leading-none transition-colors ${
-              open ? "bg-forest text-white" : "bg-white text-forest ring-1 ring-forest/10"
+              open ? "bg-btn text-btn-fg" : "bg-surface text-heading ring-1 ring-line"
             }`}
             aria-hidden
           >
@@ -90,12 +90,12 @@ export function Faq() {
     <section id="faq" className="bg-paper py-24 sm:py-32">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[1fr_1.6fr]">
         <Reveal>
-          <h2 className="text-[36px] leading-[1.05] font-extrabold tracking-[-0.025em] text-forest sm:text-[52px]">
+          <h2 className="text-[36px] leading-[1.05] font-extrabold tracking-[-0.025em] text-heading sm:text-[52px]">
             Questions
           </h2>
           <p className="mt-4 text-[16px] text-ink2">
             Something else?{" "}
-            <a href={`${site.repo}/issues`} target="_blank" rel="noopener noreferrer" className="font-semibold text-deep underline-offset-4 hover:underline">
+            <a href={`${site.repo}/issues`} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline-offset-4 hover:underline">
               Ask on GitHub
             </a>
             .
