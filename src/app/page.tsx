@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/JsonLd";
 import { Cta } from "@/components/sections/Cta";
 import { Faq } from "@/components/sections/Faq";
 import { Features } from "@/components/sections/Features";
@@ -13,6 +14,7 @@ import { WorksWith } from "@/components/sections/WorksWith";
 export default function Home() {
   return (
     <>
+      <JsonLd />
       <Nav />
       <main>
         <Hero />
