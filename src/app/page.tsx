@@ -1,4 +1,5 @@
 import { Hero } from "@/components/sections/Hero";
+import { HowItWorks } from "@/components/sections/HowItWorks";
 import { Nav } from "@/components/sections/Nav";
 
 export default function Home() {
@@ -7,7 +8,8 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <div className="h-[100vh]" />
+        <HowItWorks />
+        <div className="h-[60vh]" />
       </main>
     </>
   );
