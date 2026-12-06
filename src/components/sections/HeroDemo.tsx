@@ -105,60 +105,24 @@ export function HeroDemo() {
   const last = logged > 0 ? events[logged - 1] : undefined;
 
   return (
-    <div ref={ref} className="relative flex flex-col items-center">
-      <div className="relative h-[561px] w-[275px] sm:h-auto sm:w-auto">
-        <Phone className="absolute top-0 left-0 origin-top-left scale-[.86] sm:relative sm:scale-100">
-          <AppHome spent={BASE.spent + out} today={BASE.today + out} latest={latest} freshId={last?.id} />
-          <AnimatePresence>
-            {current && (
-              <motion.div
-                key={current.id}
-                initial={{ y: -110, opacity: 0, scale: 0.96 }}
-                animate={{ y: 0, opacity: 1, scale: 1 }}
-                exit={{ y: 120, opacity: 0, scale: 0.6, filter: "blur(4px)" }}
-                transition={{ type: "spring", stiffness: 260, damping: 26 }}
-                className="absolute inset-x-2 top-10 z-40 rounded-[24px] bg-surface p-3.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,.35)] ring-1 ring-line backdrop-blur"
-              >
-                <Notification source={current.source} />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </Phone>
-
-        {/* Where each payment came from, beside the phone on wide screens. */}
-        <div className="pointer-events-none absolute top-1/2 -left-44 hidden w-40 xl:block">
-          <AnimatePresence mode="wait">
-            {last && (
-              <motion.div
-                key={last.id}
-                initial={{ opacity: 0, x: 16 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -16 }}
-                className="rounded-2xl bg-surface/80 px-3.5 py-2.5 text-[13px] font-semibold text-heading shadow-lg ring-1 ring-line backdrop-blur"
-              >
-                <span className="mb-0.5 block text-[11px] font-bold tracking-wider text-accent uppercase">Logged ✓</span>
-                {last.source.label}
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      </div>
-
-      <div className="mt-4 flex h-10 items-center xl:hidden" aria-live="polite">
-        <AnimatePresence mode="wait">
-          {last && (
-            <motion.span
-              key={last.id}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              className="rounded-full bg-surface/80 px-4 py-2 text-[13px] font-semibold text-heading shadow ring-1 ring-line"
+    <div ref={ref} className="relative mx-auto h-[561px] w-[275px] sm:h-[652px] sm:w-[320px]" aria-label="Demo: payments logging themselves">
+      <Phone className="absolute top-0 left-0 origin-top-left scale-[.86] sm:scale-100">
+        <AppHome spent={BASE.spent + out} today={BASE.today + out} latest={latest} freshId={last?.id} />
+        <AnimatePresence>
+          {current && (
+            <motion.div
+              key={current.id}
+              initial={{ y: -110, opacity: 0, scale: 0.96 }}
+              animate={{ y: 0, opacity: 1, scale: 1 }}
+              exit={{ y: 120, opacity: 0, scale: 0.6 }}
+              transition={{ type: "spring", stiffness: 260, damping: 26 }}
+              className="absolute inset-x-2 top-10 z-40 rounded-[24px] bg-surface p-3.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,.35)] ring-1 ring-line"
             >
-              ✓ {last.payee} logged · {last.source.label}
-            </motion.span>
+              <Notification source={current.source} />
+            </motion.div>
           )}
         </AnimatePresence>
-      </div>
+      </Phone>
     </div>
   );
 }
