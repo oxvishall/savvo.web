@@ -6,7 +6,6 @@ import { Phone } from "@/components/phone/Phone";
 import { NoticedScreen, ParseScreen, ReviewScreen, SmsScreen } from "@/components/phone/screens";
 import { Reveal } from "@/components/ui";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { addScrollGate, scrollToY } from "@/lib/scroll";
 
 const steps: { title: string; body: string; Screen: ComponentType }[] = [
   {
@@ -32,8 +31,8 @@ const steps: { title: string; body: string; Screen: ComponentType }[] = [
 ];
 
 /**
- * Four steps from payment to insight. On wide screens the section pins and each scroll gesture moves exactly
- * one step (GSAP ScrollTrigger + a scroll gate); on phones the steps stack, each with its own screen.
+ * Four steps from payment to insight. On wide screens the section pins and scrolling walks through the steps
+ * (GSAP ScrollTrigger); on phones the steps stack, each with its own screen.
  */
 export function HowItWorks() {
   const root = useRef<HTMLElement>(null);
@@ -46,55 +45,18 @@ export function HowItWorks() {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
-        // One viewport of scroll per step; each wheel gesture moves exactly one step.
-        const n = steps.length;
-        const vh = () => window.innerHeight;
         const st = ScrollTrigger.create({
           trigger: pin.current,
           start: "top top",
-          end: () => `+=${vh() * n}`,
+          end: () => `+=${window.innerHeight * steps.length * 0.85}`,
           pin: true,
+          scrub: true,
           onUpdate: (self) => {
-            setActive(Math.min(n - 1, Math.floor(self.progress * n)));
+            setActive(Math.min(steps.length - 1, Math.floor(self.progress * steps.length)));
             gsap.set(rail.current, { scaleY: self.progress });
           },
         });
-
-        let busy = false;
-        let done = false;
-        let quiet: ReturnType<typeof setTimeout> | undefined;
-        // Stay locked until the move has finished and the trackpad's momentum has died down.
-        const settle = () => {
-          clearTimeout(quiet);
-          quiet = setTimeout(() => {
-            if (done) busy = false;
-          }, 220);
-        };
-        const removeGate = addScrollGate((dy, event) => {
-          const y = window.scrollY;
-          if (y < st.start - 2 || y > st.end - 2 || Math.abs(dy) < 1) return false;
-          if (busy) {
-            event.preventDefault();
-            settle();
-            return true;
-          }
-          const current = Math.min(n - 1, Math.max(0, Math.floor((y - st.start) / vh())));
-          const target = current + (dy > 0 ? 1 : -1);
-          if (target < 0 || target > n - 1) return false; // leave the section normally
-          event.preventDefault();
-          busy = true;
-          done = false;
-          scrollToY(st.start + (target + 0.5) * vh(), () => {
-            done = true;
-            settle();
-          });
-          return true;
-        });
-        return () => {
-          removeGate();
-          clearTimeout(quiet);
-          st.kill();
-        };
+        return () => st.kill();
       });
       mm.add("(min-width: 1024px) and (prefers-reduced-motion: reduce)", () => {
         // No pinning: every step shown in full.
