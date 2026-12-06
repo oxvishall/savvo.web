@@ -4,6 +4,7 @@ import { HowItWorks } from "@/components/sections/HowItWorks";
 import { Nav } from "@/components/sections/Nav";
 import { Privacy } from "@/components/sections/Privacy";
 import { SmallPayments } from "@/components/sections/SmallPayments";
+import { WorksWith } from "@/components/sections/WorksWith";
 
 export default function Home() {
   return (
@@ -13,6 +14,7 @@ export default function Home() {
         <Hero />
         <HowItWorks />
         <SmallPayments />
+        <WorksWith />
         <Features />
         <Privacy />
         <div className="h-[60vh]" />

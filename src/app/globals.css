@@ -74,3 +74,19 @@ html.lenis body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Endless logo-free name strips. The track holds the list twice and slides by half its width. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+}
+.marquee-wrap:hover .marquee {
+  animation-play-state: paused;
+}
