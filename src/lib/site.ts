@@ -9,6 +9,23 @@ export const site = {
   repo: "https://github.com/oxvishall/savvo.app",
   releases: "https://github.com/oxvishall/savvo.app/releases",
   license: "MIT",
+  /** Last meaningful content change; used by the sitemap. */
+  updated: "2026-12-06",
+  keywords: [
+    "UPI expense tracker",
+    "expense tracker app",
+    "automatic expense tracker",
+    "SMS expense tracker",
+    "budget app India",
+    "money manager India",
+    "UPI spending tracker",
+    "Google Pay expense tracker",
+    "PhonePe expense tracker",
+    "personal finance app",
+    "privacy-first finance app",
+    "open source expense tracker",
+    "Android expense tracker",
+  ],
   /** Absolute origin for Open Graph URLs: SITE_URL, then Vercel's production URL, then localhost. */
   url:
     process.env.SITE_URL ??

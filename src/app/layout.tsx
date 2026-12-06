@@ -19,19 +19,34 @@ const poppins = localFont({
   ],
 });
 
+const title = `${site.fullName} · ${site.tagline}`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.fullName} · ${site.tagline}`, template: `%s · ${site.name}` },
+  title: { default: title, template: `%s · ${site.name}` },
   description: site.description,
   applicationName: site.name,
-  keywords: ["UPI", "expense tracker", "budget", "bank SMS", "India", "personal finance", "privacy", "open source"],
+  keywords: [...site.keywords],
+  authors: [{ name: "oxvishall", url: "https://github.com/oxvishall" }],
+  creator: "oxvishall",
+  publisher: site.name,
+  category: "finance",
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
   openGraph: {
     type: "website",
+    url: "/",
     siteName: site.name,
-    title: site.fullName,
+    locale: "en_IN",
+    title,
     description: site.description,
   },
-  twitter: { card: "summary_large_image", title: site.fullName, description: site.description },
+  twitter: { card: "summary_large_image", title, description: site.description },
+  formatDetection: { telephone: false, email: false, address: false },
 };
 
 export const viewport: Viewport = {
