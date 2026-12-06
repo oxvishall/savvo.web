@@ -11,7 +11,7 @@ export function Phone({ children, className = "" }: { children: ReactNode; class
       {/* Power and volume keys on the right edge. */}
       <span className="absolute top-[150px] -right-[3px] h-14 w-[4px] rounded-r bg-[#2a2d2c]" aria-hidden />
       <span className="absolute top-[230px] -right-[3px] h-24 w-[4px] rounded-r bg-[#2a2d2c]" aria-hidden />
-      <div className="relative h-full w-full rounded-[44px] bg-[#1b1d1c] p-[9px] shadow-[0_40px_80px_-30px_rgba(15,61,46,.45)]">
+      <div className="relative h-full w-full rounded-[44px] bg-[#1b1d1c] p-[9px] shadow-[0_40px_80px_-30px_rgba(15,61,46,.45)] dark:shadow-[0_40px_80px_-30px_rgba(0,0,0,.8)] dark:ring-1 dark:ring-white/10">
         <div className="relative h-full w-full overflow-hidden rounded-[36px] bg-ios">
           <span
             className="absolute top-[11px] left-1/2 z-30 size-[13px] -translate-x-1/2 rounded-full bg-black ring-2 ring-black/40"

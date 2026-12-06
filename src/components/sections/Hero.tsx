@@ -60,7 +60,7 @@ export function Hero() {
 
         <In delay={0.2} className="relative mx-auto w-full max-w-[420px]">
           <div
-            className="absolute inset-x-0 top-10 bottom-[-24px] rounded-[40px] bg-mint dark:bg-[#163a2d]"
+            className="absolute inset-x-0 top-10 bottom-[-24px] rounded-[40px] bg-mint dark:bg-mint/[0.07] dark:ring-1 dark:ring-mint/15"
             aria-hidden
           />
           <div className="relative flex justify-center">
