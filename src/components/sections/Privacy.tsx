@@ -1,8 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { Mark } from "@/components/brand/Mark";
-import { Button, Eyebrow, GitHubIcon, Reveal } from "@/components/ui";
+import { Button, GitHubIcon, Reveal } from "@/components/ui";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { site } from "@/lib/site";
 
@@ -56,19 +55,12 @@ export function Privacy() {
   );
 
   return (
-    <section ref={root} id="privacy" className="grain relative overflow-hidden bg-forest py-24 text-white sm:py-36">
-      <div className="absolute -top-40 right-[-10%] size-[640px] rounded-full bg-deep/40 blur-3xl" aria-hidden />
-      <div className="absolute bottom-[-20%] left-[-10%] size-[520px] rounded-full bg-mint/10 blur-3xl" aria-hidden />
+    <section ref={root} id="privacy" className="relative overflow-hidden bg-forest py-24 text-white sm:py-32">
 
       <div className="relative mx-auto max-w-6xl px-5">
-        <Reveal className="flex items-center gap-3">
-          <Mark size={34} variant="dark" animate />
-          <Eyebrow tone="mint">Privacy first, by design</Eyebrow>
-        </Reveal>
-
         <p
           data-statement
-          className="mt-8 max-w-5xl text-[30px] leading-[1.18] font-bold tracking-[-0.02em] sm:text-[44px] lg:text-[56px]"
+          className="max-w-5xl text-[30px] leading-[1.18] font-bold tracking-[-0.02em] sm:text-[44px] lg:text-[56px]"
         >
           {statement.split(" ").map((w, i) => (
             <span key={i} data-word className="inline-block">
@@ -82,7 +74,7 @@ export function Privacy() {
             <Reveal
               key={p.title}
               delay={i * 0.06}
-              className="rounded-[28px] bg-white/[0.06] p-6 ring-1 ring-white/10 backdrop-blur-sm sm:p-7"
+              className="rounded-[24px] bg-white/[0.06] p-6 ring-1 ring-white/10 sm:p-7"
             >
               <span className="grid size-11 place-items-center rounded-2xl bg-mint/15 text-mint">
                 <svg viewBox="0 0 24 24" className="size-6" fill="currentColor" aria-hidden>
@@ -97,7 +89,7 @@ export function Privacy() {
 
         <Reveal className="mt-4 flex flex-col items-start justify-between gap-6 rounded-[28px] bg-mint p-6 text-forest sm:flex-row sm:items-center sm:p-8">
           <div>
-            <h3 className="text-[24px] font-extrabold tracking-[-0.015em]">Don&apos;t trust us. Read the code.</h3>
+            <h3 className="text-[24px] font-extrabold tracking-[-0.015em]">Open source</h3>
             <p className="mt-1.5 max-w-xl text-[15.5px] text-forest/75">
               Savvo is free and open source under the {site.license} license. Every rule for reading SMS is in the
               repo, with tests.

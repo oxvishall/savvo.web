@@ -38,7 +38,7 @@ type ButtonProps = {
 export function Button({ href, children, variant = "primary", external, className = "" }: ButtonProps) {
   const styles = {
     primary: "bg-forest text-white shadow-[0_10px_30px_-10px_rgba(15,61,46,.6)] hover:bg-forest-2",
-    glass: "bg-white/60 text-forest ring-1 ring-forest/10 backdrop-blur-md hover:bg-white/85",
+    glass: "bg-white text-forest ring-1 ring-forest/15 hover:bg-mint/30",
     light: "bg-mint text-forest hover:bg-white",
   }[variant];
   return (
@@ -46,22 +46,12 @@ export function Button({ href, children, variant = "primary", external, classNam
       href={href}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
-      whileHover={{ y: -2 }}
       whileTap={{ scale: 0.97 }}
       transition={{ type: "spring", stiffness: 400, damping: 25 }}
       className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold transition-colors ${styles} ${className}`}
     >
       {children}
     </motion.a>
-  );
-}
-
-/** Small uppercase label above section titles. */
-export function Eyebrow({ children, tone = "deep" }: { children: ReactNode; tone?: "deep" | "mint" }) {
-  return (
-    <p className={`text-[13px] font-bold tracking-[0.18em] uppercase ${tone === "mint" ? "text-mint" : "text-deep"}`}>
-      {children}
-    </p>
   );
 }
 

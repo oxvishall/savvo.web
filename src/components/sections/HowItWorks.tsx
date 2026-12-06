@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useRef, useState, type ComponentType } from "react";
 import { Phone } from "@/components/phone/Phone";
 import { NoticedScreen, ParseScreen, ReviewScreen, SmsScreen } from "@/components/phone/screens";
-import { Eyebrow, Reveal } from "@/components/ui";
+import { Reveal } from "@/components/ui";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { addScrollGate, scrollToY } from "@/lib/scroll";
 
@@ -109,9 +109,8 @@ export function HowItWorks() {
     <section ref={root} id="how" className="relative bg-paper">
       <div className="mx-auto max-w-6xl px-5 pt-24 lg:pt-28">
         <Reveal className="max-w-2xl">
-          <Eyebrow>How it works</Eyebrow>
-          <h2 className="mt-3 text-[36px] leading-[1.05] font-extrabold tracking-[-0.025em] text-forest sm:text-[52px]">
-            From payment to insight, without typing a thing.
+          <h2 className="text-[36px] leading-[1.05] font-extrabold tracking-[-0.025em] text-forest sm:text-[52px]">
+            How it works
           </h2>
         </Reveal>
       </div>
@@ -150,7 +149,6 @@ export function HowItWorks() {
           </div>
 
           <div className="relative">
-            <div className="absolute -inset-16 -z-10 rounded-full bg-mint/50 blur-3xl" aria-hidden />
             <Phone>
               <AnimatePresence mode="wait">
                 <motion.div

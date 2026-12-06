@@ -123,21 +123,18 @@ export function NoticedScreen() {
   const cards = [
     {
       kind: "Heads up",
-      tint: "from-[#ffe2cc] to-[#ffd6ba]",
+      tint: "bg-peach",
       text: "Food delivery is ₹1,240 this week, ₹400 more than usual.",
-      icon: "⚠︎",
     },
     {
       kind: "Nice",
-      tint: "from-[#e3f6dc] to-[#d4edc9]",
+      tint: "bg-sage",
       text: "You're ₹3,200 under budget with 9 days to go. On track.",
-      icon: "✓",
     },
     {
       kind: "Tip",
-      tint: "from-[#e6dbfb] to-[#cdb4f6]",
+      tint: "bg-lav",
       text: "3 small chai payments a day add up to ₹1,800 a month.",
-      icon: "✦",
     },
   ];
   return (
@@ -145,9 +142,9 @@ export function NoticedScreen() {
       <p className="px-1 text-[18px] font-bold text-ink">Savvo noticed</p>
       <div className="mt-3 space-y-2.5">
         {cards.map((c, i) => (
-          <motion.div key={c.kind} {...pop(0.12 * i)} className={`rounded-[20px] bg-gradient-to-br ${c.tint} p-4`}>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/70 px-2.5 py-1 text-[10.5px] font-bold tracking-wider text-ink uppercase">
-              {c.icon} {c.kind}
+          <motion.div key={c.kind} {...pop(0.12 * i)} className={`rounded-[20px] ${c.tint} p-4`}>
+            <span className="inline-flex rounded-full bg-white/70 px-2.5 py-1 text-[11px] font-semibold text-ink">
+              {c.kind}
             </span>
             <p className="mt-2.5 text-[14px] leading-snug font-semibold text-ink">{c.text}</p>
           </motion.div>

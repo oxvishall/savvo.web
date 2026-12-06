@@ -1,33 +1,18 @@
 "use client";
 
 import { motion, useInView } from "framer-motion";
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CategoryIcon, tileColor, type Glyph } from "@/components/phone/icons";
-import { Eyebrow, Reveal } from "@/components/ui";
+import { Reveal } from "@/components/ui";
 
 const ease = [0.33, 1, 0.68, 1] as const;
 
-/** A bento tile with a soft mint spotlight that follows the cursor. */
+/** A plain card. */
 function Tile({ className = "", children }: { className?: string; children: ReactNode }) {
-  const onMove = (e: MouseEvent<HTMLDivElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty("--x", `${e.clientX - r.left}px`);
-    e.currentTarget.style.setProperty("--y", `${e.clientY - r.top}px`);
-  };
   return (
-    <motion.div
-      onMouseMove={onMove}
-      whileHover={{ y: -4 }}
-      transition={{ type: "spring", stiffness: 300, damping: 24 }}
-      className={`group relative overflow-hidden rounded-[28px] bg-white p-6 ring-1 ring-forest/5 sm:p-7 ${className}`}
-    >
-      <div
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{ background: "radial-gradient(420px circle at var(--x) var(--y), rgba(168,230,207,.35), transparent 60%)" }}
-        aria-hidden
-      />
-      <div className="relative flex h-full flex-col">{children}</div>
-    </motion.div>
+    <div className={`relative flex flex-col overflow-hidden rounded-[24px] bg-white p-6 ring-1 ring-forest/5 sm:p-7 ${className}`}>
+      {children}
+    </div>
   );
 }
 
@@ -258,21 +243,27 @@ function Theme() {
 
 function Badges() {
   return (
-    <div className="flex items-center gap-3">
-      {["🏆", "⚡", "🎯"].map((b, i) => (
-        <motion.span
-          key={b}
-          initial={{ scale: 0, rotate: -20 }}
-          whileInView={{ scale: 1, rotate: 0 }}
+    <div className="w-full max-w-xs">
+      <div className="flex items-center justify-between text-[13px] font-semibold text-forest">
+        <span>Level 2</span>
+        <span className="text-ink2">140 / 200 XP</span>
+      </div>
+      <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-ios">
+        <motion.div
+          className="h-full rounded-full bg-deep"
+          initial={{ width: 0 }}
+          whileInView={{ width: "70%" }}
           viewport={{ once: true }}
-          transition={{ delay: 0.15 * i, type: "spring", stiffness: 260, damping: 14 }}
-          className="grid size-14 place-items-center rounded-2xl bg-butter text-2xl"
-          aria-hidden
-        >
-          {b}
-        </motion.span>
-      ))}
-      <span className="ml-1 rounded-full bg-forest px-3 py-1.5 text-[12px] font-bold text-white">+20 XP</span>
+          transition={{ duration: 1, ease }}
+        />
+      </div>
+      <div className="mt-3 flex gap-2">
+        {["Sharp Eye", "Money Master"].map((b) => (
+          <span key={b} className="rounded-full bg-butter px-3 py-1.5 text-[12px] font-semibold text-ink">
+            {b}
+          </span>
+        ))}
+      </div>
     </div>
   );
 }
@@ -282,12 +273,11 @@ export function Features() {
     <section id="features" className="relative bg-paper py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5">
         <Reveal className="max-w-2xl">
-          <Eyebrow>Features</Eyebrow>
-          <h2 className="mt-3 text-[36px] leading-[1.05] font-extrabold tracking-[-0.025em] text-forest sm:text-[52px]">
-            Everything you need. Nothing you have to type.
+          <h2 className="text-[36px] leading-[1.05] font-extrabold tracking-[-0.025em] text-forest sm:text-[52px]">
+            What&apos;s in the app
           </h2>
           <p className="mt-4 text-[17px] leading-relaxed text-ink2">
-            Built like an iPhone app, on Android too: calm, quick and made for one glance a day.
+            Everything here already works in the app.
           </p>
         </Reveal>
 

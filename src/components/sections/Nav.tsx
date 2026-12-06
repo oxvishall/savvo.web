@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { useState } from "react";
 import { Mark } from "@/components/brand/Mark";
 import { GitHubIcon } from "@/components/ui";
@@ -13,13 +13,12 @@ const links = [
   { href: "#faq", label: "FAQ" },
 ];
 
-/** Floating nav: clear over the hero, frosted once you scroll; a thin mint line shows how far you've read. */
+/** Floating nav: clear over the hero, solid once you scroll. */
 export function Nav() {
-  const { scrollY, scrollYProgress } = useScroll();
+  const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
-  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 40 });
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
@@ -28,7 +27,7 @@ export function Nav() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.33, 1, 0.68, 1] }}
         className={`relative mx-auto flex max-w-6xl items-center justify-between overflow-hidden rounded-full px-4 py-2.5 transition-all duration-300 sm:px-5 ${
-          scrolled || open ? "bg-white/75 shadow-[0_8px_30px_-12px_rgba(15,61,46,.25)] ring-1 ring-forest/5 backdrop-blur-xl" : ""
+          scrolled || open ? "bg-white/90 shadow-sm ring-1 ring-forest/5 backdrop-blur" : ""
         }`}
         aria-label="Main"
       >
@@ -80,11 +79,6 @@ export function Nav() {
           </button>
         </div>
 
-        <motion.span
-          className="absolute inset-x-6 bottom-0 h-[2px] origin-left rounded-full bg-deep/70"
-          style={{ scaleX: progress, opacity: scrolled ? 1 : 0 }}
-          aria-hidden
-        />
       </motion.nav>
 
       <AnimatePresence>

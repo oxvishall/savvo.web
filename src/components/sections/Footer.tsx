@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Mark } from "@/components/brand/Mark";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { site } from "@/lib/site";
@@ -69,16 +68,6 @@ export function Footer() {
         <p>Not affiliated with any bank or payment app.</p>
       </div>
 
-      <motion.p
-        initial={{ y: "40%", opacity: 0 }}
-        whileInView={{ y: "0%", opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1, ease: [0.33, 1, 0.68, 1] }}
-        className="pointer-events-none -mb-[0.22em] text-center text-[27vw] leading-none font-extrabold tracking-[-0.04em] text-white/[0.06] select-none"
-        aria-hidden
-      >
-        savvo
-      </motion.p>
     </footer>
   );
 }

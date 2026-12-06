@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { useRef, type ReactNode } from "react";
 import { CategoryIcon } from "@/components/phone/icons";
-import { Eyebrow, Reveal } from "@/components/ui";
+import { Reveal } from "@/components/ui";
 import { gsap, useGSAP } from "@/lib/gsap";
 
 const ease = [0.33, 1, 0.68, 1] as const;
@@ -17,7 +17,7 @@ const inView = (delay = 0) => ({
 function Alert({ app, text, tone = "forest" }: { app: string; text: string; tone?: "forest" | "blue" | "purple" }) {
   const bg = { forest: "bg-forest", blue: "bg-[#1a73e8]", purple: "bg-[#5f259f]" }[tone];
   return (
-    <div className="flex items-center gap-2.5 rounded-2xl bg-white p-3 shadow-[0_10px_30px_-12px_rgba(15,61,46,.3)]">
+    <div className="flex items-center gap-2.5 rounded-2xl bg-white p-3 ring-1 ring-black/5">
       <span className={`grid size-8 shrink-0 place-items-center rounded-full text-[12px] font-bold text-white ${bg}`}>
         ₹
       </span>
@@ -45,7 +45,7 @@ const cards: { title: string; body: string; ui: ReactNode; tint: string }[] = [
   {
     title: "The ₹20 chai, caught.",
     body: "Banks often skip SMS for small UPI payments and UPI Lite. Savvo can read the payment app's alert instead, only from a fixed list of payment and bank apps. Anything that isn't a payment is dropped.",
-    tint: "from-[#fff3e8] to-peach",
+    tint: "bg-peach/50",
     ui: (
       <div className="space-y-3">
         <motion.div {...inView(0)}>
@@ -70,7 +70,7 @@ const cards: { title: string; body: string; ui: ReactNode; tint: string }[] = [
   {
     title: "“Did you pay with Google Pay?”",
     body: "Some apps don't send any alert when you send money. If you allow it, Savvo sees when a payment app was open (the time only, never the screen) and simply asks. You decide; nothing is added on its own.",
-    tint: "from-[#eaf5ff] to-sky",
+    tint: "bg-sky/50",
     ui: (
       <motion.div {...inView(0.1)} className="rounded-2xl bg-white p-4">
         <p className="text-[11px] font-semibold text-ink2">11:31 AM · 1 of 2</p>
@@ -86,7 +86,7 @@ const cards: { title: string; body: string; ui: ReactNode; tint: string }[] = [
   {
     title: "Money that slipped through.",
     body: "When your bank balance drops more than the logged payments explain, Home shows the gap. Add it as an expense, mark it as cash, or ignore it. Never guessed for you.",
-    tint: "from-[#fffbe6] to-butter",
+    tint: "bg-butter/60",
     ui: (
       <motion.div {...inView(0.1)} className="rounded-2xl bg-white p-4">
         <p className="text-[11px] font-bold tracking-wider text-[#b25000] uppercase">Missing amount</p>
@@ -103,7 +103,7 @@ const cards: { title: string; body: string; ui: ReactNode; tint: string }[] = [
   {
     title: "Never counted twice.",
     body: "The same payment often arrives as a bank SMS and an app alert. Savvo matches them by UPI reference, or amount and time, and keeps one: the bank's numbers with the app's friendlier name.",
-    tint: "from-[#eef8ea] to-sage",
+    tint: "bg-sage/60",
     ui: (
       <div className="relative">
         <motion.div {...inView(0)}>
@@ -158,13 +158,12 @@ export function SmallPayments() {
   return (
     <section
       ref={root}
-      className="relative overflow-hidden bg-[linear-gradient(180deg,#f6f8f7_0%,#e9f7f0_100%)] py-24 lg:flex lg:h-[100svh] lg:flex-col lg:justify-center lg:py-0"
+      className="relative overflow-hidden bg-paper py-24 lg:flex lg:h-[100svh] lg:flex-col lg:justify-center lg:py-0"
     >
       <div className="mx-auto w-full max-w-6xl px-5">
         <Reveal className="max-w-2xl">
-          <Eyebrow>Catches what banks skip</Eyebrow>
-          <h2 className="mt-3 text-[36px] leading-[1.05] font-extrabold tracking-[-0.025em] text-forest sm:text-[52px]">
-            Even the payments other trackers miss.
+          <h2 className="text-[36px] leading-[1.05] font-extrabold tracking-[-0.025em] text-forest sm:text-[52px]">
+            Small payments are caught too
           </h2>
         </Reveal>
       </div>
@@ -177,9 +176,9 @@ export function SmallPayments() {
           <Reveal
             key={c.title}
             delay={i * 0.05}
-            className={`flex shrink-0 flex-col justify-between gap-6 rounded-[32px] bg-gradient-to-br ${c.tint} p-6 sm:p-8 lg:w-[440px]`}
+            className={`flex shrink-0 flex-col justify-between gap-6 rounded-[28px] ${c.tint} p-6 sm:p-8 lg:w-[440px]`}
           >
-            <div className="rounded-3xl bg-white/50 p-4 backdrop-blur-sm">{c.ui}</div>
+            <div className="rounded-3xl bg-white/60 p-4">{c.ui}</div>
             <div>
               <h3 className="text-[24px] leading-tight font-bold tracking-[-0.015em] text-forest">{c.title}</h3>
               <p className="mt-2 text-[15.5px] leading-relaxed text-forest/75">{c.body}</p>

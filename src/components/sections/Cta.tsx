@@ -1,34 +1,16 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
 import { Mark } from "@/components/brand/Mark";
 import { AndroidIcon, Button, GitHubIcon } from "@/components/ui";
 import { site } from "@/lib/site";
 
 /** Closing call to action: launching soon, watch the repo to hear first. */
 export function Cta() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const scale = useTransform(scrollYProgress, [0, 0.5], [0.9, 1]);
-  const rotate = useTransform(scrollYProgress, [0, 1], [-12, 12]);
-
   return (
     <section className="bg-paper px-3 pb-24 sm:px-5 sm:pb-32">
-      <motion.div
-        ref={ref}
-        style={{ scale }}
-        className="grain relative mx-auto max-w-6xl overflow-hidden rounded-[40px] bg-[radial-gradient(900px_600px_at_50%_0%,#d6f3e6_0%,#a8e6cf_55%,#8fd9bd_100%)] px-6 py-20 text-center sm:px-12 sm:py-28"
-      >
-        <motion.div style={{ rotate }} className="absolute -top-16 -left-16 opacity-30" aria-hidden>
-          <Mark size={220} variant="onMint" />
-        </motion.div>
-        <motion.div style={{ rotate }} className="absolute -right-20 -bottom-20 opacity-25" aria-hidden>
-          <Mark size={260} variant="onMint" />
-        </motion.div>
-
+      <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] bg-mint px-6 py-20 text-center sm:px-12 sm:py-24">
         <div className="relative flex flex-col items-center">
-          <div className="grid size-28 place-items-center rounded-[30px] bg-white shadow-[0_30px_60px_-20px_rgba(15,61,46,.4)] sm:size-32">
+          <div className="grid size-24 place-items-center rounded-[26px] bg-white">
             <Mark size={86} animate />
           </div>
           <p className="mt-8 inline-flex items-center gap-2 rounded-full bg-forest px-4 py-1.5 text-[13px] font-semibold text-white">
@@ -52,7 +34,7 @@ export function Cta() {
             On GitHub: Watch → Custom → Releases. Free, open source, no account.
           </p>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

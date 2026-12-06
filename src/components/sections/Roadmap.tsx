@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { Eyebrow, Reveal } from "@/components/ui";
+import { Reveal } from "@/components/ui";
 import { gsap, useGSAP } from "@/lib/gsap";
 
 type Status = "Building now" | "Next" | "Later";
@@ -64,12 +64,11 @@ export function Roadmap() {
   );
 
   return (
-    <section ref={root} className="bg-[linear-gradient(180deg,#f6f8f7_0%,#e9f7f0_100%)] py-24 sm:py-32">
+    <section ref={root} className="bg-paper py-24 sm:py-32">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[1fr_1.3fr]">
         <Reveal className="lg:sticky lg:top-32 lg:self-start">
-          <Eyebrow>What&apos;s next</Eyebrow>
-          <h2 className="mt-3 text-[36px] leading-[1.05] font-extrabold tracking-[-0.025em] text-forest sm:text-[52px]">
-            Launching soon. Getting better every week.
+          <h2 className="text-[36px] leading-[1.05] font-extrabold tracking-[-0.025em] text-forest sm:text-[52px]">
+            What&apos;s next
           </h2>
           <p className="mt-4 max-w-md text-[17px] leading-relaxed text-ink2">
             Everything above already works in the app. This is what we&apos;re building next, in the open.

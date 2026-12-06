@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useId, useState } from "react";
-import { Eyebrow, Reveal } from "@/components/ui";
+import { Reveal } from "@/components/ui";
 import { site } from "@/lib/site";
 
 const faqs = [
@@ -90,9 +90,8 @@ export function Faq() {
     <section id="faq" className="bg-paper py-24 sm:py-32">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[1fr_1.6fr]">
         <Reveal>
-          <Eyebrow>FAQ</Eyebrow>
-          <h2 className="mt-3 text-[36px] leading-[1.05] font-extrabold tracking-[-0.025em] text-forest sm:text-[52px]">
-            Questions, answered.
+          <h2 className="text-[36px] leading-[1.05] font-extrabold tracking-[-0.025em] text-forest sm:text-[52px]">
+            Questions
           </h2>
           <p className="mt-4 text-[16px] text-ink2">
             Something else?{" "}
