@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { AndroidIcon, Button } from "@/components/ui";
+import { introDelay } from "@/lib/intro";
 import { site } from "@/lib/site";
 import { HeroDemo } from "./HeroDemo";
 
@@ -15,7 +16,7 @@ function In({ children, delay = 0, className }: { children: React.ReactNode; del
       className={className}
       initial={{ opacity: 0, y: reduce ? 0 : 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7, delay, ease }}
+      transition={{ duration: 0.7, delay: delay + introDelay(), ease }}
     >
       {children}
     </motion.div>

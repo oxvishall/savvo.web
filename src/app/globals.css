@@ -110,6 +110,27 @@ html.lenis body {
   overscroll-behavior: contain;
 }
 
+/* Launch screen: white-topped logo on mint, the dark-mode logo on ink. Hidden on repeat loads, and hidden
+   after 4 s even if scripts never run. */
+.intro {
+  --mark-top: #ffffff;
+  --mark-bottom: #17785a;
+  animation: intro-fallback 0.3s 4s forwards;
+}
+[data-theme="dark"] .intro {
+  --mark-top: #1f5a45;
+  --mark-bottom: #a8e6cf;
+}
+[data-intro="seen"] .intro {
+  display: none;
+}
+@keyframes intro-fallback {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
