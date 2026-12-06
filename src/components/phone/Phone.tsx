@@ -1,38 +1,48 @@
 import type { ReactNode } from "react";
 
 /**
- * A modern phone frame, drawn in CSS (no device artwork). The screen is 300×620 design px; the whole phone
- * scales with `className` (e.g. a transform) so it fits small screens.
+ * An Android phone (Pixel-style: punch-hole camera, Android status bar, gesture bar), drawn in CSS. Savvo is
+ * Android-first, so the mockups never show an iPhone. The screen is 300×632 design px; scale the whole phone
+ * with `className` (e.g. a transform) to fit small screens.
  */
 export function Phone({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <div
-      className={`relative h-[652px] w-[320px] shrink-0 rounded-[52px] bg-[#111] p-[10px] shadow-[0_50px_100px_-30px_rgba(15,61,46,.45),inset_0_0_0_2px_#2a2a2c] ${className}`}
-    >
-      <div className="relative h-full w-full overflow-hidden rounded-[42px] bg-ios">
-        <div className="absolute top-2.5 left-1/2 z-30 h-[26px] w-[92px] -translate-x-1/2 rounded-full bg-black" />
-        <StatusBar />
-        {children}
+    <div className={`relative h-[652px] w-[320px] shrink-0 ${className}`}>
+      {/* Power and volume keys on the right edge. */}
+      <span className="absolute top-[150px] -right-[3px] h-14 w-[4px] rounded-r bg-[#2a2d2c]" aria-hidden />
+      <span className="absolute top-[230px] -right-[3px] h-24 w-[4px] rounded-r bg-[#2a2d2c]" aria-hidden />
+      <div className="relative h-full w-full rounded-[44px] bg-[#1b1d1c] p-[9px] shadow-[0_40px_80px_-30px_rgba(15,61,46,.45)]">
+        <div className="relative h-full w-full overflow-hidden rounded-[36px] bg-ios">
+          <span
+            className="absolute top-[11px] left-1/2 z-30 size-[13px] -translate-x-1/2 rounded-full bg-black ring-2 ring-black/40"
+            aria-hidden
+          />
+          <StatusBar />
+          {children}
+          <span
+            className="absolute bottom-[6px] left-1/2 z-30 h-[4px] w-[96px] -translate-x-1/2 rounded-full bg-ink/70"
+            aria-hidden
+          />
+        </div>
       </div>
     </div>
   );
 }
 
+/** Android status bar: time on the left, Wi-Fi, signal and battery on the right. */
 function StatusBar() {
   return (
-    <div className="absolute inset-x-0 top-0 z-20 flex h-11 items-center justify-between px-7 text-[12px] font-semibold text-ink">
+    <div className="absolute inset-x-0 top-0 z-20 flex h-9 items-center justify-between px-6 text-[12px] font-medium text-ink">
       <span>9:41</span>
-      <span className="flex items-center gap-1" aria-hidden>
-        <svg viewBox="0 0 18 12" className="h-2.5 w-4" fill="currentColor">
-          <rect x="0" y="8" width="3" height="4" rx="1" />
-          <rect x="5" y="5" width="3" height="7" rx="1" />
-          <rect x="10" y="2.5" width="3" height="9.5" rx="1" />
-          <rect x="15" y="0" width="3" height="12" rx="1" />
+      <span className="flex items-center gap-1.5" aria-hidden>
+        <svg viewBox="0 0 24 24" className="size-3.5" fill="currentColor">
+          <path d="M12 20.5 1.5 8.4C4.4 6 8 4.6 12 4.6s7.6 1.4 10.5 3.8L12 20.5z" />
         </svg>
-        <svg viewBox="0 0 26 12" className="h-2.5 w-5" fill="none" stroke="currentColor">
-          <rect x="0.5" y="0.5" width="22" height="11" rx="3" opacity=".4" />
-          <rect x="2" y="2" width="17" height="8" rx="1.8" fill="currentColor" stroke="none" />
-          <path d="M24.5 4v4" strokeLinecap="round" opacity=".4" />
+        <svg viewBox="0 0 24 24" className="size-3.5" fill="currentColor">
+          <path d="M21 3v18H3L21 3z" />
+        </svg>
+        <svg viewBox="0 0 12 22" className="h-3.5 w-2" fill="currentColor">
+          <path d="M4 0h4v2h2.2c.9 0 1.8.8 1.8 1.8v16.4c0 1-.9 1.8-1.8 1.8H1.8C.8 22 0 21.2 0 20.2V3.8C0 2.8.8 2 1.8 2H4V0z" />
         </svg>
       </span>
     </div>

@@ -117,7 +117,7 @@ export function HeroDemo() {
                 animate={{ y: 0, opacity: 1, scale: 1 }}
                 exit={{ y: 120, opacity: 0, scale: 0.6, filter: "blur(4px)" }}
                 transition={{ type: "spring", stiffness: 260, damping: 26 }}
-                className="absolute inset-x-2.5 top-11 z-40 rounded-[22px] bg-white/95 p-3 shadow-[0_18px_40px_-12px_rgba(0,0,0,.35)] ring-1 ring-black/5 backdrop-blur"
+                className="absolute inset-x-2 top-10 z-40 rounded-[24px] bg-white p-3.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,.35)] ring-1 ring-black/5 backdrop-blur"
               >
                 <Notification source={current.source} />
               </motion.div>
@@ -165,28 +165,22 @@ export function HeroDemo() {
 
 function Notification({ source }: { source: Source }) {
   const sms = source.kind === "sms";
+  // Android heads-up notification: small app icon and app name, then sender and message.
   return (
-    <div className="flex gap-2.5">
-      <span
-        className={`grid size-8 shrink-0 place-items-center rounded-full text-[12px] font-bold text-white ${
-          sms ? "bg-[#1a73e8]" : "bg-forest"
-        }`}
-        aria-hidden
-      >
-        {sms ? (
-          <svg viewBox="0 0 24 24" className="size-4" fill="currentColor">
-            <path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z" />
-          </svg>
-        ) : (
-          "₹"
-        )}
-      </span>
-      <div className="min-w-0">
-        <p className="text-[11px] text-ink2">
-          <span className="font-semibold text-ink">{source.from}</span> · {sms ? "Messages" : "Payment app"} · now
-        </p>
-        <p className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-ink">{source.text}</p>
-      </div>
+    <div>
+      <p className="flex items-center gap-1.5 text-[11px] text-ink2">
+        <span
+          className={`grid size-4 place-items-center rounded-full text-[9px] font-bold text-white ${
+            sms ? "bg-[#1a73e8]" : "bg-forest"
+          }`}
+          aria-hidden
+        >
+          {sms ? "✉" : "₹"}
+        </span>
+        {sms ? "Messages" : source.from} · now
+      </p>
+      <p className="mt-1.5 text-[13px] font-semibold text-ink">{sms ? source.from : "Payment sent"}</p>
+      <p className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-ink2">{source.text}</p>
     </div>
   );
 }

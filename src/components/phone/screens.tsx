@@ -10,25 +10,30 @@ const pop = (delay: number) => ({
   transition: { duration: 0.5, delay, ease },
 });
 
-/** Messages app: the bank's SMS arrives. */
+/** Android Messages: the bank's SMS arrives. */
 export function SmsScreen() {
   return (
-    <div className="absolute inset-0 bg-white pt-12">
-      <div className="flex flex-col items-center border-b border-ios pb-3">
-        <span className="grid size-11 place-items-center rounded-full bg-[#1a73e8] text-sm font-bold text-white">HB</span>
-        <span className="mt-1 text-[13px] font-semibold text-ink">VM-HDFCBK</span>
-        <span className="text-[10.5px] text-ink2">Business · verified sender</span>
+    <div className="absolute inset-0 bg-white pt-10">
+      <div className="flex items-center gap-3 px-4 pb-3">
+        <span className="text-[18px] text-ink" aria-hidden>
+          ←
+        </span>
+        <span className="grid size-9 place-items-center rounded-full bg-[#1a73e8] text-[13px] font-bold text-white">H</span>
+        <span>
+          <span className="block text-[14px] font-semibold text-ink">VM-HDFCBK</span>
+          <span className="block text-[10.5px] text-ink2">Verified business</span>
+        </span>
       </div>
-      <div className="space-y-3 px-3 pt-4">
-        <p className="text-center text-[10.5px] text-ink2">Today 8:41 PM</p>
-        <motion.div {...pop(0.1)} className="max-w-[86%] rounded-[18px] rounded-bl-md bg-ios px-3.5 py-2.5 text-[12.5px] leading-snug text-ink">
+      <div className="space-y-3 px-3 pt-3">
+        <p className="text-center text-[10.5px] text-ink2">Today · 8:41 PM</p>
+        <motion.div {...pop(0.1)} className="max-w-[86%] rounded-[20px] rounded-tl-md bg-ios px-3.5 py-2.5 text-[12.5px] leading-snug text-ink">
           Rs.250.00 debited from a/c **4821 to VPA swiggy.food@axis on 06-12-26. UPI Ref 634218875120.
         </motion.div>
         <motion.div {...pop(0.5)} className="flex items-center gap-2 rounded-2xl bg-mint/40 px-3 py-2.5 text-[12px] font-medium text-forest">
           <svg viewBox="0 0 16 16" className="size-4 shrink-0" fill="currentColor" aria-hidden>
             <path d="M6.4 11.2 3.2 8l1.1-1.1 2.1 2.1 5.3-5.3L12.8 4.8z" />
           </svg>
-          Savvo read this. Logged in under a second.
+          Savvo logged this payment.
         </motion.div>
       </div>
     </div>

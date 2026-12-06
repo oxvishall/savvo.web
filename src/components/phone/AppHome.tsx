@@ -173,7 +173,7 @@ export function AppHome({
 function TabBar() {
   const tabs = ["Home", "Activity", "", "Insights", "Settings"];
   return (
-    <div className="absolute inset-x-3 bottom-3 flex h-[62px] items-center justify-around rounded-[31px] bg-white/80 shadow-[0_8px_24px_rgba(0,0,0,.08)] backdrop-blur-md">
+    <div className="absolute inset-x-3 bottom-5 flex h-[62px] items-center justify-around rounded-[31px] bg-white/80 shadow-[0_8px_24px_rgba(0,0,0,.08)] backdrop-blur-md">
       {tabs.map((t, i) =>
         t === "" ? (
           <span key={i} className="grid size-11 place-items-center rounded-full bg-deep text-2xl leading-none text-white">
