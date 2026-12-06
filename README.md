@@ -25,14 +25,18 @@ npm run build && npm start
 
 ```
 src/
-  app/                 layout (fonts, metadata), page (section order), icons and Open Graph image
-  lib/site.ts          name, tagline, description and links: all site copy about the app starts here
-  lib/gsap.ts          GSAP + ScrollTrigger registration
+  app/                 layout (fonts, metadata), page, robots, sitemap, manifest, llms.txt routes, icons, share images
+  lib/                 site.ts (name, tagline, links), faqs.ts, llms.ts, theme.ts, intro.ts, gsap.ts
   components/
-    brand/             Mark (the rising tick, with dip-and-rise) and Wordmark ("savvo | UPI expense tracker")
-    phone/             CSS phone frame, the app's Home screen and the step screens
+    brand/             Mark (the rising tick) and Wordmark ("savvo | UPI expense tracker")
+    phone/             Android phone frame, the app's Home screen and the step screens
     sections/          Nav, Hero (+ live demo), HowItWorks, SmallPayments, WorksWith, Features,
                        Privacy, Roadmap, Faq, Cta, Footer
+    IntroLoader.tsx    launch screen, once per visit
+    ThemeToggle.tsx    light / dark
+    JsonLd.tsx         structured data (app, website, FAQ)
     SmoothScroll.tsx   Lenis on GSAP's ticker
-    ui.tsx             Button, Reveal, Eyebrow, icons, rupee formatting
+    ui.tsx             Button, Reveal, icons, rupee formatting
+banners/               source and render script for the share image and X / LinkedIn banners
+public/                icons and banners
 ```
