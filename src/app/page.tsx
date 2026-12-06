@@ -1,3 +1,4 @@
+import { Faq } from "@/components/sections/Faq";
 import { Features } from "@/components/sections/Features";
 import { Hero } from "@/components/sections/Hero";
 import { HowItWorks } from "@/components/sections/HowItWorks";
@@ -19,6 +20,7 @@ export default function Home() {
         <Features />
         <Privacy />
         <Roadmap />
+        <Faq />
         <div className="h-[60vh]" />
       </main>
     </>
