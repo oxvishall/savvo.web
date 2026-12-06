@@ -134,10 +134,9 @@ export function AppHome({
         <div className="mt-2 flex h-[58px] items-end justify-between gap-2">
           {week.map((h, i) => (
             <div key={i} className="flex flex-1 flex-col items-center gap-1">
-              <motion.div
-                className={`w-full rounded-[6px] ${i === 6 ? "bg-deep" : "bg-mint"}`}
-                animate={{ height: `${Math.max(i === 6 ? Math.min(0.2 + today / 2500, 1) : h, 0.06) * 46}px` }}
-                transition={{ type: "spring", stiffness: 120, damping: 18 }}
+              <div
+                className={`w-full rounded-[6px] transition-[height] duration-700 ease-[var(--ease-out-back)] ${i === 6 ? "bg-deep" : "bg-mint"}`}
+                style={{ height: `${Math.max(i === 6 ? Math.min(0.2 + today / 2500, 1) : h, 0.06) * 46}px` }}
               />
               <span className={`text-[9.5px] ${i === 6 ? "font-bold text-deep" : "text-ink2"}`}>
                 {"MTWTFSS"[i]}
