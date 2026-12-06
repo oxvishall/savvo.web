@@ -21,15 +21,33 @@ const apps = [
   "Kotak",
 ];
 
-function Row({ items, label }: { items: string[]; label: string }) {
+/** One endless strip of names; the list is repeated once so the loop is seamless. */
+function Row({ items, reverse = false, label }: { items: string[]; reverse?: boolean; label: string }) {
   return (
-    <ul className="mx-auto flex max-w-4xl flex-wrap justify-center gap-2 px-5" aria-label={label}>
-      {items.map((name) => (
-        <li key={name} className="rounded-full bg-surface px-4 py-2 text-[14.5px] font-medium text-heading ring-1 ring-line">
-          {name}
-        </li>
-      ))}
-    </ul>
+    <div className="marquee-wrap overflow-hidden py-1.5 [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
+      <ul
+        className={`marquee flex w-max gap-3 px-1.5 ${reverse ? "marquee-reverse" : ""}`}
+        style={{ ["--marquee-duration" as string]: `${items.length * 3.2}s` }}
+        aria-label={label}
+      >
+        {[...items, ...items].map((name, i) => {
+          const copy = i >= items.length;
+          return (
+            <li
+              key={i}
+              data-copy={copy || undefined}
+              aria-hidden={copy || undefined}
+              className="flex items-center gap-2.5 rounded-full bg-surface py-2 pr-5 pl-2 text-[15px] font-medium whitespace-nowrap text-heading ring-1 ring-line"
+            >
+              <span className="grid size-7 place-items-center rounded-full bg-mint/40 text-[12px] font-bold text-accent" aria-hidden>
+                {name.replace(/^\+ /, "").charAt(0).toUpperCase()}
+              </span>
+              {name}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
 
@@ -42,12 +60,12 @@ export function WorksWith() {
         </h2>
       </Reveal>
       <div className="mt-10 space-y-3">
-        <p className="text-center text-[13px] font-bold tracking-[0.16em] text-ink2 uppercase">Bank SMS</p>
+        <p className="text-center text-[15px] font-semibold text-ink2">Bank SMS</p>
         <Row items={banks} label="Bank SMS formats Savvo reads" />
-        <p className="pt-4 text-center text-[13px] font-bold tracking-[0.16em] text-ink2 uppercase">
+        <p className="pt-4 text-center text-[15px] font-semibold text-ink2">
           Payment app alerts
         </p>
-        <Row items={apps} label="Payment apps whose alerts Savvo can read" />
+        <Row items={apps} reverse label="Payment apps whose alerts Savvo can read" />
       </div>
       <p className="mx-auto mt-8 max-w-xl px-5 text-center text-[12.5px] text-ink2">
         Names belong to their owners. Savvo isn&apos;t affiliated with or endorsed by any bank or payment app.
