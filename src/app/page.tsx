@@ -1,5 +1,7 @@
+import { Cta } from "@/components/sections/Cta";
 import { Faq } from "@/components/sections/Faq";
 import { Features } from "@/components/sections/Features";
+import { Footer } from "@/components/sections/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { Nav } from "@/components/sections/Nav";
@@ -21,8 +23,9 @@ export default function Home() {
         <Privacy />
         <Roadmap />
         <Faq />
-        <div className="h-[60vh]" />
+        <Cta />
       </main>
+      <Footer />
     </>
   );
 }

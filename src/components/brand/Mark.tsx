@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { useId } from "react";
 
 /** Same geometry as branding/logo/savvo-mark.svg in the app repo (64×64 design space). */
 const TOP = "M6.165 34.928L24.598 43.343 53.578 17.496A26 26 0 0 0 6.165 34.928Z";
@@ -28,6 +29,7 @@ export function Mark({ size = 40, variant = "light", animate = false, className 
   const reduce = useReducedMotion();
   const c = variants[variant];
   const dip = animate && !reduce;
+  const clip = `coin-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   return (
     <motion.svg
       width={size}
@@ -42,12 +44,12 @@ export function Mark({ size = 40, variant = "light", animate = false, className 
       viewport={{ once: true, amount: 0.8 }}
     >
       <defs>
-        <clipPath id={`coin-${variant}`}>
+        <clipPath id={clip}>
           <circle cx="32" cy="32" r="26" />
         </clipPath>
       </defs>
       <path d={TOP} fill={c.top} />
-      <g clipPath={`url(#coin-${variant})`}>
+      <g clipPath={`url(#${clip})`}>
         <motion.path
           d={BOTTOM}
           fill={c.bottom}
