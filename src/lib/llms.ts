@@ -51,6 +51,12 @@ Tagline: ${site.tagline}.
 - [FAQ](${site.url}/#faq)
 - [Source code](${site.repo}): Flutter app, MIT licensed
 - [Releases](${site.releases}): watch for the launch
+- [Privacy policy](${site.url}/privacy): what the app reads and that it all stays on the phone
+- [Data safety](${site.url}/data-safety): no data collected or shared
+- [Permissions](${site.url}/permissions): SMS, Notification access and Usage access, and why
+- [Delete your data](${site.url}/delete-data)
+- [Terms of use](${site.url}/terms)
+- [Support](${site.url}/support): ${site.contactEmail}
 - [Full text for LLMs](${site.url}/llms-full.txt)
 
 ## Key facts
