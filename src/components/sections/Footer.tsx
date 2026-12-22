@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { Mark } from "@/components/brand/Mark";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { site } from "@/lib/site";
@@ -23,12 +24,25 @@ const columns = [
       { label: `${site.license} license`, href: `${site.repo}/blob/main/LICENSE` },
     ],
   },
+  {
+    title: "Legal",
+    links: [
+      { label: "Privacy policy", href: "/privacy" },
+      { label: "Data safety", href: "/data-safety" },
+      { label: "Permissions", href: "/permissions" },
+      { label: "Delete your data", href: "/delete-data" },
+      { label: "Terms of use", href: "/terms" },
+      { label: "Support", href: "/support" },
+    ],
+  },
 ];
 
 export function Footer() {
+  // Section links ("#how") point back to the home page from other pages.
+  const base = usePathname() === "/" ? "" : "/";
   return (
     <footer className="relative overflow-hidden bg-forest text-white">
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-12 px-5 pt-20 pb-10 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-12 px-5 pt-20 pb-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="col-span-2 md:col-span-1">
           <div className="flex items-center gap-3">
             <Mark size={40} variant="dark" />
@@ -45,10 +59,11 @@ export function Footer() {
             <ul className="mt-4 space-y-1">
               {c.links.map((l) => {
                 const external = l.href.startsWith("http");
+                const href = l.href.startsWith("#") ? base + l.href : l.href;
                 return (
                   <li key={l.label}>
                     <a
-                      href={l.href}
+                      href={href}
                       target={external ? "_blank" : undefined}
                       rel={external ? "noopener noreferrer" : undefined}
                       className="inline-flex min-h-10 items-center text-[15px] text-white/75 transition-colors hover:text-white"

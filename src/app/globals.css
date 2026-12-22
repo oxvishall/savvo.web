@@ -167,3 +167,92 @@ html.lenis body {
     display: none;
   }
 }
+
+/* Policy and help pages (LegalPage): a calm, readable column. */
+.legal .legal-lead {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-heading);
+}
+.legal h2 {
+  margin-top: 48px;
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-heading);
+}
+.legal h3 {
+  margin-top: 28px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-heading);
+}
+.legal p,
+.legal li {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-ink);
+}
+.legal p {
+  margin-top: 14px;
+}
+.legal ul,
+.legal ol {
+  margin-top: 14px;
+  padding-left: 22px;
+}
+.legal ul {
+  list-style: disc;
+}
+.legal ol {
+  list-style: decimal;
+}
+.legal li {
+  margin-top: 6px;
+}
+.legal strong {
+  font-weight: 600;
+  color: var(--color-heading);
+}
+.legal a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.legal .table-wrap {
+  margin-top: 18px;
+  overflow-x: auto;
+  border-radius: 20px;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+}
+.legal table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.legal th,
+.legal td {
+  padding: 12px 16px;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.55;
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-ink);
+}
+.legal th {
+  font-weight: 600;
+  color: var(--color-heading);
+  background: var(--color-ios);
+}
+.legal tr:last-child td {
+  border-bottom: 0;
+}
+.legal .callout {
+  margin-top: 20px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+}

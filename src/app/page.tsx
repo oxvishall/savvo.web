@@ -1,3 +1,4 @@
+import { IntroLoader } from "@/components/IntroLoader";
 import { JsonLd } from "@/components/JsonLd";
 import { Cta } from "@/components/sections/Cta";
 import { Faq } from "@/components/sections/Faq";
@@ -14,6 +15,8 @@ import { WorksWith } from "@/components/sections/WorksWith";
 export default function Home() {
   return (
     <>
+      {/* The launch screen plays on the home page only, not on policy pages. */}
+      <IntroLoader />
       <JsonLd />
       <Nav />
       <main>

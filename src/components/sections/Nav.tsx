@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Mark } from "@/components/brand/Mark";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -17,6 +18,8 @@ const links = [
 /** Floating nav: clear over the hero, solid once you scroll. */
 export function Nav() {
   const { scrollY } = useScroll();
+  // On other pages (privacy, terms…) section links go back to the home page.
+  const base = usePathname() === "/" ? "" : "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
@@ -32,7 +35,7 @@ export function Nav() {
         }`}
         aria-label="Main"
       >
-        <a href="#top" className="flex min-h-11 items-center gap-2" aria-label="Savvo home">
+        <a href={base ? "/" : "#top"} className="flex min-h-11 items-center gap-2" aria-label="Savvo home">
           <Mark size={30} />
           <span className="text-[22px] font-extrabold tracking-[-0.005em] text-heading">savvo</span>
         </a>
@@ -41,7 +44,7 @@ export function Nav() {
           {links.map((l) => (
             <li key={l.href}>
               <a
-                href={l.href}
+                href={base + l.href}
                 className="rounded-full px-4 py-2 text-[15px] font-medium text-heading/75 transition-colors hover:bg-line hover:text-heading"
               >
                 {l.label}
@@ -96,7 +99,7 @@ export function Nav() {
             {links.map((l, i) => (
               <motion.a
                 key={l.href}
-                href={l.href}
+                href={base + l.href}
                 onClick={() => setOpen(false)}
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}

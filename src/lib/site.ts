@@ -9,6 +9,12 @@ export const site = {
   repo: "https://github.com/oxvishall/savvo.app",
   releases: "https://github.com/oxvishall/savvo.app/releases",
   license: "MIT",
+  /** Public contact for the privacy policy, support and Play listing. */
+  contactEmail: "dev.vishalaakash@gmail.com",
+  /** Who makes Savvo (the Play developer). */
+  developer: "oxvishall",
+  /** Effective date of the privacy policy and terms. */
+  policyUpdated: "2026-12-22",
   /** Last meaningful content change; used by the sitemap. */
   updated: "2026-12-06",
   keywords: [
