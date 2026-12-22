@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LegalPage } from "@/components/LegalPage";
 import { site } from "@/lib/site";
 
@@ -45,7 +46,7 @@ export default function SupportPage() {
                 <strong>Common questions</strong>
               </td>
               <td>
-                <a href="/#faq">FAQ</a> on the home page.
+                <Link href="/#faq">FAQ</Link> on the home page.
               </td>
             </tr>
           </tbody>
