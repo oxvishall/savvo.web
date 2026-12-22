@@ -47,6 +47,8 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title, description: site.description },
   formatDetection: { telephone: false, email: false, address: false },
+  // Google Search Console ownership (URL-prefix property https://savvo.oxvishall.xyz/). Keep it, or Search Console unverifies the site.
+  verification: { google: "XivdeB2Hw_MmKawjCSBWiFIEvZcA-wDBHYfd5T3hVUM" },
 };
 
 export const viewport: Viewport = {
