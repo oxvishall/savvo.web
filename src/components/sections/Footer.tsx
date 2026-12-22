@@ -49,7 +49,7 @@ export function Footer() {
             <Wordmark size={30} tone="light" />
           </div>
           <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/65">
-            {site.tagline}. A UPI expense tracker that fills itself in from your bank SMS, and keeps everything on
+            {site.tagline}. A UPI expense tracker that fills itself in from your bank SMS, and keeps your payments on
             your phone.
           </p>
         </div>

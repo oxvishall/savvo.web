@@ -6,11 +6,11 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { site } from "@/lib/site";
 
 const statement =
-  "Your money stays on your phone. No account, no sign-up, no servers. Savvo reads only messages from banks, never your personal chats, and nothing leaves your phone unless you export it.";
+  "Your money stays on your phone. No account, no sign-up. Savvo reads only messages from banks, never your personal chats, and your payments never leave your phone unless you export them.";
 
 const promises = [
   {
-    title: "No account, no servers",
+    title: "No account, no uploads",
     body: "There's nothing to sign up for and nowhere for your payments to be uploaded. They live in a database on your phone.",
     icon: "M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3zm-1 14-4-4 1.4-1.4 2.6 2.6 5.6-5.6L18 9l-7 7z",
   },

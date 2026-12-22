@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Privacy policy",
   description:
-    "Savvo keeps your payments on your phone. It has no account, no servers and no internet permission, and never sells or shares your data.",
+    "Savvo keeps your SMS and payments on your phone. It has no account and never sells or shares your data. Only anonymous usage stats are sent, and you can turn them off.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -16,9 +16,9 @@ export default function PrivacyPage() {
       updated={site.policyUpdated}
       lead={
         <p>
-          Savvo works entirely on your phone. It has no account, no servers and no internet permission, so your
-          payments, messages and settings never leave your device. We don&apos;t collect, sell or share any personal
-          data.
+          Savvo works on your phone. It has no account, and your bank messages, payments, payees and amounts never
+          leave your device. The only thing it sends is anonymous usage stats (which screens and features are used),
+          which you can turn off. We never sell or share your data.
         </p>
       }
     >
@@ -92,8 +92,31 @@ export default function PrivacyPage() {
         send it to then has that copy.
       </p>
       <p>
-        Savvo contains no advertising, analytics or crash-reporting SDKs. Google Play installs and updates the app and
-        handles any purchases; Google&apos;s own privacy policy covers what Google Play collects.
+        Savvo contains no advertising or crash-reporting SDKs. The only third-party service is Firebase Analytics for
+        the anonymous usage stats described below. Google Play installs and updates the app and handles any
+        purchases; Google&apos;s own privacy policy covers what Google Play collects.
+      </p>
+
+      <h2>Usage stats</h2>
+      <p>
+        To learn which features people use, the app sends anonymous usage stats through Google&apos;s Firebase
+        Analytics: when the app is opened, which tab is shown, and five events (finishing setup, turning on bank SMS,
+        adding a payment by hand, unlocking a feature, exporting a report). Firebase adds a random app instance ID,
+        your device model, Android version and approximate location (city or country, worked out from your IP address).
+      </p>
+      <p>
+        Usage stats <strong>never</strong> include your messages, payees, amounts, account numbers, balances or
+        anything you type, and Savvo doesn&apos;t use the advertising ID. Turn them off any time in{" "}
+        <strong>Settings → Data → Share usage stats</strong>. Google keeps this data for up to 14 months; its use is
+        covered by{" "}
+        <a href="https://policies.google.com/privacy" rel="noopener">
+          Google&apos;s privacy policy
+        </a>
+        .
+      </p>
+      <p>
+        This website uses the same Firebase Analytics to count page views. It sets Google Analytics cookies, with
+        Google signals and ad personalisation turned off.
       </p>
 
       <h2>Keeping and deleting your data</h2>
@@ -101,7 +124,8 @@ export default function PrivacyPage() {
         Your data stays on your phone until you delete it. You can delete single payments in the app, clear all of
         Savvo&apos;s data from Android&apos;s settings, or uninstall the app, which removes everything because there are
         no backups. Step-by-step instructions are on <a href="/delete-data">Delete your data</a>. We hold no copy of
-        your data, so there is nothing to delete on our side.
+        your payments or messages. To have your anonymous usage stats deleted, email us and we&apos;ll delete them
+        from Firebase.
       </p>
 
       <h2>Children</h2>

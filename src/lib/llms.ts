@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 
 // Plain-Markdown descriptions for AI assistants (https://llmstxt.org). Facts only: what ships today, what's planned.
 
-const summary = `Savvo is a free, open-source UPI expense tracker for Android, launching soon on the Play Store. It reads the user's bank SMS, logs every UPI payment by itself, sorts it into categories and points out spending patterns. There is no account and no server: payments are stored only on the phone. Formerly called Nazar.`;
+const summary = `Savvo is a free, open-source UPI expense tracker for Android, launching soon on the Play Store. It reads the user's bank SMS, logs every UPI payment by itself, sorts it into categories and points out spending patterns. There is no account and payments are stored only on the phone. Formerly called Nazar.`;
 
 const features = `## What it does today
 
@@ -21,9 +21,9 @@ const features = `## What it does today
 
 const privacy = `## Privacy
 
-- No account, no sign-up, no servers. Data lives in an on-device database.
+- No account, no sign-up. Payments live in an on-device database and are never uploaded.
 - Android and iCloud backups are switched off for Savvo, so history is never copied off the phone silently.
-- Nothing leaves the phone unless the user exports a report.
+- SMS, payees and amounts never leave the phone unless the user exports a report. The app sends anonymous usage stats (Firebase Analytics: screens and feature use only), which users can turn off in Settings. No ads, no advertising ID.
 - Open source under the ${site.license} license: ${site.repo}`;
 
 const roadmap = `## Planned (not shipped yet)
@@ -52,7 +52,7 @@ Tagline: ${site.tagline}.
 - [Source code](${site.repo}): Flutter app, MIT licensed
 - [Releases](${site.releases}): watch for the launch
 - [Privacy policy](${site.url}/privacy): what the app reads and that it all stays on the phone
-- [Data safety](${site.url}/data-safety): no data collected or shared
+- [Data safety](${site.url}/data-safety): only anonymous usage stats collected; nothing shared
 - [Permissions](${site.url}/permissions): SMS, Notification access and Usage access, and why
 - [Delete your data](${site.url}/delete-data)
 - [Terms of use](${site.url}/terms)
@@ -63,7 +63,7 @@ Tagline: ${site.tagline}.
 
 - Platform: Android (iPhone planned). Price: free. Country: India (UPI).
 - Status: launching soon on the Play Store; not available to download yet.
-- Data: stays on the phone; no account or server.
+- Data: payments stay on the phone; no account; optional anonymous usage stats.
 `;
 }
 

@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Data safety",
   description:
-    "Savvo collects no data and shares no data. Bank SMS, payment alerts and your payments are processed on your phone only.",
+    "Savvo collects only anonymous usage stats and shares no data. Bank SMS, payment alerts and your payments are processed on your phone only.",
   alternates: { canonical: "/data-safety" },
 };
 
@@ -24,8 +24,8 @@ export default function DataSafetyPage() {
       updated={site.policyUpdated}
       lead={
         <p>
-          Savvo collects no data and shares no data. Everything it reads is processed and kept on your phone, and the
-          app has no internet permission to send it anywhere.
+          Savvo shares no data. Your bank SMS, payment alerts and payments are processed and kept on your phone. The
+          only data collected is anonymous usage stats, which you can turn off.
         </p>
       }
     >
@@ -35,19 +35,37 @@ export default function DataSafetyPage() {
       </p>
 
       <h2>Data collected</h2>
-      <p>
-        <strong>None.</strong> Savvo doesn&apos;t send any data from your phone to us or anyone else, so nothing is
-        collected in Google Play&apos;s sense.
-      </p>
+      <p>For analytics only, through Firebase Analytics. Optional: turn it off in Settings → Data → Share usage stats.</p>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data type</th>
+              <th>What it is</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>App activity: app interactions</td>
+              <td>App opens, which tab is shown, and five feature events (no amounts, payees or text)</td>
+            </tr>
+            <tr>
+              <td>Device or other IDs</td>
+              <td>A random Firebase app instance ID (not the advertising ID)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2>Data shared with third parties</h2>
       <p>
-        <strong>None.</strong> There are no advertising, analytics or crash-reporting SDKs. Data only leaves your phone
-        when you export a report and choose where to send it.
+        <strong>None.</strong> Firebase processes usage stats for us as a service provider; it isn&apos;t shared with
+        anyone else. There are no advertising or crash-reporting SDKs. Your payments only leave your phone when you
+        export a report and choose where to send it.
       </p>
 
       <h2>Data processed only on your phone</h2>
-      <p>Savvo uses this data on the device to do its job. It never leaves the phone.</p>
+      <p>Savvo uses this data on the device to do its job. It never leaves the phone and is never part of usage stats.</p>
       <div className="table-wrap">
         <table>
           <thead>
@@ -75,7 +93,7 @@ export default function DataSafetyPage() {
               <td>
                 <strong>Data sent over the internet</strong>
               </td>
-              <td>Never: the Android app has no internet permission.</td>
+              <td>Only usage stats, encrypted in transit (HTTPS). SMS and payments are never sent.</td>
             </tr>
             <tr>
               <td>
@@ -96,7 +114,7 @@ export default function DataSafetyPage() {
               <td>
                 <strong>Account</strong>
               </td>
-              <td>None: there is no sign-up and nothing to delete on our side.</td>
+              <td>None: there is no sign-up. Email us to delete your usage stats.</td>
             </tr>
             <tr>
               <td>

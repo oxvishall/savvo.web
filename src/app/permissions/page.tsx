@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Permissions",
   description:
-    "Why Savvo asks for SMS, Notification access and Usage access, what it reads, and what it never does. No internet, contacts, location or camera.",
+    "Why Savvo asks for SMS, Notification access and Usage access, what it reads, and what it never does. No contacts, location or camera.",
   alternates: { canonical: "/permissions" },
 };
 
@@ -83,8 +83,8 @@ export default function PermissionsPage() {
 
       <h2>What Savvo doesn&apos;t ask for</h2>
       <p>
-        No internet, contacts, location, camera, microphone, phone calls or files. With no internet permission, the app
-        can&apos;t send anything off your phone even if it wanted to.
+        No contacts, location, camera, microphone, phone calls or files. Internet access is used only to send
+        anonymous usage stats (which you can turn off in Settings); your messages and payments are never sent.
       </p>
 
       <h2>Turning access off</h2>

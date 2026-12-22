@@ -5,7 +5,7 @@ export const site = {
   descriptor: "UPI expense tracker",
   tagline: "Get savvy with your money",
   description:
-    "Savvo logs every UPI payment by itself from your bank SMS, sorts it into categories and tells you what it noticed. No typing, no servers: your money stays on your phone. Launching soon on Android.",
+    "Savvo logs every UPI payment by itself from your bank SMS, sorts it into categories and tells you what it noticed. No typing, no uploads: your payments stay on your phone. Launching soon on Android.",
   repo: "https://github.com/oxvishall/savvo.app",
   releases: "https://github.com/oxvishall/savvo.app/releases",
   license: "MIT",

@@ -45,7 +45,7 @@ export function Hero() {
           <In delay={0.16}>
             <p className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-ink2 sm:text-[19px] lg:mx-0">
               Savvo reads your bank SMS, logs every payment, sorts it into categories and tells you what it noticed.
-              Your data never leaves your phone.
+              Your messages and payments never leave your phone.
             </p>
           </In>
           <In delay={0.24} className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
