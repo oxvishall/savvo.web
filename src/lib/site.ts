@@ -32,10 +32,6 @@ export const site = {
     "open source expense tracker",
     "Android expense tracker",
   ],
-  /** Absolute origin for Open Graph URLs: SITE_URL, then Vercel's production URL, then localhost. */
-  url:
-    process.env.SITE_URL ??
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "http://localhost:3000"),
+  /** Absolute origin for canonical, Open Graph and sitemap URLs: the live domain (SITE_URL overrides it). */
+  url: process.env.SITE_URL ?? "https://savvo.oxvishall.xyz",
 } as const;
