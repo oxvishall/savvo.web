@@ -13,6 +13,7 @@ const columns = [
       { label: "Features", href: "#features" },
       { label: "Privacy", href: "#privacy" },
       { label: "FAQ", href: "#faq" },
+      { label: "Guides", href: "/guides" },
     ],
   },
   {

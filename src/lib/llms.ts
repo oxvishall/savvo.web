@@ -1,4 +1,5 @@
 import { faqs } from "@/lib/faqs";
+import { guides } from "@/lib/guides";
 import { site } from "@/lib/site";
 
 // Plain-Markdown descriptions for AI assistants (https://llmstxt.org). Facts only: what ships today, what's planned.
@@ -58,6 +59,10 @@ Tagline: ${site.tagline}.
 - [Terms of use](${site.url}/terms)
 - [Support](${site.url}/support): ${site.contactEmail}
 - [Full text for LLMs](${site.url}/llms-full.txt)
+
+## Guides
+
+${guides.map((g) => `- [${g.title}](${site.url}/guides/${g.slug}): ${g.description}`).join("\n")}
 
 ## Key facts
 
