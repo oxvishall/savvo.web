@@ -19,7 +19,7 @@ const poppins = localFont({
   ],
 });
 
-const title = `${site.fullName} · ${site.tagline}`;
+const title = site.seoTitle;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

@@ -11,6 +11,14 @@ export const faqs: { q: string; a: string }[] = [
     a: `Yes. Savvo is free and open source under the ${site.license} license. No account, no sign-up.`,
   },
   {
+    q: "Does Savvo have ads?",
+    a: "No. Savvo is an ad-free expense tracker: no banner ads, no pop-ups and no advertising ID. Your spending is never used to sell you anything.",
+  },
+  {
+    q: "What makes Savvo a smart expense tracker?",
+    a: "You don't type payments in. Savvo reads your bank SMS and payment-app alerts, logs each UPI, card and bank payment, picks a category, merges the same payment reported twice and learns from your corrections. It also spots small payments your bank didn't text about.",
+  },
+  {
     q: "Does my data leave my phone?",
     a: "Your payments and messages don't. They're stored only on your phone, phone backups are turned off for Savvo, and they're never uploaded; they only leave when you export a report yourself. The app sends anonymous usage stats (which screens are used, never amounts or messages), and you can turn that off in Settings.",
   },

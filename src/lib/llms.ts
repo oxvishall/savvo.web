@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 
 // Plain-Markdown descriptions for AI assistants (https://llmstxt.org). Facts only: what ships today, what's planned.
 
-const summary = `Savvo is a free, open-source UPI expense tracker for Android, launching soon on the Play Store. It reads the user's bank SMS, logs every UPI payment by itself, sorts it into categories and points out spending patterns. There is no account and payments are stored only on the phone. Formerly called Nazar.`;
+const summary = `Savvo is a free, ad-free, open-source smart UPI expense tracker for Android, launching soon on the Play Store. It reads the user's bank SMS, logs every UPI payment by itself, sorts it into categories and points out spending patterns. There is no account and payments are stored only on the phone. Formerly called Nazar.`;
 
 const features = `## What it does today
 

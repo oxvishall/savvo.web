@@ -4,8 +4,10 @@ export const site = {
   fullName: "Savvo: UPI Expense Tracker",
   descriptor: "UPI expense tracker",
   tagline: "Get savvy with your money",
+  /** Page title for search results (about 60 characters, leads with the phrases people search for). */
+  seoTitle: "Savvo: Smart, Ad-Free UPI Expense Tracker for India",
   description:
-    "Savvo logs every UPI payment by itself from your bank SMS, sorts it into categories and tells you what it noticed. No typing, no uploads: your payments stay on your phone. Launching soon on Android.",
+    "Savvo is a smart, ad-free UPI expense tracker for Android. It logs every payment by itself from your bank SMS and sorts it into categories. No typing, no account, and your payments stay on your phone.",
   repo: "https://github.com/oxvishall/savvo.app",
   releases: "https://github.com/oxvishall/savvo.app/releases",
   license: "MIT",
@@ -16,9 +18,14 @@ export const site = {
   /** Effective date of the privacy policy and terms. */
   policyUpdated: "2026-12-22",
   /** Last meaningful content change; used by the sitemap. */
-  updated: "2026-12-06",
+  updated: "2026-12-22",
   keywords: [
     "UPI expense tracker",
+    "expense tracker",
+    "smart expense tracker",
+    "ad free expense tracker",
+    "expense tracker without ads",
+    "free expense tracker",
     "expense tracker app",
     "automatic expense tracker",
     "SMS expense tracker",
