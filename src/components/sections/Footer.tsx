@@ -80,7 +80,7 @@ export function Footer() {
       </div>
 
       <div className="mx-auto flex max-w-6xl flex-col gap-2 border-t border-white/10 px-5 py-6 text-[13px] text-white/50 sm:flex-row sm:justify-between">
-        <p>© 2026 Savvo · Made in India · Formerly Nazar</p>
+        <p>© 2026 Savvo · Made in India</p>
         <p>Not affiliated with any bank or payment app.</p>
       </div>
 

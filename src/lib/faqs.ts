@@ -38,8 +38,4 @@ export const faqs: { q: string; a: string }[] = [
     q: "Will moving money between my own accounts count as spending?",
     a: "No. Self transfers, and the credit they cause on your other account, are recognised and left out of your totals.",
   },
-  {
-    q: "Wasn't this called Nazar?",
-    a: "Yes. Same app, new name: Savvo, from “savvy”. Formerly Nazar.",
-  },
 ];

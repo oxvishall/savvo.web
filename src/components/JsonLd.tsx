@@ -22,7 +22,7 @@ export function JsonLd() {
         "@type": "MobileApplication",
         "@id": `${site.url}/#app`,
         name: site.fullName,
-        alternateName: [site.name, "Nazar"],
+        alternateName: site.name,
         description: site.description,
         slogan: site.tagline,
         url: site.url,
