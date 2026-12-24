@@ -1,6 +1,6 @@
 # savvo.web
 
-The promotion site for **[Savvo: UPI Expense Tracker](https://github.com/oxvishall/savvo.app)**, *Get savvy with your money*.
+The promotion site for **[Savvo: UPI Expense Tracker](https://github.com/AfterhoursLabss/savvo.app)**, *Get savvy with your money*.
 Savvo is launching soon on Android; this site explains what it does and points people to the repo to hear first.
 
 ## Stack

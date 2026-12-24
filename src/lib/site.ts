@@ -8,8 +8,8 @@ export const site = {
   seoTitle: "Savvo: Smart, Ad-Free UPI Expense Tracker for India",
   description:
     "Savvo is a smart, ad-free UPI expense tracker for Android. It logs every payment by itself from your bank SMS and sorts it into categories. No typing, no account, and your payments stay on your phone.",
-  repo: "https://github.com/oxvishall/savvo.app",
-  releases: "https://github.com/oxvishall/savvo.app/releases",
+  repo: "https://github.com/AfterhoursLabss/savvo.app",
+  releases: "https://github.com/AfterhoursLabss/savvo.app/releases",
   license: "MIT",
   /** Public contact for the privacy policy, support and Play listing. */
   contactEmail: "dev.vishalaakash@gmail.com",
