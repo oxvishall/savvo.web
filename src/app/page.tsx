@@ -8,6 +8,7 @@ import { Hero } from "@/components/sections/Hero";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { Nav } from "@/components/sections/Nav";
 import { Privacy } from "@/components/sections/Privacy";
+import { Recaps } from "@/components/sections/Recaps";
 import { Roadmap } from "@/components/sections/Roadmap";
 import { SmallPayments } from "@/components/sections/SmallPayments";
 import { WorksWith } from "@/components/sections/WorksWith";
@@ -15,7 +16,7 @@ import { WorksWith } from "@/components/sections/WorksWith";
 export default function Home() {
   return (
     <>
-      {/* The launch screen plays on the home page only, not on policy pages. */}
+      {/* The loading screen plays on the home page only, not on policy pages. */}
       <IntroLoader />
       <JsonLd />
       <Nav />
@@ -25,6 +26,7 @@ export default function Home() {
         <SmallPayments />
         <WorksWith />
         <Features />
+        <Recaps />
         <Privacy />
         <Roadmap />
         <Faq />
