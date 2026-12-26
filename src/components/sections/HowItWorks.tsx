@@ -6,6 +6,7 @@ import { Building, Cloud, Shop } from "@/components/art/scenery";
 import { CategoryIcon } from "@/components/phone/icons";
 import { ease, Reveal, RupeeFigure } from "@/components/ui";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { STAGE } from "@/lib/stage";
 
 const come = (delay: number) => ({
   initial: { opacity: 0, y: 18 },
@@ -30,7 +31,7 @@ function Scene({
     <div className={`scene ${hue} absolute inset-0 flex flex-col`}>
       <div className="flex flex-1 flex-col justify-center px-[max(24px,9%)] pt-8 lg:pt-16">{children}</div>
       {skyline}
-      <div className="flex h-12 shrink-0 items-center bg-[var(--s-deep)] px-[max(24px,9%)] text-[15px] font-medium text-[#fffbea] lg:h-14 lg:text-[16px]">
+      <div className="flex h-12 shrink-0 items-center bg-[var(--s-deep)] px-[max(24px,9%)] text-[15px] font-medium text-[#fffbea] lg:h-14 lg:text-[16px] stage:h-[calc(52px+var(--bar))] stage:pb-[var(--bar)]">
         {street}
       </div>
     </div>
@@ -192,7 +193,7 @@ const steps: { title: string; body: string; Picture: ComponentType }[] = [
 
 /**
  * Four steps from payment to insight. On wide screens the section pins and scrolling walks through the steps while
- * the right half of the page changes; on phones each step has its picture under it.
+ * the right half of the page changes; on phones each step fills the screen and the next one slides up over it.
  */
 export function HowItWorks() {
   const root = useRef<HTMLElement>(null);
@@ -220,6 +221,36 @@ export function HowItWorks() {
           },
         });
         return () => st.kill();
+      });
+      mm.add(STAGE, () => {
+        const panels = gsap.utils.toArray<HTMLElement>("[data-step]");
+        panels.forEach((panel, i) => {
+          gsap.from(panel.querySelector("[data-now]"), {
+            scaleX: 0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: panel,
+              start: "top 55%",
+              end: "top top",
+              scrub: true,
+            },
+          });
+          // The one being covered sinks back and dims.
+          const next = panels[i + 1];
+          if (!next) return;
+          gsap
+            .timeline({
+              defaults: { ease: "none" },
+              scrollTrigger: {
+                trigger: next,
+                start: "top bottom",
+                end: "top top",
+                scrub: true,
+              },
+            })
+            .to(panel.querySelector("[data-inner]"), { y: -90 }, 0)
+            .to(panel.querySelector("[data-shade]"), { opacity: 0.32 }, 0);
+        });
       });
       mm.add("(prefers-reduced-motion: reduce)", () => {
         setStill(true);
@@ -277,16 +308,37 @@ export function HowItWorks() {
 
       <div className={`pt-20 ${still ? "" : "lg:hidden"}`}>
         <h2 className="wrap display h2">How it works</h2>
-        <ol className="mt-10">
-          {steps.map((s) => (
-            <li key={s.title} className="pb-14 last:pb-0 lg:grid lg:grid-cols-2 lg:items-center lg:pb-0">
-              <Reveal className="wrap pb-7 lg:pb-0">
-                <h3 className="display h3">{s.title}</h3>
-                <p className="mt-2 max-w-[34em] text-[17px] leading-normal text-ink2">{s.body}</p>
-              </Reveal>
-              <div className="relative h-[430px] overflow-hidden" aria-hidden>
-                <s.Picture />
+        {/* The space after each step is how long it stays before the next comes up. */}
+        <ol className="mt-10 stage:after:block stage:after:h-[35svh] stage:after:content-['']">
+          {steps.map((s, i) => (
+            <li
+              key={s.title}
+              data-step
+              className="relative bg-page pb-14 last:pb-0 lg:pb-0 stage:sticky stage:top-0 stage:mb-[35svh] stage:h-lvh stage:overflow-clip stage:pb-0 stage:last:mb-0 stage:[&:not(:first-child)]:rounded-t-[26px]"
+            >
+              <div data-inner className="lg:grid lg:grid-cols-2 lg:items-center stage:flex stage:h-full stage:flex-col">
+                <div className="wrap hidden shrink-0 gap-1.5 pt-11 stage:flex" aria-hidden>
+                  {steps.map((x, n) => (
+                    <span key={x.title} className="h-[3px] flex-1 bg-rule">
+                      {n <= i && (
+                        <span data-now={n === i ? "" : undefined} className="block h-full origin-left bg-deep" />
+                      )}
+                    </span>
+                  ))}
+                </div>
+                <Reveal className="wrap shrink-0 pb-7 lg:pb-0 stage:pt-6">
+                  <h3 className="display h3 stage:text-[clamp(28px,8vw,40px)]">{s.title}</h3>
+                  <p className="mt-2 max-w-[34em] text-[17px] leading-normal text-ink2">{s.body}</p>
+                </Reveal>
+                <div className="relative h-[430px] overflow-hidden stage:h-auto stage:min-h-0 stage:flex-1" aria-hidden>
+                  <s.Picture />
+                </div>
               </div>
+              <span
+                data-shade
+                className="pointer-events-none absolute inset-0 hidden bg-black opacity-0 stage:block"
+                aria-hidden
+              />
             </li>
           ))}
         </ol>

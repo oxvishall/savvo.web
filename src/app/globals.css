@@ -2,6 +2,13 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* Phones and upright tablets, where sections stick and play with the scroll. The same query as lib/stage.ts. */
+@custom-variant stage {
+  @media (max-width: 1023.98px) and (min-device-height: 700px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+    @slot;
+  }
+}
+
 /* Savvo's tokens, the same values as the app (lib/core/theme/colors.dart in savvo.app). */
 @theme {
   /* Page: white (deep green at night), words, thin rules, and a quiet fill for what you press or type in. */
@@ -34,6 +41,8 @@
 
 :root {
   --edge: clamp(20px, 4.6vw, 76px);
+  /* What the phone's address bar covers: scenes are as tall as the screen without it, and their streets run under it. */
+  --bar: calc(100lvh - 100svh);
   --mark-top: #a8e6cf;
   --mark-bottom: #17785a;
 }
