@@ -95,7 +95,8 @@ const digits = (n: number) => Math.round(n).toLocaleString("en-IN");
 
 /** A big amount as the app sets it: Tenor Sans, with a smaller, raised ₹. Rolls to a new value. */
 export function RupeeFigure({ value, className = "" }: { value: number; className?: string }) {
-  const spring = useSpring(value, { stiffness: 90, damping: 20 });
+  // Settles exactly: its usual stopping point is half a rupee away, which can round to the wrong one.
+  const spring = useSpring(value, { stiffness: 90, damping: 20, restDelta: 0.01, restSpeed: 0.01 });
   const text = useTransform(spring, digits);
   useEffect(() => spring.set(value), [spring, value]);
   return (
