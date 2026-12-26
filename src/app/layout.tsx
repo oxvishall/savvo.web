@@ -6,17 +6,13 @@ import { site } from "@/lib/site";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
-// Poppins, the app's own font (OFL, see src/fonts/OFL-Poppins.txt), self-hosted.
-const poppins = localFont({
-  variable: "--font-poppins",
+// The app's own pair (OFL, see src/fonts), self-hosted: Tenor Sans for headings and numbers, Figtree for the rest.
+const tenor = localFont({ variable: "--font-tenor", display: "swap", src: "../fonts/TenorSans-Regular.ttf" });
+const figtree = localFont({
+  variable: "--font-figtree",
   display: "swap",
-  src: [
-    { path: "../fonts/Poppins-Regular.ttf", weight: "400" },
-    { path: "../fonts/Poppins-Medium.ttf", weight: "500" },
-    { path: "../fonts/Poppins-SemiBold.ttf", weight: "600" },
-    { path: "../fonts/Poppins-Bold.ttf", weight: "700" },
-    { path: "../fonts/Poppins-ExtraBold.ttf", weight: "800" },
-  ],
+  src: "../fonts/Figtree-Variable.ttf",
+  weight: "300 900",
 });
 
 const title = site.seoTitle;
@@ -53,14 +49,14 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#d6f3e6" },
-    { media: "(prefers-color-scheme: dark)", color: "#0d1412" },
+    { media: "(prefers-color-scheme: light)", color: "#a8e6cf" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f3d2e" },
   ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" data-theme="light" suppressHydrationWarning className={`${poppins.variable} antialiased`}>
+    <html lang="en-IN" data-theme="light" suppressHydrationWarning className={`${tenor.variable} ${figtree.variable} antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

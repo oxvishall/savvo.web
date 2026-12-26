@@ -2,100 +2,271 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Savvo palette: the same tokens as the app (lib/core/theme in savvo.app). */
+/* Savvo's tokens, the same values as the app (lib/core/theme/colors.dart in savvo.app). */
 @theme {
-  --color-mint: #a8e6cf;
-  --color-mint-soft: #d6f3e6;
-  --color-mint-deep: #8fd9bd;
-  --color-deep: #17785a;
-  --color-forest: #0f3d2e;
-  --color-forest-2: #0a2c21;
+  /* Page: white (deep green at night), words, thin rules, and a quiet fill for what you press or type in. */
+  --color-page: #ffffff;
+  --color-card: #f0f4f2;
+  --color-rule: #dfe4e1;
   --color-ink: #1c1c1e;
-  --color-ink2: #6c6c70;
-  --color-paper: #f6f8f7;
-  --color-ios: #f2f2f7;
-  --color-track: #e5e5ea;
-  --color-peach: #ffd6ba;
-  --color-lav: #cdb4f6;
-  --color-sky: #bfe3ff;
-  --color-butter: #fff1b8;
-  --color-sage: #d4edc9;
-  --color-rose: #ffd3dc;
-  --color-out: #ff3b30;
-  --color-in: #34c759;
+  --color-ink2: #5d6562;
+  --color-deep: #17785a;
+  --color-deep-fg: #ffffff;
 
-  /* Semantic roles that change with the theme. */
-  --color-surface: #ffffff;
-  --color-heading: #0f3d2e;
-  --color-accent: #17785a;
-  --color-line: rgb(15 61 46 / 0.1);
-  --color-btn: #0f3d2e;
-  --color-btn-fg: #ffffff;
-  --color-btn-hover: #0a2c21;
+  /* The city: sky, buildings (one per day), the one being looked at, the sun and the street. */
+  --color-sky: #a8e6cf;
+  --color-onsky: #0b3527;
+  --color-onsky2: #2b6551;
+  --color-bld: #7fcbae;
+  --color-bldlit: #0b3527;
+  --color-winlit: #ffe9a0;
+  --color-sun: #fff0b8;
+  --color-street: #0b3226;
+  --color-onstreet: #f0fbf6;
+  --color-onstreet2: #9cc9b8;
 
-  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  /* Tenor Sans has no ₹: the browser takes it from Figtree. */
+  --font-display: var(--font-tenor), var(--font-figtree), ui-serif, serif;
 
   --ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
-  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-html {
-  -webkit-tap-highlight-color: transparent;
+:root {
+  --edge: clamp(20px, 4.6vw, 76px);
   --mark-top: #a8e6cf;
   --mark-bottom: #17785a;
 }
 
-/* Dark theme: same roles, darker values (set by the inline script in layout.tsx). */
 [data-theme="dark"] {
   color-scheme: dark;
-  --color-paper: #0d1412;
-  --color-surface: #151e1b;
-  --color-ios: #0a0f0d;
-  --color-track: #26302c;
-  --color-ink: #eef3f0;
-  --color-ink2: #9aa7a1;
-  --color-heading: #e8f5ee;
-  --color-accent: #86dcb8;
-  --color-line: rgb(255 255 255 / 0.09);
-  --color-btn: #a8e6cf;
-  --color-btn-fg: #0f3d2e;
-  --color-btn-hover: #c4efdc;
-  --color-mint-soft: #10211b;
-  --color-peach: #4a3325;
-  --color-sky: #1d3447;
-  --color-sage: #24382a;
-  --color-butter: #423b1f;
-  --color-lav: #35294d;
-  --color-rose: #4a2830;
+  --color-page: #0b1a14;
+  --color-card: #16291f;
+  --color-rule: #20362c;
+  --color-ink: #f2f2f7;
+  --color-ink2: #9dafa6;
+  --color-deep: #a8e6cf;
+  --color-deep-fg: #0f3d2e;
+  --color-sky: #0f3d2e;
+  --color-onsky: #e6f8f0;
+  --color-onsky2: #94cdb7;
+  --color-bld: #1f614a;
+  --color-bldlit: #a8e6cf;
+  --color-winlit: #0f3d2e;
+  --color-sun: #ffe9a0;
+  --color-street: #07211a;
   --mark-top: #1f5a45;
   --mark-bottom: #a8e6cf;
 }
 
-/* Mint panels look the same in both themes, so their contents use the light roles. */
-.on-mint {
-  --color-heading: #0f3d2e;
-  --color-ink: #1c1c1e;
-  --color-ink2: #3d5a4f;
-  --color-surface: #ffffff;
-  --color-accent: #17785a;
-  --color-line: rgb(15 61 46 / 0.12);
-  --color-btn: #0f3d2e;
-  --color-btn-fg: #ffffff;
-  --color-btn-hover: #0a2c21;
-  --mark-top: #a8e6cf;
+/* On the sky the logo's top half is white by day, as in the app. */
+.on-sky {
+  --mark-top: #ffffff;
   --mark-bottom: #17785a;
+}
+[data-theme="dark"] .on-sky {
+  --mark-top: #2f8e6d;
+  --mark-bottom: #a8e6cf;
+}
+
+/* Scenes: one hue each, from the app's SavvoScene. Drawings read these variables. */
+.scene {
+  background: var(--s-bg);
+  color: var(--s-ink);
+}
+.peach {
+  --s-bg: #ffd6ba;
+  --s-ink: #4a2310;
+  --s-ink2: #7c4c31;
+  --s-far: #f9c29c;
+  --s-near: #efa675;
+  --s-deep: #4a2310;
+  --s-light: #fff4ea;
+  --s-accent: #d9602b;
+  --s-lit: #ffe9a0;
+}
+.mint {
+  --s-bg: #a8e6cf;
+  --s-ink: #0b3527;
+  --s-ink2: #2b6551;
+  --s-far: #93d9bf;
+  --s-near: #6fc3a3;
+  --s-deep: #0b3527;
+  --s-light: #f0fbf6;
+  --s-accent: #17785a;
+  --s-lit: #ffe9a0;
+}
+.butter {
+  --s-bg: #ffefae;
+  --s-ink: #40330a;
+  --s-ink2: #6b5a24;
+  --s-far: #f8e08a;
+  --s-near: #e6c452;
+  --s-deep: #40330a;
+  --s-light: #fffbea;
+  --s-accent: #b07d0e;
+  --s-lit: #ffffff;
+}
+.lavender {
+  --s-bg: #dccbf8;
+  --s-ink: #2c1a52;
+  --s-ink2: #5a4488;
+  --s-far: #cbb5f2;
+  --s-near: #ae91e4;
+  --s-deep: #2c1a52;
+  --s-light: #f7f2ff;
+  --s-accent: #6b45b8;
+  --s-lit: #ffe9a0;
+}
+[data-theme="dark"] .peach {
+  --s-bg: #3e2416;
+  --s-ink: #ffe6d6;
+  --s-ink2: #d7af98;
+  --s-far: #4c2e1e;
+  --s-near: #6b422b;
+  --s-deep: #1e100a;
+  --s-light: #ffd6ba;
+  --s-accent: #f08a54;
+}
+[data-theme="dark"] .mint {
+  --s-bg: #0f3d2e;
+  --s-ink: #e6f8f0;
+  --s-ink2: #94cdb7;
+  --s-far: #164b39;
+  --s-near: #1f614a;
+  --s-deep: #07211a;
+  --s-light: #cff3e4;
+  --s-accent: #4fb594;
+}
+[data-theme="dark"] .butter {
+  --s-bg: #3a3010;
+  --s-ink: #fff4cc;
+  --s-ink2: #cdbb7c;
+  --s-far: #483c16;
+  --s-near: #66561f;
+  --s-deep: #1c1706;
+  --s-light: #ffefae;
+  --s-accent: #f2cc4e;
+  --s-lit: #ffe9a0;
+}
+[data-theme="dark"] .lavender {
+  --s-bg: #2a2045;
+  --s-ink: #efe7ff;
+  --s-ink2: #b9a8de;
+  --s-far: #362a58;
+  --s-near: #4d3d79;
+  --s-deep: #150e26;
+  --s-light: #dccbf8;
+  --s-accent: #a583ea;
 }
 
 body {
-  background: var(--color-paper);
+  background: var(--color-page);
   color: var(--color-ink);
-  transition: background-color 0.3s ease;
   overflow-x: hidden;
 }
 
 ::selection {
-  background: var(--color-mint);
-  color: var(--color-forest);
+  background: var(--color-sky);
+  color: var(--color-onsky);
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* A page-wide column. A utility, so it can be used from one breakpoint only (max-lg:wrap). */
+@utility wrap {
+  width: 100%;
+  max-width: 1520px;
+  margin-inline: auto;
+  padding-inline: var(--edge);
+}
+
+@layer components {
+  /* Headings: Tenor Sans, one weight, big and calm. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+  .h2 {
+    font-size: clamp(38px, 5vw, 78px);
+  }
+  .h3 {
+    font-size: clamp(25px, 2.15vw, 34px);
+    line-height: 1.14;
+    letter-spacing: -0.012em;
+  }
+  .lead {
+    font-size: clamp(17px, 1.3vw, 20px);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* The city rises day by day. */
+.rise .day {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: rise 0.7s cubic-bezier(0.33, 1, 0.68, 1) both;
+  animation-delay: calc(var(--rise-delay, 0s) + var(--i) * 17ms);
+}
+@keyframes rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+.day-wall,
+.day-window {
+  transition: fill 0.2s ease;
+}
+
+/* The hero's phone grows with the window's height and stands behind the street. */
+.hero-phone {
+  --s: 0.9;
+  width: calc(320px * var(--s));
+  height: calc(652px * var(--s));
+}
+.hero-phone > * {
+  transform: scale(var(--s));
+  transform-origin: 0 0;
+}
+@media (min-width: 1024px) {
+  .hero-phone {
+    --s: 0.84;
+  }
+  @media (min-height: 760px) {
+    .hero-phone {
+      --s: 0.96;
+    }
+  }
+  @media (min-height: 860px) {
+    .hero-phone {
+      --s: 1.1;
+    }
+  }
+  @media (min-height: 980px) {
+    .hero-phone {
+      --s: 1.25;
+    }
+  }
+  @media (min-height: 1120px) {
+    .hero-phone {
+      --s: 1.42;
+    }
+  }
 }
 
 /* Lenis smooth scrolling. */
@@ -110,19 +281,16 @@ html.lenis body {
   overscroll-behavior: contain;
 }
 
-/* Launch screen: white-topped logo on mint, the dark-mode logo on ink. Hidden on repeat loads, and hidden
-   after 4 s even if scripts never run. */
+/* Loading screen: hidden on repeat loads, and after 5 s even if scripts never run. */
 .intro {
-  --mark-top: #ffffff;
-  --mark-bottom: #17785a;
-  animation: intro-fallback 0.3s 4s forwards;
+  animation: intro-fallback 0.3s 5s forwards;
 }
-[data-theme="dark"] .intro {
-  --mark-top: #1f5a45;
-  --mark-bottom: #a8e6cf;
-}
-[data-intro="seen"] .intro {
+[data-intro] .intro {
   display: none;
+}
+/* The hero's own city only rises when there was no loading screen to raise it. */
+html:not([data-intro="seen"]) .rise-if-seen .day {
+  animation: none;
 }
 @keyframes intro-fallback {
   to {
@@ -131,14 +299,11 @@ html.lenis body {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+/* Light and dark change over in a growing circle, like the app's. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* Name strips: the track holds the list twice and slides by half its width. */
@@ -156,43 +321,61 @@ html.lenis body {
 .marquee-wrap:hover .marquee {
   animation-play-state: paused;
 }
+
+/* A row that scrolls sideways on phones. */
+.no-bar {
+  scrollbar-width: none;
+}
+.no-bar::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
   .marquee {
     animation: none;
     width: auto;
     flex-wrap: wrap;
-    justify-content: center;
   }
   .marquee [data-copy] {
     display: none;
   }
 }
 
-/* Policy and help pages (LegalPage): a calm, readable column. */
-.legal .legal-lead {
-  font-size: 18px;
-  line-height: 1.6;
-  color: var(--color-heading);
+/* Policy, help and guide pages (LegalPage): one readable column, ruled. */
+.legal .legal-lead p {
+  margin-top: 0;
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.55;
 }
 .legal h2 {
-  margin-top: 48px;
-  font-size: 24px;
-  line-height: 1.25;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--color-heading);
+  margin-top: 56px;
+  padding-top: 26px;
+  border-top: 1px solid var(--color-rule);
+  font-family: var(--font-display);
+  font-size: 29px;
+  line-height: 1.18;
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
 }
 .legal h3 {
-  margin-top: 28px;
+  margin-top: 30px;
   font-size: 18px;
   font-weight: 600;
-  color: var(--color-heading);
 }
 .legal p,
 .legal li {
-  font-size: 16px;
-  line-height: 1.7;
-  color: var(--color-ink);
+  font-size: 17px;
+  line-height: 1.65;
+  text-wrap: pretty;
 }
 .legal p {
   margin-top: 14px;
@@ -209,57 +392,64 @@ html.lenis body {
   list-style: decimal;
 }
 .legal li {
-  margin-top: 6px;
+  margin-top: 7px;
+}
+.legal li::marker {
+  color: var(--color-ink2);
 }
 .legal strong {
   font-weight: 600;
-  color: var(--color-heading);
 }
 .legal a {
-  color: var(--color-accent);
+  color: var(--color-deep);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.legal h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+.legal h2 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
 }
 .legal .table-wrap {
-  margin-top: 18px;
+  margin-top: 16px;
   overflow-x: auto;
-  border-radius: 20px;
-  border: 1px solid var(--color-line);
-  background: var(--color-surface);
+  border-top: 1px solid var(--color-rule);
+}
+.legal h2 + .table-wrap {
+  margin-top: 20px;
 }
 .legal table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 15px;
+  font-size: 16px;
 }
 .legal th,
 .legal td {
-  padding: 12px 16px;
+  padding: 13px 20px 13px 0;
   text-align: left;
   vertical-align: top;
   line-height: 1.55;
-  border-bottom: 1px solid var(--color-line);
-  color: var(--color-ink);
+  border-bottom: 1px solid var(--color-rule);
+}
+.legal td:first-child {
+  min-width: 118px;
 }
 .legal th {
   font-weight: 600;
-  color: var(--color-heading);
-  background: var(--color-ios);
-}
-.legal tr:last-child td {
-  border-bottom: 0;
+  color: var(--color-ink2);
 }
 .legal .callout {
-  margin-top: 20px;
-  padding: 18px 20px;
-  border-radius: 20px;
-  background: var(--color-surface);
-  border: 1px solid var(--color-line);
+  margin-top: 24px;
+  padding: 18px 0;
+  border-block: 1px solid var(--color-rule);
 }
 .legal code {
   font-size: 0.92em;
   padding: 1px 6px;
   border-radius: 6px;
-  background: var(--color-ios);
-  color: var(--color-heading);
+  background: var(--color-card);
 }
