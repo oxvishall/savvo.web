@@ -1,5 +1,6 @@
 import { IntroLoader } from "@/components/IntroLoader";
 import { JsonLd } from "@/components/JsonLd";
+import { StageRows } from "@/components/StageRows";
 import { Cta } from "@/components/sections/Cta";
 import { Faq } from "@/components/sections/Faq";
 import { Features } from "@/components/sections/Features";
@@ -32,6 +33,7 @@ export default function Home() {
         <Faq />
         <Cta />
       </main>
+      <StageRows />
       <Footer />
     </>
   );

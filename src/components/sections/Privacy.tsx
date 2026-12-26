@@ -71,7 +71,7 @@ export function Privacy() {
 
         <dl className="mt-16 grid border-t border-onsky/20 sm:grid-cols-2 sm:gap-x-[5vw] lg:mt-24 lg:grid-cols-4 lg:gap-x-[3vw]">
           {promises.map(([title, body]) => (
-            <div key={title} className="border-b border-onsky/20 py-6 lg:border-b-0 lg:py-8">
+            <div key={title} data-row className="border-b border-onsky/20 py-6 lg:border-b-0 lg:py-8">
               <dt className="display text-[25px] leading-[1.2]">{title}</dt>
               <dd className="mt-2 text-[17px] leading-[1.5] text-onsky2">{body}</dd>
             </div>

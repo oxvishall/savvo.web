@@ -46,6 +46,7 @@ export function Roadmap() {
           {items.map((it) => (
             <li
               key={it.title}
+              data-row
               className="grid gap-x-8 gap-y-1 border-b border-rule py-6 sm:grid-cols-[72px_1fr] lg:py-7"
             >
               <span className="pt-1 text-[16px] font-medium text-deep">{it.when}</span>
