@@ -42,7 +42,8 @@ export const TODAY = 25;
 /** Each day's height, 0 to 1. Softened, so one rent payment doesn't flatten every other day (as in the app). */
 export function heightsOf(days: Day[]): number[] {
   const most = Math.max(1, ...days.map((d) => d.spent));
-  return days.map((d) => (d.spent / most) ** 0.62);
+  // Rounded, because a server and a browser can differ in the last decimal and React compares the drawings.
+  return days.map((d) => Math.round((d.spent / most) ** 0.62 * 1000) / 1000);
 }
 
 /** ₹ with Indian grouping (₹1,25,000), like the app's formatRupees. */
