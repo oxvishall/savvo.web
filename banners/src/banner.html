@@ -1,103 +1,49 @@
-<!doctype html>
-<html>
-<head>
-<meta charset="utf-8">
-<title>Savvo banners</title>
-<!-- Rendered by banners/render.sh: ?type=og (1200x630), x (1500x500) or linkedin (1584x396). -->
+<!doctype html><html><head><meta charset="utf-8">
+<!--
+  Share image and profile headers: the site's hero, still. One building a day, one window a payment, and the phone
+  shows the app's real Home (phone-home.png, made-up data).
+    banner.html?type=og | x | linkedin
+-->
 <style>
-@font-face{font-family:P;font-weight:500;src:url(../../src/fonts/Poppins-Medium.ttf)}
-@font-face{font-family:P;font-weight:600;src:url(../../src/fonts/Poppins-SemiBold.ttf)}
-@font-face{font-family:P;font-weight:700;src:url(../../src/fonts/Poppins-Bold.ttf)}
-@font-face{font-family:P;font-weight:800;src:url(../../src/fonts/Poppins-ExtraBold.ttf)}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{overflow:hidden;background:#f6f8f7;font-family:P,sans-serif;color:#1c1c1e}
-.wrap{position:relative;width:100vw;height:100vh;overflow:hidden}
-.brand{display:flex;align-items:center;gap:12px}
-.brand b{font-size:34px;font-weight:800;color:#0f3d2e;letter-spacing:-.005em}
-.brand i{width:2px;height:28px;background:#17785a}
-.brand span{font-size:12.5px;line-height:1.15;font-weight:600;color:#17785a;font-style:normal}
-h1{font-weight:800;letter-spacing:-.035em;color:#0f3d2e;line-height:1.02}
-.sub{color:#3d5a4f;font-weight:500}
-.meta{color:#17785a;font-weight:600}
-.panel{position:absolute;background:#a8e6cf;border-radius:40px}
-.ph{position:absolute;width:300px;height:612px;border-radius:42px;background:#1b1d1c;padding:9px}
-.sc{width:100%;height:100%;border-radius:34px;background:#f2f2f7;overflow:hidden;position:relative;padding:40px 12px 0}
-.sc:before{content:"";position:absolute;top:11px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#000}
-.sb{position:absolute;top:8px;left:22px;right:22px;display:flex;justify-content:space-between;font-size:11px;font-weight:600}
-.card{background:#fff;border-radius:18px;padding:13px 15px;margin-bottom:9px}
-.lbl{font-size:10.5px;color:#6c6c70}.amt{font-size:27px;font-weight:700;letter-spacing:-.02em}
-.row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f2f2f7;font-size:12.5px;font-weight:500}
-.row:last-child{border:0}
-.ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center}
-.ic svg{width:16px;height:16px;fill:#1c1c1ecc}
-.noti{background:#fff;border-radius:20px;padding:11px 13px;box-shadow:0 16px 36px -14px rgba(0,0,0,.35);font-size:11.5px;margin-bottom:9px}
-.ring{width:56px;height:56px;border-radius:50%;background:conic-gradient(#34c759 0 62%,#e5e5ea 62% 100%);display:grid;place-items:center}
-.ring:after{content:"62%";width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:11px;font-weight:700}
-.pill{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:9px 16px 9px 9px;box-shadow:0 10px 28px -14px rgba(15,61,46,.35);font-weight:600;color:#0f3d2e}
-</style>
-</head>
-<body>
-<svg width="0" height="0" style="position:absolute"><defs>
-<symbol id="mark" viewBox="0 0 64 64"><path d="M6.165 34.928L24.598 43.343 53.578 17.496A26 26 0 0 0 6.165 34.928Z" fill="#A8E6CF"/><path d="M7.409 40.443L25.402 48.657 55.804 21.542A26 26 0 1 1 7.409 40.443Z" fill="#17785A"/></symbol>
-<symbol id="food" viewBox="0 0 24 24"><path d="M7 4v6a2 2 0 0 0 2 2v8h2v-8a2 2 0 0 0 2-2V4h-1.5v5h-1V4h-1v5h-1V4H7zm9 0c-1.7 0-3 1.8-3 4.5V13h2v7h2V4h-1z"/></symbol>
-<symbol id="groc" viewBox="0 0 24 24"><path d="M7 8V7a5 5 0 0 1 10 0v1h2.5l-1 12h-13l-1-12H7zm2 0h6V7a3 3 0 0 0-6 0v1z"/></symbol>
-<symbol id="fuel" viewBox="0 0 24 24"><path d="M12 3s-6 6.6-6 10.5a6 6 0 0 0 12 0C18 9.6 12 3 12 3z"/></symbol>
-<symbol id="chai" viewBox="0 0 24 24"><path d="M5 8h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V8zm11 1h1.5a2.5 2.5 0 0 1 0 5H16v-1.6h1.5a.9.9 0 0 0 0-1.8H16V9zM4 20h13v1.5H4V20z"/></symbol>
-</defs></svg>
-
-<template id="phone">
-<div class="ph"><div class="sc">
- <div class="sb"><span>9:41</span><span>▾ ◢ ▮</span></div>
- <div class="noti"><div style="color:#6c6c70;font-size:10.5px">✉ Messages · now</div><b style="font-size:12.5px">VM-HDFCBK</b><div style="color:#6c6c70">Rs.250.00 debited from a/c **4821 to swiggy.food@axis</div></div>
- <div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><div class="lbl">Spent in December</div><div class="amt">₹18,490</div><div class="lbl">₹11,510 left of ₹30,000</div></div><div class="ring"></div></div>
- <div class="card" style="padding:4px 14px">
-  <div class="row"><div class="ic" style="background:#ffd6ba"><svg><use href="#food"/></svg></div><div style="flex:1">Swiggy<div class="lbl">Food · 8:41 PM</div></div><b>₹250</b></div>
-  <div class="row"><div class="ic" style="background:#ffd6ba"><svg><use href="#chai"/></svg></div><div style="flex:1">Raju Tea Stall<div class="lbl">Food · 8:44 PM</div></div><b>₹20</b></div>
-  <div class="row"><div class="ic" style="background:#d4edc9"><svg><use href="#groc"/></svg></div><div style="flex:1">Kumar General Store<div class="lbl">Groceries · 3:00 PM</div></div><b>₹232</b></div>
-  <div class="row"><div class="ic" style="background:#bfe3ff"><svg><use href="#fuel"/></svg></div><div style="flex:1">Petrol<div class="lbl">Fuel · 2:46 PM</div></div><b>₹200</b></div>
- </div>
-</div></div>
-</template>
-
-<div class="wrap" id="w"></div>
-
+@font-face{font-family:Tenor;src:url(../../src/fonts/TenorSans-Regular.ttf)}
+@font-face{font-family:Figtree;src:url(../../src/fonts/Figtree-Variable.ttf);font-weight:300 900}
+*{box-sizing:border-box}
+body{margin:0;font-family:Figtree;color:#0b3527;-webkit-font-smoothing:antialiased}
+#c{position:relative;overflow:hidden;background:#a8e6cf}
+#c>*{position:absolute}
+.brand{display:flex;align-items:center;font-family:Tenor;line-height:1}
+h1{margin:0;font-family:Tenor;font-weight:400;letter-spacing:-.022em;line-height:1.04}
+p{margin:0;color:#2b6a53;font-weight:500;line-height:1.42}
+.dev{background:#1b1d1c}
+.dev div{overflow:hidden;width:100%;height:100%}
+.dev img{display:block;width:100%}
+</style></head><body><div id="c"></div>
 <script>
-const type = new URLSearchParams(location.search).get('type') || 'og';
-const w = document.getElementById('w');
-const brand = (s = 1) => `<div class="brand" style="transform:scale(${s});transform-origin:left center"><svg width="40" height="40"><use href="#mark"/></svg><b>savvo</b><i></i><span>UPI expense<br>tracker</span></div>`;
-const phone = (x, y, s = 1) => { const t = document.getElementById('phone').content.firstElementChild.cloneNode(true); t.style.cssText = `left:${x}px;top:${y}px;transform:scale(${s});transform-origin:top left`; return t; };
+const T = {
+  og: { w: 1200, h: 630, x: 72, y: 52, mark: 48, h1: 92, p: 26, gap: 40, street: 48, up: .68, phone: [812, 74, 318], sun: [738, 128, 42] },
+  x: { w: 1500, h: 500, x: 500, y: 50, mark: 42, h1: 74, p: 23, gap: 28, street: 36, up: .54, phone: [1130, 52, 268], sun: [1052, 96, 32] },
+  linkedin: { w: 1584, h: 396, x: 560, y: 34, mark: 36, h1: 62, p: 20, gap: 18, street: 30, up: .4, phone: [1240, 40, 236], sun: [1160, 84, 28] },
+}[new URLSearchParams(location.search).get('type') || 'og'];
+const c = document.getElementById('c');
+c.style.cssText = `width:${T.w}px;height:${T.h}px`;
+const el = (html) => c.insertAdjacentHTML('beforeend', html);
 
-if (type === 'og') {
-  w.innerHTML = `
-    <div style="position:absolute;left:72px;top:64px">${brand()}</div>
-    <div style="position:absolute;left:72px;top:170px;width:620px">
-      <h1 style="font-size:66px">Your UPI payments, logged for you.</h1>
-      <p class="sub" style="font-size:22px;margin-top:22px;line-height:1.45">Savvo reads your bank SMS and sorts every payment. Your data never leaves your phone.</p>
-      <p class="meta" style="font-size:18px;margin-top:26px">Get savvy with your money · Android · launching soon</p>
-    </div>
-    <div class="panel" style="left:780px;top:120px;width:360px;height:560px"></div>`;
-  w.appendChild(phone(810, 64));
-} else if (type === 'x') {
-  // X puts the profile picture over the bottom-left, so the text sits centre-right.
-  w.innerHTML = `
-    <div style="position:absolute;left:470px;top:110px;width:560px">
-      ${brand(1.1)}
-      <h1 style="font-size:52px;margin-top:26px">Get savvy with your money</h1>
-      <p class="sub" style="font-size:20px;margin-top:14px">The UPI expense tracker that fills itself in from your bank SMS.</p>
-      <p class="meta" style="font-size:16px;margin-top:18px">Android · launching soon · free and open source</p>
-    </div>
-    <div class="panel" style="left:1110px;top:60px;width:320px;height:520px"></div>`;
-  w.appendChild(phone(1125, 40, 0.98));
-} else {
-  w.innerHTML = `
-    <div style="position:absolute;left:470px;top:86px;width:640px">
-      ${brand(0.95)}
-      <h1 style="font-size:44px;margin-top:20px">Your UPI payments, logged for you.</h1>
-      <p class="meta" style="font-size:16px;margin-top:14px">Get savvy with your money · Android · launching soon</p>
-    </div>
-    <div class="panel" style="left:1180px;top:44px;width:300px;height:420px"></div>`;
-  w.appendChild(phone(1195, 26, 0.9));
-}
-</script>
-</body>
-</html>
+// One building a day, one window a payment, standing on the street.
+const shape = [.42,.6,.36,.2,.5,.4,.56,.52,.3,.46,.66,.74,.86,.5,.32,.02,.44,.58,.84,.7,.5,.6,.9,.78,.66,.5,.42,.58,.36,.5];
+const n = T.w > 1300 ? 30 : 24, bw = T.w / n, g = T.h - T.street, max = 250 * T.up;
+let s = `<circle cx="${T.sun[0]}" cy="${T.sun[1]}" r="${T.sun[2]}" fill="#fff0b8"/>`;
+shape.slice(0, n).forEach((v, i) => {
+  const h = v * max, x = i * bw, w = bw - 2.5, ww = bw * .2, wh = bw * .26;
+  s += `<rect x="${x}" y="${g - h}" width="${w}" height="${h}" fill="#80cbaf"/>`;
+  for (let y = g - h + bw * .24, r = 0; y < g - bw * .4 && r < 5; y += bw * .5, r++)
+    for (let k = 0; k < 2; k++) if (r < 4 || (i + k) % 2) s += `<rect x="${x + bw * .22 + k * bw * .34}" y="${y}" width="${ww}" height="${wh}" fill="#a8e6cf"/>`;
+});
+el(`<svg width="${T.w}" height="${T.h}" style="left:0;top:0">${s}</svg>`);
+
+const [px, py, pw] = T.phone, pad = pw * .03, ph = (pw - 2 * pad) * 2400 / 1080 + 2 * pad;
+el(`<div class="dev" style="left:${px}px;top:${py}px;width:${pw}px;height:${ph}px;border-radius:${pw * .1}px;padding:${pad}px"><div style="border-radius:${pw * .072}px"><img src="phone-home.png"></div></div>`);
+el(`<div style="left:0;right:0;bottom:0;height:${T.street}px;background:#0b3527;color:#fffbea;font-weight:500;font-size:${T.street * .4}px;display:flex;align-items:center;padding-left:${T.x}px">savvo.oxvishall.xyz</div>`);
+el(`<div style="left:${T.x}px;top:${T.y}px"><div class="brand" style="gap:${T.mark * .3}px;font-size:${T.mark * .9}px"><svg width="${T.mark}" height="${T.mark}" viewBox="6 6 52 52"><path fill="#fff" d="M6.165 34.928L24.598 43.343 53.578 17.496A26 26 0 0 0 6.165 34.928Z"/><path fill="#17785a" d="M7.409 40.443L25.402 48.657 55.804 21.542A26 26 0 1 1 7.409 40.443Z"/></svg>savvo</div>
+<h1 style="font-size:${T.h1}px;margin-top:${T.gap}px">Every payment,<br>logged for you</h1>
+<p style="font-size:${T.p}px;margin-top:${T.p * .8}px">The smart, ad-free UPI expense tracker for Android</p></div>`);
+</script></body></html>
