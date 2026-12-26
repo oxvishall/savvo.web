@@ -2,149 +2,85 @@
 
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { AppHome, type Payment } from "@/components/phone/AppHome";
+import { HomeScreen } from "@/components/phone/HomeScreen";
 import { Phone } from "@/components/phone/Phone";
-
-type Source = { kind: "sms" | "alert"; from: string; text: string; label: string };
-type Event = Payment & { source: Source };
+import { ease } from "@/components/ui";
+import { introPlaying } from "@/lib/intro";
 
 // Made-up messages in the shape real ones arrive in (fake accounts, references and names).
-const events: Event[] = [
+const events = [
   {
-    id: "e1",
-    payee: "Swiggy",
-    category: "Food",
-    glyph: "food",
-    time: "8:42 PM",
+    from: "VM-HDFCBK",
+    app: "Messages",
+    text: "Rs.250.00 debited from a/c XX4821 to VPA swiggy.food@axis. UPI Ref 634218875120.",
     amount: 250,
-    source: {
-      kind: "sms",
-      from: "VM-HDFCBK",
-      text: "Rs.250.00 debited from a/c **4821 to VPA swiggy.food@axis on 06-12-26. UPI Ref 634218875120.",
-      label: "Bank SMS → Food",
-    },
+    saved: "Swiggy · Food",
   },
   {
-    id: "e2",
-    payee: "Raju Tea Stall",
-    category: "Food",
-    glyph: "chai",
-    time: "8:44 PM",
+    from: "Payment sent",
+    app: "Google Pay",
+    text: "₹20 paid to Raju Tea Stall",
     amount: 20,
-    source: {
-      kind: "alert",
-      from: "Google Pay",
-      text: "₹20 paid to Raju Tea Stall",
-      label: "App alert → no SMS needed",
-    },
+    saved: "Raju Tea Stall · Food",
   },
   {
-    id: "e3",
-    payee: "Uber",
-    category: "Travel",
-    glyph: "travel",
-    time: "8:51 PM",
+    from: "JD-SBIUPI",
+    app: "Messages",
+    text: "Dear UPI user A/C X7731 debited by 189.0 trf to UBER INDIA Refno 634299001234.",
     amount: 189,
-    source: {
-      kind: "sms",
-      from: "JD-SBIUPI",
-      text: "Dear UPI user A/C X7731 debited by 189.0 on 06Dec26 trf to UBER INDIA Refno 634299001234.",
-      label: "Bank SMS → Travel",
-    },
-  },
-  {
-    id: "e4",
-    payee: "Priya S",
-    category: "Money in",
-    glyph: "salary",
-    time: "9:02 PM",
-    amount: 1500,
-    received: true,
-    source: {
-      kind: "sms",
-      from: "VM-ICICIT",
-      text: "Acct XX905 credited with Rs 1,500.00 from Priya S via UPI. Ref 634301157788.",
-      label: "Money in, kept apart",
-    },
+    saved: "Uber · Travel",
   },
 ];
 
-const start: Payment[] = [
-  { id: "s1", payee: "Kumar General Store", category: "Groceries", glyph: "groceries", time: "3:00 PM", amount: 232 },
-  { id: "s2", payee: "Petrol", category: "Fuel", glyph: "fuel", time: "2:46 PM", amount: 200 },
-  { id: "s3", payee: "Ramesh Dairy", category: "Groceries", glyph: "groceries", time: "8:05 AM", amount: 600 },
-];
+/** The demo stops after this many payments, so nothing moves forever. */
+const ROUNDS = 4;
+const start = { spent: 28997, today: 1050, payments: 3 };
 
-const BASE = { spent: 18240, today: 1032 };
-
-/** The hero's phone: payments arrive as SMS or app alerts and log themselves, one after another. */
+/** The hero's phone: a message arrives, Savvo logs it, the total and today's building grow. */
 export function HeroDemo() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.3 });
-  const [step, setStep] = useState(0); // index into events
-  const [logged, setLogged] = useState(0); // how many events are logged
+  // Each payment has three beats: the message, the saved note, quiet.
+  const [beat, setBeat] = useState(-1);
 
   useEffect(() => {
-    if (!inView) return;
-    const showing = logged === step; // notification is up, not yet logged
-    const delay = step >= events.length ? 2600 : showing ? 1900 : 1700;
-    const id = setTimeout(() => {
-      if (step >= events.length) {
-        setStep(0);
-        setLogged(0);
-      } else if (showing) setLogged(step + 1);
-      else setStep(step + 1);
-    }, delay);
+    if (!inView || beat >= events.length * 3 * ROUNDS - 1) return;
+    const wait = beat === -1 ? (introPlaying() ? 3600 : 1500) : [2300, 2600, 1700][beat % 3];
+    const id = setTimeout(() => setBeat((b) => b + 1), wait);
     return () => clearTimeout(id);
-  }, [inView, step, logged]);
+  }, [inView, beat]);
 
-  const done = events.slice(0, logged);
-  const out = done.filter((e) => !e.received).reduce((s, e) => s + e.amount, 0);
-  const latest: Payment[] = [...[...done].reverse(), ...start];
-  const current = step < events.length && logged === step ? events[step] : undefined;
-  const last = logged > 0 ? events[logged - 1] : undefined;
+  const logged = beat < 0 ? 0 : Math.floor((beat + 2) / 3);
+  let out = 0;
+  for (let i = 0; i < logged; i++) out += events[i % events.length].amount;
+  const now = beat < 0 ? undefined : events[Math.floor(beat / 3) % events.length];
+  const note = !now || beat % 3 === 2 ? null : beat % 3 === 0 ? "message" : "saved";
 
   return (
-    <div ref={ref} className="relative mx-auto h-[561px] w-[275px] sm:h-[652px] sm:w-[320px]" aria-label="Demo: payments logging themselves">
-      <Phone className="absolute top-0 left-0 origin-top-left scale-[.86] sm:scale-100">
-        <AppHome spent={BASE.spent + out} today={BASE.today + out} latest={latest} freshId={last?.id} />
-        <AnimatePresence>
-          {current && (
+    <div ref={ref} className="hero-phone" role="img" aria-label="Savvo on an Android phone, logging payments by itself">
+      <Phone>
+        <HomeScreen spent={start.spent + out} today={start.today + out} payments={start.payments + logged} />
+        <AnimatePresence mode="wait">
+          {note && now && (
             <motion.div
-              key={current.id}
-              initial={{ y: -110, opacity: 0, scale: 0.96 }}
-              animate={{ y: 0, opacity: 1, scale: 1 }}
-              exit={{ y: 120, opacity: 0, scale: 0.6 }}
-              transition={{ type: "spring", stiffness: 260, damping: 26 }}
-              className="absolute inset-x-2 top-10 z-40 rounded-[24px] bg-surface p-3.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,.35)] ring-1 ring-line"
+              key={`${beat}-${note}`}
+              initial={{ y: -120 }}
+              animate={{ y: 0 }}
+              exit={{ y: -120 }}
+              transition={{ duration: 0.38, ease }}
+              className="absolute inset-x-2 top-9 z-40 rounded-[20px] bg-page px-4 py-3 text-ink shadow-[0_10px_30px_-10px_rgba(11,53,39,.45)] dark:bg-[#22382e]"
             >
-              <Notification source={current.source} />
+              <p className="text-[11px] text-ink2">{note === "message" ? now.app : "Savvo"} · now</p>
+              <p className="mt-1 text-[13.5px] font-semibold">
+                {note === "message" ? now.from : `₹${now.amount} saved`}
+              </p>
+              <p className="mt-0.5 text-[12.5px] leading-snug text-ink2">
+                {note === "message" ? now.text : `${now.saved}. Tap to change.`}
+              </p>
             </motion.div>
           )}
         </AnimatePresence>
       </Phone>
-    </div>
-  );
-}
-
-function Notification({ source }: { source: Source }) {
-  const sms = source.kind === "sms";
-  // Android heads-up notification: small app icon and app name, then sender and message.
-  return (
-    <div>
-      <p className="flex items-center gap-1.5 text-[11px] text-ink2">
-        <span
-          className={`grid size-4 place-items-center rounded-full text-[9px] font-bold text-white ${
-            sms ? "bg-[#1a73e8]" : "bg-forest"
-          }`}
-          aria-hidden
-        >
-          {sms ? "✉" : "₹"}
-        </span>
-        {sms ? "Messages" : source.from} · now
-      </p>
-      <p className="mt-1.5 text-[13px] font-semibold text-ink">{sms ? source.from : "Payment sent"}</p>
-      <p className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-ink2">{source.text}</p>
     </div>
   );
 }

@@ -1,20 +1,21 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { AndroidIcon, Button } from "@/components/ui";
+import { useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { CityStrip } from "@/components/art/CityStrip";
+import { SunMoon } from "@/components/art/scenery";
+import { ease, GetSavvo, TextLink } from "@/components/ui";
+import { december, sentence, TODAY } from "@/lib/city";
 import { introDelay } from "@/lib/intro";
-import { site } from "@/lib/site";
 import { HeroDemo } from "./HeroDemo";
 
-const ease = [0.33, 1, 0.68, 1] as const;
-
-/** Fades up on load, a little later for each item. */
-function In({ children, delay = 0, className }: { children: React.ReactNode; delay?: number; className?: string }) {
+/** Arrives on load, a little later for each item. */
+function In({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
   const reduce = useReducedMotion();
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: reduce ? 0 : 16 }}
+      initial={{ opacity: 0, y: reduce ? 0 : 18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, delay: delay + introDelay(), ease }}
     >
@@ -24,49 +25,87 @@ function In({ children, delay = 0, className }: { children: React.ReactNode; del
 }
 
 /**
- * Plain headline and one paragraph on the left; on the right, the Android phone on a mint panel, logging
- * payments by itself. Says what Savvo does before anyone scrolls.
+ * The app's Home as a landscape: a month of spending as a city, one building a day, with the phone logging payments
+ * in front of it. Point at a building and the street says what that day was.
  */
 export function Hero() {
+  const city = useRef<HTMLDivElement>(null);
+  const [picked, setPicked] = useState<number | null>(null);
+
+  const pick = (e: PointerEvent) => {
+    const box = city.current!.getBoundingClientRect();
+    const i = Math.floor(((e.clientX - box.left) / box.width) * december.length);
+    setPicked(Math.min(december.length - 1, Math.max(0, i)));
+  };
+
+  // Low at both ends of the month, high in the middle; always between the headline and the phone.
+  const at = picked === null ? null : (picked + 0.5) / december.length;
   return (
-    <section id="top" className="bg-paper pt-28 pb-16 sm:pt-32 lg:pt-36 lg:pb-24">
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 lg:grid-cols-[1.15fr_1fr] lg:gap-10">
-        <div className="text-center lg:text-left">
+    <section id="top" className="relative overflow-hidden bg-sky text-onsky lg:h-[100svh] lg:min-h-[680px]">
+      <div className="wrap relative z-20 pt-[104px] lg:pt-[clamp(108px,16.5svh,230px)]">
+        <div>
           <In>
-            <p className="text-[14px] font-semibold text-accent">
-              Smart, ad-free UPI expense tracker · Android · launching soon
-            </p>
-          </In>
-          <In delay={0.08}>
-            <h1 className="mt-4 text-[42px] leading-[1.03] font-extrabold tracking-[-0.03em] text-heading sm:text-[60px] lg:text-[72px]">
-              Your UPI payments, logged for you.
+            <h1 className="display text-[clamp(46px,min(6.4vw,12.4svh),114px)] max-lg:text-[clamp(40px,12.6vw,92px)]">
+              Every payment,
+              <br /> logged for you.
             </h1>
           </In>
-          <In delay={0.16}>
-            <p className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-ink2 sm:text-[19px] lg:mx-0">
-              Savvo is a smart expense tracker that reads your bank SMS, logs every payment, sorts it into categories
-              and tells you what it noticed. No ads, and your messages and payments never leave your phone.
+          <In delay={0.1}>
+            <p className="lead mt-5 max-w-[35em] text-onsky2 lg:mt-6">
+              Savvo is a smart, ad-free UPI expense tracker for Android. It reads your bank SMS, logs every payment and
+              sorts it into categories. Your messages and payments never leave your phone.
             </p>
           </In>
-          <In delay={0.24} className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
-            <Button href={site.releases} external className="w-full sm:w-auto">
-              <AndroidIcon className="size-4" /> Get notified at launch
-            </Button>
-            <Button href="#how" variant="glass" className="w-full sm:w-auto">
-              How it works
-            </Button>
+          <In delay={0.2} className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-2">
+            <GetSavvo />
+            <TextLink href="#how">See how it works</TextLink>
           </In>
         </div>
+      </div>
 
-        <In delay={0.2} className="relative mx-auto w-full max-w-[420px]">
-          <div
-            className="absolute inset-x-0 top-10 bottom-[-24px] rounded-[40px] bg-mint dark:bg-mint/[0.07] dark:ring-1 dark:ring-mint/15"
-            aria-hidden
-          />
-          <div className="relative flex justify-center">
-            <HeroDemo />
-          </div>
-        </In>
+      <div className="relative mt-12 h-[600px] lg:static lg:mt-0 lg:h-auto">
+        <div
+          className="pointer-events-none absolute z-0 size-[clamp(48px,5.6vw,92px)] -translate-x-1/2 transition-[left,top] duration-500 ease-[var(--ease-out-cubic)] max-lg:!top-[6%] max-lg:!left-[86%]"
+          style={
+            at === null
+              ? { left: "59.5%", top: "24%" }
+              : { left: `${58 + at * 3}%`, top: `${29 - Math.sin(Math.PI * at) * 13}%` }
+          }
+          aria-hidden
+        >
+          <SunMoon className="size-full" />
+        </div>
+
+        <div
+          ref={city}
+          className="absolute inset-x-0 bottom-14 z-10 touch-pan-y"
+          onPointerMove={pick}
+          onPointerDown={pick}
+          onPointerLeave={() => setPicked(null)}
+          aria-hidden
+        >
+          <CityStrip lit={picked ?? TODAY} rise className="rise-if-seen" />
+        </div>
+
+        <motion.div
+          className="pointer-events-none absolute bottom-6 left-1/2 z-20 -translate-x-1/2 lg:right-[max(calc(var(--edge)+1vw),calc((100vw-1520px)/2+var(--edge)))] lg:left-auto lg:translate-x-0"
+          initial={{ y: 60, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.15 + introDelay(), ease }}
+        >
+          <HeroDemo />
+        </motion.div>
+
+        <div className="absolute inset-x-0 bottom-0 z-30 bg-street text-onstreet">
+          <p className="wrap flex h-14 items-center justify-between gap-6 text-[15px] font-medium sm:text-[16px]">
+            <span>
+              {picked === null
+                ? "Each building is a day. Each window is a payment."
+                : sentence(december[picked], picked)}
+            </span>
+            <span className="hidden text-onstreet2 md:inline">A made-up December</span>
+          </p>
+        </div>
       </div>
     </section>
   );
