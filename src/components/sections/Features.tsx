@@ -1,357 +1,226 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { CategoryIcon, tileColor, type Glyph } from "@/components/phone/icons";
-import { Reveal } from "@/components/ui";
+import { motion } from "framer-motion";
+import type { ReactNode } from "react";
+import { Bricks, Building, Shop, Tank, Cloud, sceneColors as c } from "@/components/art/scenery";
+import { CategoryIcon, categoryColor, type Glyph } from "@/components/phone/icons";
+import { ease, Reveal, RupeeFigure } from "@/components/ui";
+import { rupees } from "@/lib/city";
+import { TryQuickAdd } from "./TryQuickAdd";
 
-const ease = [0.33, 1, 0.68, 1] as const;
-
-/** A plain card. */
-function Tile({ className = "", children }: { className?: string; children: ReactNode }) {
-  return (
-    <div className={`relative flex flex-col overflow-hidden rounded-[24px] bg-surface p-6 ring-1 ring-line sm:p-7 ${className}`}>
-      {children}
-    </div>
-  );
-}
-
-function Text({ title, body }: { title: string; body: string }) {
-  return (
-    <div className="mt-auto pt-6">
-      <h3 className="text-[21px] leading-tight font-bold tracking-[-0.01em] text-heading">{title}</h3>
-      <p className="mt-1.5 text-[15px] leading-relaxed text-ink2">{body}</p>
-    </div>
-  );
-}
-
-const cats: [string, Glyph][] = [
-  ["Food", "food"],
-  ["Groceries", "groceries"],
-  ["Travel", "travel"],
-  ["Fuel", "fuel"],
-  ["Bills", "bills"],
-  ["Shopping", "shopping"],
-  ["Chai & snacks", "chai"],
-  ["Salary", "salary"],
+// The same made-up December as the hero.
+const spent: [string, Glyph, number][] = [
+  ["Groceries", "groceries", 5920],
+  ["Travel", "travel", 4926],
+  ["Fuel", "fuel", 4632],
+  ["Bills", "bills", 3581],
+  ["Food", "food", 3393],
+  ["Fun", "fun", 2688],
+  ["Health", "health", 2358],
+  ["Shopping", "shopping", 1499],
 ];
 
-function Categories() {
-  return (
-    <div className="flex flex-wrap gap-2">
-      {cats.map(([label, g], i) => (
-        <motion.span
-          key={label}
-          initial={{ opacity: 0, scale: 0.8 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: i * 0.05, type: "spring", stiffness: 300, damping: 20 }}
-          className={`inline-flex items-center gap-1.5 rounded-full py-1.5 pr-3.5 pl-1.5 text-[13.5px] font-semibold text-ink ${tileColor[g]}`}
-        >
-          <span className="grid size-6 place-items-center rounded-full bg-surface/70">
-            <CategoryIcon name={g} className="size-3.5" />
-          </span>
-          {label}
-        </motion.span>
-      ))}
-      <span className="inline-flex items-center rounded-full border border-dashed border-line px-3.5 py-1.5 text-[13.5px] font-semibold text-heading/60">
-        + your own
-      </span>
-    </div>
-  );
-}
-
-/** "200 petrol" types itself, then becomes a payment. */
-function QuickAdd() {
-  const ref = useRef<HTMLDivElement>(null);
-  const seen = useInView(ref, { once: true, amount: 0.6 });
-  const phrase = "200 petrol";
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    if (!seen || n >= phrase.length) return;
-    const id = setTimeout(() => setN(n + 1), 90);
-    return () => clearTimeout(id);
-  }, [seen, n]);
-  const done = n >= phrase.length;
-  return (
-    <div ref={ref} className="space-y-3">
-      <div className="flex h-12 items-center rounded-2xl bg-ios px-4 text-[17px] font-medium text-ink">
-        {phrase.slice(0, n)}
-        <span className="ml-0.5 inline-block h-5 w-[2px] animate-pulse bg-deep" />
-      </div>
-      <motion.div
-        animate={done ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-        transition={{ duration: 0.4, ease }}
-        className="flex items-center gap-3 rounded-2xl bg-sky/60 px-4 py-3"
-      >
-        <CategoryIcon name="fuel" className="size-5 text-ink/80" />
-        <span className="flex-1 text-[14px] font-semibold text-ink">Fuel · today</span>
-        <span className="text-[16px] font-bold text-ink">₹200</span>
-      </motion.div>
-    </div>
-  );
-}
-
-function SalaryDay() {
-  return (
-    <div className="grid grid-cols-7 gap-1.5 text-center text-[12px] font-semibold">
-      {Array.from({ length: 14 }, (_, i) => i + 22).map((d) => {
-        const day = d > 31 ? d - 31 : d;
-        const pay = day === 25;
-        return (
-          <motion.span
-            key={d}
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: (d - 22) * 0.03 }}
-            className={`grid aspect-square place-items-center rounded-xl ${
-              pay ? "bg-btn text-btn-fg" : day >= 25 || d > 31 ? "bg-mint/50 text-heading" : "bg-ios text-ink2"
-            }`}
-          >
-            {day}
-          </motion.span>
-        );
-      })}
-    </div>
-  );
-}
-
-function InOut() {
-  return (
-    <div className="space-y-2">
-      {[
-        { label: "Money out", v: "₹18,729", arrow: "↗", c: "text-out bg-out/10" },
-        { label: "Money in", v: "₹51,500", arrow: "↙", c: "text-[#248a3d] bg-in/15" },
-        { label: "Left of income", v: "₹32,771", arrow: "=", c: "text-heading bg-mint/50" },
-      ].map((r, i) => (
-        <motion.div
-          key={r.label}
-          initial={{ opacity: 0, x: -12 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: i * 0.1, ease }}
-          className="flex items-center gap-3 rounded-2xl bg-ios px-3 py-2.5"
-        >
-          <span className={`grid size-8 place-items-center rounded-full text-[15px] font-bold ${r.c}`}>{r.arrow}</span>
-          <span className="flex-1 text-[14px] text-ink2">{r.label}</span>
-          <span className="text-[15px] font-bold text-ink">{r.v}</span>
-        </motion.div>
-      ))}
-    </div>
-  );
-}
-
+/** The app's Insights, at the size of the page. */
 function Insights() {
-  const bars: [string, number, string][] = [
-    ["Food", 0.82, "bg-peach"],
-    ["Groceries", 0.64, "bg-sage"],
-    ["Travel", 0.45, "bg-sky"],
-    ["Bills", 0.38, "bg-butter"],
-    ["Shopping", 0.22, "bg-lav"],
-  ];
   return (
-    <div className="space-y-2.5">
-      <div className="inline-flex rounded-full bg-ios p-1 text-[12px] font-semibold">
-        {["Week", "Month", "Year"].map((t) => (
-          <span key={t} className={`rounded-full px-3 py-1 ${t === "Month" ? "bg-surface text-ink shadow-sm" : "text-ink2"}`}>
-            {t}
-          </span>
-        ))}
-      </div>
-      {bars.map(([label, w, c], i) => (
-        <div key={label} className="flex items-center gap-3">
-          <span className="w-20 text-[13px] text-ink2">{label}</span>
-          <div className="h-3 flex-1 overflow-hidden rounded-full bg-ios">
-            <motion.div
-              className={`h-full rounded-full ${c}`}
-              initial={{ width: 0 }}
-              whileInView={{ width: `${w * 100}%` }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.9, delay: i * 0.08, ease }}
-            />
-          </div>
+    <div>
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
+        <div>
+          <p className="text-[17px] text-ink2">Spent in December</p>
+          <RupeeFigure value={28997} className="text-[clamp(56px,6.4vw,100px)]" />
         </div>
-      ))}
+        <p className="pb-3 text-[17px] font-medium text-deep">₹9,859 less than November</p>
+      </div>
+      <ul className="mt-6 border-t border-rule">
+        {spent.map(([name, glyph, v], i) => (
+          <li key={name} className="border-b border-rule pt-3 lg:pt-3.5">
+            <div className="flex items-center gap-3.5 text-[18px] font-medium">
+              <span style={{ color: categoryColor[glyph] }}>
+                <CategoryIcon name={glyph} className="size-[23px]" />
+              </span>
+              <span className="flex-1">{name}</span>
+              <span className="nums">{rupees(v)}</span>
+            </div>
+            <motion.div
+              className="mt-2.5 -mb-px h-[4px] origin-left"
+              style={{ width: `${(100 * v) / spent[0][2]}%`, background: categoryColor[glyph] }}
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true, amount: 1 }}
+              transition={{ duration: 0.9, delay: i * 0.05, ease }}
+            />
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
 
-function Export() {
-  return (
-    <div className="flex gap-3">
-      {[
-        { ext: "XLSX", c: "bg-[#e3f6dc] text-[#1d6f42]" },
-        { ext: "PDF", c: "bg-rose text-[#b3261e]" },
-      ].map((f, i) => (
-        <motion.div
-          key={f.ext}
-          initial={{ opacity: 0, y: 14, rotate: i ? 4 : -4 }}
-          whileInView={{ opacity: 1, y: 0, rotate: i ? 3 : -3 }}
-          viewport={{ once: true }}
-          transition={{ delay: i * 0.12, type: "spring", stiffness: 200, damping: 18 }}
-          className="flex h-28 w-24 flex-col justify-between rounded-2xl bg-ios p-3"
-        >
-          <span className={`self-start rounded-md px-1.5 py-0.5 text-[11px] font-bold ${f.c}`}>{f.ext}</span>
-          <span className="text-[10.5px] leading-tight text-ink2">savvo-report-2026-11</span>
-        </motion.div>
-      ))}
-    </div>
-  );
-}
-
-function Widget() {
-  return (
-    <div className="on-mint w-44 rounded-[26px] bg-mint p-3.5">
-      <p className="text-[12px] font-bold text-heading">Savvo</p>
-      <div className="mt-2 grid grid-cols-3 gap-1.5">
-        {(["food", "travel", "fuel", "groceries", "bills", "shopping"] as Glyph[]).map((g) => (
-          <span key={g} className="grid aspect-square place-items-center rounded-xl bg-surface/70 text-heading">
-            <CategoryIcon name={g} className="size-4" />
+/** Four of the app's "Savvo noticed" cards, in its own words; the pictures are drawn to scale from the figures. */
+const noticed: { hue: string; title: string; body: string; street: ReactNode; art: ReactNode }[] = [
+  {
+    hue: "peach",
+    title: "Travel is up 124% vs November",
+    body: "₹2,732 more than by this time in November, mostly Uber.",
+    street: (
+      <>
+        <span>By 26 Nov ₹2,194</span>
+        <span className="text-[#ffe9a0]">Now ₹4,926</span>
+      </>
+    ),
+    art: (
+      <>
+        <Cloud x={24} y={22} s={0.9} />
+        <Cloud x={118} y={8} s={0.7} />
+        <Shop cx={85} g={150} s={0.67} sells="travel" />
+        <Shop cx={232} g={150} sells="travel" />
+      </>
+    ),
+  },
+  {
+    hue: "mint",
+    title: "52% of your income is still yours",
+    body: "Moving part of the ₹31,003 into savings now makes it stick.",
+    street: <span className="mx-auto text-[#ffe9a0]">₹31,003 of ₹60,000</span>,
+    art: (
+      <>
+        <circle cx="46" cy="40" r="15" fill={c.lit} />
+        <Building x={0} g={150} w={58} h={52} />
+        <Building x={262} g={150} w={56} h={74} />
+        <Tank x={107} g={150} share={0.52} />
+        <text x="226" y="90" fontSize="17" fontWeight="600" fill={c.ink}>
+          52%
+        </text>
+      </>
+    ),
+  },
+  {
+    hue: "butter",
+    title: "Small things add up",
+    body: "34 payments under ₹200 came to ₹3,460 this month. Chai, snacks and autos are the usual suspects.",
+    street: <span className="mx-auto">34 small payments</span>,
+    art: (
+      <>
+        <Building x={0} g={150} w={48} h={58} />
+        <Building x={268} g={150} w={50} h={80} />
+        <Bricks cx={159} g={150} count={34} />
+      </>
+    ),
+  },
+  {
+    hue: "lavender",
+    title: "Weekends cost you 2.1× more",
+    body: "₹1,740 a weekend day vs ₹830 on weekdays, over the last 4 weeks.",
+    street: (
+      <>
+        {"MTWTFSS".split("").map((d, i) => (
+          <span key={i} className={i > 4 ? "text-[#ffe9a0]" : ""}>
+            {d}
           </span>
         ))}
-      </div>
-    </div>
-  );
-}
-
-function Theme() {
-  const [dark, setDark] = useState(false);
-  useEffect(() => {
-    const id = setInterval(() => setDark((d) => !d), 2400);
-    return () => clearInterval(id);
-  }, []);
-  return (
-    <motion.div
-      animate={{ backgroundColor: dark ? "#0f1412" : "#f2f2f7" }}
-      transition={{ duration: 0.6 }}
-      className="rounded-2xl p-4"
-    >
-      <motion.p animate={{ color: dark ? "#ffffff" : "#1c1c1e" }} className="text-[11px]">
-        Spent in December
-      </motion.p>
-      <motion.p animate={{ color: dark ? "#ffffff" : "#1c1c1e" }} className="text-[26px] font-bold">
-        ₹18,729
-      </motion.p>
-      <motion.div
-        animate={{ backgroundColor: dark ? "#1f5a45" : "#a8e6cf" }}
-        className="mt-2 h-2 w-2/3 rounded-full"
-      />
-    </motion.div>
-  );
-}
-
-function Badges() {
-  return (
-    <div className="w-full max-w-xs">
-      <div className="flex items-center justify-between text-[13px] font-semibold text-heading">
-        <span>Level 2</span>
-        <span className="text-ink2">140 / 200 XP</span>
-      </div>
-      <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-ios">
-        <motion.div
-          className="h-full rounded-full bg-deep"
-          initial={{ width: 0 }}
-          whileInView={{ width: "70%" }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, ease }}
-        />
-      </div>
-      <div className="mt-3 flex gap-2">
-        {["Sharp Eye", "Money Master"].map((b) => (
-          <span key={b} className="rounded-full bg-butter px-3 py-1.5 text-[12px] font-semibold text-ink">
-            {b}
-          </span>
+      </>
+    ),
+    art: (
+      <>
+        <circle cx="38" cy="34" r="15" fill={c.lit} />
+        {[52, 60, 44, 66, 72, 118, 129].map((h, i) => (
+          <Building
+            key={i}
+            x={19 + i * 40.6}
+            g={150}
+            w={35}
+            h={h}
+            wall={i > 4 ? c.accent : c.near}
+            win={i > 4 ? c.lit : c.bg}
+          />
         ))}
-      </div>
-    </div>
-  );
-}
+      </>
+    ),
+  },
+];
+
+const more: [string, string][] = [
+  ["Categories that learn", "19 to start with, plus your own. Correct a payee once and it sticks."],
+  ["Months that start on payday", "Set your salary day, and budgets, Insights and exports follow it."],
+  ["A note when it’s saved", "One quiet notification a few minutes after you pay, even with Savvo closed."],
+  ["An evening reminder", "Any small payments today? You choose the time, or turn it off."],
+  ["Money in, kept apart", "Salary and refunds never mix with spending. Transfers to yourself don’t count."],
+  ["Excel and PDF", "Last week, this month, a year or your own dates. Made on your phone."],
+  ["A home screen widget", "Tap a category, type the amount, done."],
+  ["XP as you go", "Logging payments earns XP, and XP opens new features. It never goes down."],
+];
 
 export function Features() {
   return (
-    <section id="features" className="relative bg-paper py-24 sm:py-32">
-      <div className="mx-auto max-w-6xl px-5">
-        <Reveal className="max-w-2xl">
-          <h2 className="text-[36px] leading-[1.05] font-extrabold tracking-[-0.025em] text-heading sm:text-[52px]">
-            What&apos;s in the app
-          </h2>
-          <p className="mt-4 text-[17px] leading-relaxed text-ink2">
-            Everything here already works in the app.
+    <section id="features" className="bg-page pt-28 lg:pt-44">
+      <div className="wrap grid gap-x-[7vw] gap-y-12 lg:grid-cols-[1fr_1.35fr]">
+        <Reveal className="lg:sticky lg:top-[16svh] lg:self-start">
+          <h2 className="display h2">See where it went</h2>
+          <p className="lead mt-5 max-w-[26em] text-ink2">
+            By week, month or year, next to the one before. Tap a category for every payment in it.
           </p>
         </Reveal>
+        <Insights />
+      </div>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
-          <Reveal className="lg:col-span-4">
-            <Tile className="h-full">
-              <Categories />
-              <Text
-                title="Categories that learn from you"
-                body="19 built-in categories plus your own. Correct a payee once and every future payment to them lands in the right place."
-              />
-            </Tile>
-          </Reveal>
-          <Reveal className="lg:col-span-2" delay={0.05}>
-            <Tile className="h-full">
-              <QuickAdd />
-              <Text title="Paid in cash? Just type it." body='"200 petrol" becomes ₹200 in Fuel, today. Pick yesterday or any date.' />
-            </Tile>
-          </Reveal>
-          <Reveal className="lg:col-span-2">
-            <Tile className="h-full">
-              <SalaryDay />
-              <Text
-                title="Months start on payday"
-                body="Set your salary day and budgets, nudges, Insights and exports follow your money month."
-              />
-            </Tile>
-          </Reveal>
-          <Reveal className="lg:col-span-2" delay={0.05}>
-            <Tile className="h-full">
-              <InOut />
-              <Text title="Money in and out, at a glance" body="Red for out, green for in, and what's left of your income this month." />
-            </Tile>
-          </Reveal>
-          <Reveal className="lg:col-span-2" delay={0.1}>
-            <Tile className="h-full">
-              <Insights />
-              <Text title="Insights by week, month or year" body="See where it went by category, and browse back through earlier months." />
-            </Tile>
-          </Reveal>
-          <Reveal className="lg:col-span-2">
-            <Tile className="h-full">
-              <Export />
-              <Text title="Export to Excel or PDF" body="Last 7 days, this month, a year or custom dates. Made on your phone." />
-            </Tile>
-          </Reveal>
-          <Reveal className="lg:col-span-2" delay={0.05}>
-            <Tile className="h-full">
-              <Widget />
-              <Text title="Quick add from your home screen" body="A widget with your categories: tap one and type the amount." />
-            </Tile>
-          </Reveal>
-          <Reveal className="lg:col-span-2" delay={0.1}>
-            <Tile className="h-full">
-              <Theme />
-              <Text title="Light, dark, and easy on the eyes" body="Follows your phone, or pick one. Red only when you go over budget." />
-            </Tile>
-          </Reveal>
-          <Reveal className="sm:col-span-2 lg:col-span-6">
-            <Tile className="h-full sm:flex-row">
-              <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-                <Badges />
-                <div className="sm:max-w-md">
-                  <h3 className="text-[21px] leading-tight font-bold tracking-[-0.01em] text-heading">
-                    Learn it in a minute, with a little fun
-                  </h3>
-                  <p className="mt-1.5 text-[15px] leading-relaxed text-ink2">
-                    A short guided tour, quests and badges. XP only ever goes up.
-                  </p>
-                </div>
+      <div className="pt-28 lg:pt-44">
+        <Reveal className="wrap grid items-end gap-x-[7vw] gap-y-5 lg:grid-cols-[1.7fr_1fr]">
+          <h2 className="display h2">Savvo notices, and tells you kindly</h2>
+          <p className="lead max-w-[24em] text-ink2">
+            Each picture is drawn from your own numbers, so you get the point before you read it.
+          </p>
+        </Reveal>
+        <Reveal
+          className="no-bar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[max(var(--edge),calc((100vw-1520px)/2+var(--edge)))] lg:mt-14 lg:gap-5"
+          tabIndex={0}
+          role="group"
+          aria-label="Examples of what Savvo notices"
+        >
+          {noticed.map((n) => (
+            <article
+              key={n.title}
+              className={`scene ${n.hue} flex w-[78vw] max-w-[360px] shrink-0 snap-center flex-col overflow-hidden rounded-[22px] lg:w-auto lg:max-w-none lg:flex-1 lg:shrink lg:basis-0`}
+            >
+              <svg viewBox="0 0 318 150" className="block w-full" aria-hidden>
+                {n.art}
+              </svg>
+              <p
+                className="flex justify-around bg-[var(--s-deep)] px-3 py-2 text-[14px] font-semibold text-[#fffbea]"
+                aria-hidden
+              >
+                {n.street}
+              </p>
+              <div className="px-6 pt-5 pb-7">
+                <h3 className="display text-[27px] leading-[1.14]">{n.title}</h3>
+                <p className="mt-2 text-[16px] leading-[1.45] text-[var(--s-ink2)]">{n.body}</p>
               </div>
-            </Tile>
-          </Reveal>
-        </div>
+            </article>
+          ))}
+        </Reveal>
+      </div>
+
+      <div className="wrap grid items-end gap-x-[7vw] gap-y-10 pt-28 lg:grid-cols-[1fr_1.35fr] lg:pt-44">
+        <Reveal>
+          <h2 className="display h2">Paid in cash? Just type it</h2>
+          <p className="lead mt-5 max-w-[26em] text-ink2">
+            Say it the way you’d tell a friend. Savvo works out the rest.
+          </p>
+        </Reveal>
+        <TryQuickAdd />
+      </div>
+
+      <div className="wrap pt-28 lg:pt-44">
+        <Reveal>
+          <h2 className="display h2">And the rest of it</h2>
+        </Reveal>
+        <dl className="mt-10 grid border-t border-rule sm:grid-cols-2 sm:gap-x-[5vw] lg:mt-14 lg:grid-cols-4 lg:gap-x-[3vw]">
+          {more.map(([title, body]) => (
+            <div key={title} className="border-b border-rule py-6 lg:py-8">
+              <dt className="display text-[24px] leading-[1.2]">{title}</dt>
+              <dd className="mt-2 max-w-[30em] text-[17px] leading-[1.5] text-ink2">{body}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
