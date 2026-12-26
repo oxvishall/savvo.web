@@ -1,45 +1,206 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useRef, useState, type ComponentType } from "react";
-import { Phone } from "@/components/phone/Phone";
-import { NoticedScreen, ParseScreen, ReviewScreen, SmsScreen } from "@/components/phone/screens";
-import { Reveal } from "@/components/ui";
+import { useRef, useState, type ComponentType, type ReactNode } from "react";
+import { Building, Cloud, Shop } from "@/components/art/scenery";
+import { CategoryIcon } from "@/components/phone/icons";
+import { ease, Reveal, RupeeFigure } from "@/components/ui";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
-const steps: { title: string; body: string; Screen: ComponentType }[] = [
+const come = (delay: number) => ({
+  initial: { opacity: 0, y: 18 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true },
+  transition: { duration: 0.5, delay, ease },
+});
+
+/** One step's picture: a flat colour with a street along the bottom, and what the step is about above it. */
+function Scene({
+  hue,
+  street,
+  skyline,
+  children,
+}: {
+  hue: string;
+  street: ReactNode;
+  skyline?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <div className={`scene ${hue} absolute inset-0 flex flex-col`}>
+      <div className="flex flex-1 flex-col justify-center px-[max(24px,9%)] pt-8 lg:pt-16">{children}</div>
+      {skyline}
+      <div className="flex h-12 shrink-0 items-center bg-[var(--s-deep)] px-[max(24px,9%)] text-[15px] font-medium text-[#fffbea] lg:h-14 lg:text-[16px]">
+        {street}
+      </div>
+    </div>
+  );
+}
+
+const Mark = ({ children, i }: { children: ReactNode; i: number }) => (
+  <motion.mark
+    className="rounded-[4px] px-1 whitespace-nowrap text-inherit"
+    initial={{ backgroundColor: "rgba(230,196,82,0)" }}
+    whileInView={{ backgroundColor: "rgba(230,196,82,1)" }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.3, delay: 0.35 + i * 0.22 }}
+  >
+    {children}
+  </motion.mark>
+);
+
+function Bubble({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return (
+    <div
+      className={`rounded-[24px] rounded-bl-[5px] bg-[var(--s-light)] font-medium text-[var(--s-deep)] ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
+
+function Message() {
+  return (
+    <Scene
+      hue="lavender"
+      street="VM-HDFCBK, just now"
+      skyline={
+        <svg viewBox="0 0 640 130" className="block w-full" aria-hidden>
+          {[40, 74, 58, 104, 66, 90, 48, 118, 82, 60, 96, 52].map((h, i) => (
+            <Building key={i} x={i * 53.5} g={130} w={51} h={h} />
+          ))}
+        </svg>
+      }
+    >
+      <motion.div {...come(0.15)}>
+        <Bubble className="px-7 py-6 text-[clamp(19px,1.9vw,30px)] leading-[1.36]">
+          Rs.250.00 debited from a/c XX4821 to VPA swiggy.food@axis on{" "}
+          <span className="whitespace-nowrap">26-12-26</span>. UPI Ref 634218875120.
+        </Bubble>
+      </motion.div>
+    </Scene>
+  );
+}
+
+function Read() {
+  const found = [
+    ["Amount", "₹250"],
+    ["Paid to", "Swiggy"],
+    ["From", "HDFC Bank, ending 4821"],
+    ["Direction", "Money out"],
+  ];
+  return (
+    <Scene hue="butter" street="Read on your phone, and it stays there">
+      <Bubble className="px-6 py-5 text-[clamp(16px,1.4vw,21px)] leading-[1.55]">
+        <Mark i={0}>Rs.250.00</Mark> <Mark i={3}>debited</Mark> from <Mark i={2}>a/c XX4821</Mark> to VPA{" "}
+        <Mark i={1}>swiggy.food@axis</Mark> on 26-12-26. UPI Ref 634218875120.
+      </Bubble>
+      <dl className="mt-6 border-t border-[var(--s-near)] lg:mt-9">
+        {found.map(([k, v], i) => (
+          <motion.div
+            key={k}
+            {...come(0.5 + i * 0.22)}
+            className="flex items-baseline justify-between gap-6 border-b border-[var(--s-near)] py-2.5 lg:py-3.5"
+          >
+            <dt className="text-[16px] text-[var(--s-ink2)] lg:text-[18px]">{k}</dt>
+            <dd className="text-right text-[17px] font-semibold lg:text-[20px]">{v}</dd>
+          </motion.div>
+        ))}
+      </dl>
+    </Scene>
+  );
+}
+
+function Sorted() {
+  return (
+    <Scene
+      hue="peach"
+      street="Swiggy is Food from now on"
+      skyline={
+        <svg viewBox="0 0 640 170" className="block w-full" aria-hidden>
+          <Cloud x={520} y={6} s={1.1} />
+          <Shop cx={92} g={170} s={0.8} sells="groceries" on={false} />
+          <Shop cx={280} g={170} s={1.2} sells="food" />
+          <Shop cx={458} g={170} s={0.8} sells="travel" on={false} />
+          <Shop cx={590} g={170} s={0.7} sells="shopping" on={false} />
+        </svg>
+      }
+    >
+      <motion.div {...come(0.15)} className="flex items-end justify-between gap-6">
+        <div>
+          <p className="display text-[clamp(28px,2.8vw,44px)]">Swiggy</p>
+          <p className="mt-1.5 flex items-center gap-2 text-[17px] font-medium text-[var(--s-ink2)] lg:text-[19px]">
+            <CategoryIcon name="food" className="size-5 text-[var(--s-accent)]" /> Food, 8:42 PM
+          </p>
+        </div>
+        <RupeeFigure value={250} className="text-[clamp(54px,6vw,96px)]" />
+      </motion.div>
+    </Scene>
+  );
+}
+
+function Noticed() {
+  return (
+    <Scene
+      hue="mint"
+      street={
+        <span className="flex w-full justify-around text-center">
+          <span>By 26 Nov ₹8,700</span>
+          <span className="text-[#ffe9a0]">Now ₹3,393</span>
+        </span>
+      }
+      skyline={
+        <svg viewBox="0 0 640 230" className="block w-full" aria-hidden>
+          <Cloud x={410} y={14} s={1.3} />
+          <Shop cx={176} g={230} s={1.62} sells="food" />
+          <Shop cx={474} g={230} s={1.01} sells="food" />
+        </svg>
+      }
+    >
+      <motion.div {...come(0.15)}>
+        <p className="display text-[clamp(30px,3.2vw,52px)]">Food is down 61%</p>
+        <p className="lead mt-3 max-w-[30em] text-[var(--s-ink2)]">
+          ₹5,307 less than by this time in November. Whatever you changed, it is working.
+        </p>
+      </motion.div>
+    </Scene>
+  );
+}
+
+const steps: { title: string; body: string; Picture: ComponentType }[] = [
   {
-    title: "You pay. Your bank texts you.",
-    body: "Pay with any UPI app, card or bank app, like you already do. Nothing changes about how you pay.",
-    Screen: SmsScreen,
+    title: "You pay, your bank texts you",
+    body: "Pay with any UPI app or card, the way you already do.",
+    Picture: Message,
   },
   {
-    title: "Savvo reads the SMS.",
-    body: "Only messages from banks, never personal chats. It pulls out the amount, who you paid, the account and whether money went out or came in.",
-    Screen: ParseScreen,
+    title: "Savvo reads the message",
+    body: "Only messages from banks, never personal chats. It finds the amount, who you paid and the account.",
+    Picture: Read,
   },
   {
-    title: "Sorted, logged, done.",
-    body: "Each payment lands in a category. Tap to confirm, or correct it once and Savvo learns that payee for good.",
-    Screen: ReviewScreen,
+    title: "It’s sorted for you",
+    body: "Each payment lands in a category. Correct it once and Savvo remembers that payee.",
+    Picture: Sorted,
   },
   {
-    title: "Savvo tells you what it noticed.",
-    body: "Calm, friendly nudges: spending that's creeping up, budgets on track, small habits that quietly add up.",
-    Screen: NoticedScreen,
+    title: "You hear what matters",
+    body: "Spending that’s creeping up, a budget on track, small habits that add up.",
+    Picture: Noticed,
   },
 ];
 
 /**
- * Four steps from payment to insight. On wide screens the section pins and scrolling walks through the steps
- * (GSAP ScrollTrigger); on phones the steps stack, each with its own screen.
+ * Four steps from payment to insight. On wide screens the section pins and scrolling walks through the steps while
+ * the right half of the page changes; on phones each step has its picture under it.
  */
 export function HowItWorks() {
   const root = useRef<HTMLElement>(null);
   const pin = useRef<HTMLDivElement>(null);
-  const rail = useRef<HTMLDivElement>(null);
+  const lines = useRef<(HTMLSpanElement | null)[]>([]);
   const [active, setActive] = useState(0);
-  const [still, setStill] = useState(false); // reduced motion: every step shown in full
+  const [back, setBack] = useState(false);
+  const [still, setStill] = useState(false); // reduced motion: steps stacked, nothing pinned
 
   useGSAP(
     () => {
@@ -52,14 +213,15 @@ export function HowItWorks() {
           pin: true,
           scrub: true,
           onUpdate: (self) => {
-            setActive(Math.min(steps.length - 1, Math.floor(self.progress * steps.length)));
-            gsap.set(rail.current, { scaleY: self.progress });
+            const at = self.progress * steps.length;
+            setBack(self.direction < 0);
+            setActive(Math.min(steps.length - 1, Math.floor(at)));
+            lines.current.forEach((el, i) => gsap.set(el, { scaleX: Math.min(1, Math.max(0, at - i)) }));
           },
         });
         return () => st.kill();
       });
-      mm.add("(min-width: 1024px) and (prefers-reduced-motion: reduce)", () => {
-        // No pinning: every step shown in full.
+      mm.add("(prefers-reduced-motion: reduce)", () => {
         setStill(true);
         return () => setStill(false);
       });
@@ -67,90 +229,68 @@ export function HowItWorks() {
     { scope: root },
   );
 
+  const Picture = steps[active].Picture;
   return (
-    <section ref={root} id="how" className="relative bg-paper">
-      <div className="mx-auto max-w-6xl px-5 pt-24 lg:pt-28">
-        <Reveal className="max-w-2xl">
-          <h2 className="text-[36px] leading-[1.05] font-extrabold tracking-[-0.025em] text-heading sm:text-[52px]">
-            How it works
-          </h2>
-        </Reveal>
-      </div>
-
-      {/* Wide screens: pinned story. */}
-      <div ref={pin} className="hidden h-[100svh] items-center lg:flex">
-        <div className="mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto] items-center gap-16 px-5">
-          <div className="relative pl-10">
-            <div className="absolute top-2 bottom-2 left-3 w-[3px] rounded-full bg-line">
-              <div ref={rail} className="h-full w-full origin-top scale-y-0 rounded-full bg-deep" />
-            </div>
-            <ol className="space-y-9">
-              {steps.map((s, i) => (
-                <li
-                  key={s.title}
-                  className={`relative transition-all duration-500 ${still || i === active ? "opacity-100" : "opacity-35"}`}
-                >
-                  <span
-                    className={`absolute top-1 -left-[37px] grid size-[22px] place-items-center rounded-full text-[11px] font-bold transition-colors duration-500 ${
-                      i <= active ? "bg-deep text-white" : "bg-surface text-heading/50 ring-2 ring-line"
-                    }`}
-                  >
-                    {i + 1}
-                  </span>
-                  <h3 className="text-[26px] leading-tight font-bold tracking-[-0.015em] text-heading">{s.title}</h3>
-                  <p
-                    className={`mt-2 max-w-md text-[16.5px] leading-relaxed text-ink2 transition-[max-height,opacity] duration-500 ${
-                      still || i === active ? "max-h-40 opacity-100" : "max-h-0 overflow-hidden opacity-0"
-                    }`}
-                  >
-                    {s.body}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <div className="relative">
-            <Phone>
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={active}
-                  className="absolute inset-0"
-                  initial={{ opacity: 0, scale: 1.03 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  transition={{ duration: 0.35 }}
-                >
-                  {(() => {
-                    const S = steps[active].Screen;
-                    return <S />;
-                  })()}
-                </motion.div>
-              </AnimatePresence>
-            </Phone>
-          </div>
+    <section ref={root} id="how" className="bg-page">
+      <div ref={pin} className={`hidden h-[100svh] grid-cols-2 ${still ? "" : "lg:grid"}`}>
+        <div className="flex flex-col justify-center pr-[5vw] pl-[max(var(--edge),calc((100vw-1520px)/2+var(--edge)))]">
+          <h2 className="display h2">How it works</h2>
+          <ol className="mt-[5svh] border-t border-rule">
+            {steps.map((s, i) => (
+              <li key={s.title} className="relative border-b border-rule py-[2.3svh]">
+                <div className={`transition-opacity duration-300 ${i === active ? "" : "opacity-45"}`}>
+                  <h3 className="display h3">{s.title}</h3>
+                  <p className="mt-1.5 max-w-[34em] text-[17px] leading-normal text-ink2">{s.body}</p>
+                </div>
+                <span
+                  ref={(el) => {
+                    lines.current[i] = el;
+                  }}
+                  className="absolute inset-x-0 -bottom-px h-[2px] origin-left scale-x-0 bg-deep"
+                  aria-hidden
+                />
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="relative overflow-hidden" aria-hidden>
+          <AnimatePresence initial={false} custom={back}>
+            <motion.div
+              key={active}
+              className="absolute inset-0"
+              custom={back}
+              variants={{
+                from: (b: boolean) => ({ y: b ? "-100%" : "100%", zIndex: 1 }),
+                here: { y: 0, zIndex: 1 },
+                gone: (b: boolean) => ({ y: b ? "18%" : "-18%", zIndex: 0 }),
+              }}
+              initial="from"
+              animate="here"
+              exit="gone"
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Picture />
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
 
-      {/* Phones: stacked steps. */}
-      <ol className="mx-auto max-w-xl space-y-16 px-5 pt-12 pb-24 lg:hidden">
-        {steps.map((s, i) => (
-          <li key={s.title}>
-            <Reveal>
-              <span className="grid size-8 place-items-center rounded-full bg-deep text-[13px] font-bold text-white">
-                {i + 1}
-              </span>
-              <h3 className="mt-3 text-[26px] leading-tight font-bold tracking-[-0.015em] text-heading">{s.title}</h3>
-              <p className="mt-2 text-[16px] leading-relaxed text-ink2">{s.body}</p>
-            </Reveal>
-            <Reveal delay={0.1} className="relative mx-auto mt-6 h-[418px] w-[205px]">
-              <Phone className="absolute top-0 left-0 origin-top-left scale-[.64]">
-                <s.Screen />
-              </Phone>
-            </Reveal>
-          </li>
-        ))}
-      </ol>
+      <div className={`pt-20 ${still ? "" : "lg:hidden"}`}>
+        <h2 className="wrap display h2">How it works</h2>
+        <ol className="mt-10">
+          {steps.map((s) => (
+            <li key={s.title} className="pb-14 last:pb-0 lg:grid lg:grid-cols-2 lg:items-center lg:pb-0">
+              <Reveal className="wrap pb-7 lg:pb-0">
+                <h3 className="display h3">{s.title}</h3>
+                <p className="mt-2 max-w-[34em] text-[17px] leading-normal text-ink2">{s.body}</p>
+              </Reveal>
+              <div className="relative h-[430px] overflow-hidden" aria-hidden>
+                <s.Picture />
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }
