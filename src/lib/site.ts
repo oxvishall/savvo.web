@@ -10,6 +10,13 @@ export const site = {
     "Savvo is a smart, ad-free UPI expense tracker for Android. It logs every payment by itself from your bank SMS and sorts it into categories. No typing, no account, and your payments stay on your phone.",
   repo: "https://github.com/AfterhoursLabss/savvo.app",
   releases: "https://github.com/AfterhoursLabss/savvo.app/releases",
+  /** The Play Store listing, public from launch day. */
+  playUrl: "https://play.google.com/store/apps/details?id=com.oxvishall.savvo",
+  /**
+   * Launch switch. Set to true once the Play listing is public: every button becomes "Get it on Google Play", and
+   * the FAQ, guides, structured data and llms.txt stop saying "launching soon".
+   */
+  launched: false as boolean,
   license: "MIT",
   /** Public contact for the privacy policy, support and Play listing. */
   contactEmail: "dev.vishalaakash@gmail.com",

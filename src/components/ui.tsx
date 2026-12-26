@@ -1,75 +1,112 @@
 "use client";
 
-import { motion, useReducedMotion, type HTMLMotionProps } from "framer-motion";
-import type { ReactNode } from "react";
+import { motion, useReducedMotion, useSpring, useTransform, type HTMLMotionProps } from "framer-motion";
+import { useEffect, type ReactNode } from "react";
+import { site } from "@/lib/site";
 
-/** Fades and lifts its children in the first time they scroll into view. */
+export const ease = [0.33, 1, 0.68, 1] as const;
+
+/** Lifts its children in the first time they scroll into view. */
 export function Reveal({
   children,
   delay = 0,
-  y = 28,
-  className,
+  y = 22,
   ...rest
-}: { children: ReactNode; delay?: number; y?: number; className?: string } & HTMLMotionProps<"div">) {
+}: { delay?: number; y?: number } & HTMLMotionProps<"div">) {
   const reduce = useReducedMotion();
   return (
     <motion.div
-      className={className}
+      {...rest}
       initial={{ opacity: 0, y: reduce ? 0 : y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.7, delay, ease: [0.33, 1, 0.68, 1] }}
-      {...rest}
+      transition={{ duration: 0.7, delay, ease }}
     >
       {children}
     </motion.div>
   );
 }
 
-type ButtonProps = {
-  href: string;
-  children: ReactNode;
-  variant?: "primary" | "glass" | "light";
-  external?: boolean;
-  className?: string;
+const solid = {
+  /** On the sky and on the page. */
+  strong: "bg-onsky text-sky dark:bg-[#a8e6cf] dark:text-[#0f3d2e]",
+  /** On the night and the street. */
+  light: "bg-[#a8e6cf] text-[#0b3527]",
 };
 
-/** Pill link-button. Primary is forest on light backgrounds; light is white on dark ones. */
-export function Button({ href, children, variant = "primary", external, className = "" }: ButtonProps) {
-  const styles = {
-    primary: "bg-btn text-btn-fg shadow-[0_10px_30px_-12px_rgba(15,61,46,.5)] hover:bg-btn-hover",
-    glass: "bg-surface text-heading ring-1 ring-line hover:bg-mint/30",
-    light: "on-mint bg-mint text-heading hover:bg-white",
-  }[variant];
+/** The one solid button. */
+export function Action({
+  href,
+  children,
+  tone = "strong",
+  className = "",
+}: {
+  href: string;
+  children: ReactNode;
+  tone?: keyof typeof solid;
+  className?: string;
+}) {
+  const external = href.startsWith("http");
   return (
-    <motion.a
+    <a
       href={href}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
-      whileTap={{ scale: 0.97 }}
-      transition={{ type: "spring", stiffness: 400, damping: 25 }}
-      className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold transition-colors ${styles} ${className}`}
+      className={`inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-[13px] px-7 text-[17px] font-semibold transition-transform duration-200 ease-[var(--ease-out-cubic)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[.98] ${solid[tone]} ${className}`}
     >
       {children}
-    </motion.a>
+    </a>
   );
 }
 
-export function GitHubIcon({ className = "size-5" }: { className?: string }) {
+/** A quiet second choice: underlined words. */
+export function TextLink({
+  href,
+  children,
+  className = "",
+}: {
+  href: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  const external = href.startsWith("http");
   return (
-    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden>
-      <path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z" />
-    </svg>
+    <a
+      href={href}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+      className={`inline-flex min-h-[54px] items-center text-[17px] font-semibold underline decoration-1 underline-offset-[6px] hover:decoration-2 ${className}`}
+    >
+      {children}
+    </a>
   );
 }
 
-export function AndroidIcon({ className = "size-5" }: { className?: string }) {
+/** What the main button does: the Play Store once Savvo is out, until then the repo's releases. */
+export function GetSavvo({ tone, className }: { tone?: keyof typeof solid; className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden>
-      <path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z" />
-    </svg>
+    <Action href={site.launched ? site.playUrl : site.releases} tone={tone} className={className}>
+      {site.launched ? "Get it on Google Play" : "Get notified at launch"}
+    </Action>
   );
 }
 
-/** ₹ with Indian grouping (₹1,25,000), like the app's formatRupees. */
-export const rupees = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
+const digits = (n: number) => Math.round(n).toLocaleString("en-IN");
+
+/** A big amount as the app sets it: Tenor Sans, with a smaller, raised ₹. Rolls to a new value. */
+export function RupeeFigure({ value, className = "" }: { value: number; className?: string }) {
+  const spring = useSpring(value, { stiffness: 90, damping: 20 });
+  const text = useTransform(spring, digits);
+  useEffect(() => spring.set(value), [spring, value]);
+  return (
+    <span className={`display inline-flex items-start whitespace-nowrap ${className}`}>
+      <span className="mt-[.13em] mr-[.05em] font-sans text-[.5em] leading-none font-normal">₹</span>
+      {Number.isInteger(value) ? (
+        <motion.span>{text}</motion.span>
+      ) : (
+        // Paise are shown as they are, never rounded away.
+        <span>{value.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
+      )}
+    </span>
+  );
+}

@@ -9,8 +9,7 @@ const BOTTOM = "M7.409 40.443L25.402 48.657 55.804 21.542A26 26 0 1 1 7.409 40.4
 
 const variants = {
   light: { top: "var(--mark-top)", bottom: "var(--mark-bottom)" },
-  onMint: { top: "#FFFFFF", bottom: "var(--color-deep)" },
-  dark: { top: "#1F5A45", bottom: "var(--color-mint)" },
+  dark: { top: "#2F8E6D", bottom: "#A8E6CF" },
 } as const;
 
 type Props = {
