@@ -4,7 +4,9 @@ import { site } from "@/lib/site";
 export const faqs: { q: string; a: string }[] = [
   {
     q: "When can I download Savvo?",
-    a: "Soon, on the Play Store for Android. It's being tested with friends first. Watch the GitHub repo's releases to hear the moment it's out.",
+    a: site.launched
+      ? "Now, from the Play Store. It works on Android phones and it’s free."
+      : "Soon, on the Play Store for Android. It’s being tested with friends first. Watch the GitHub repo’s releases to hear the moment it’s out.",
   },
   {
     q: "Is it free?",
@@ -16,15 +18,15 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "What makes Savvo a smart expense tracker?",
-    a: "You don't type payments in. Savvo reads your bank SMS and payment-app alerts, logs each UPI, card and bank payment, picks a category, merges the same payment reported twice and learns from your corrections. It also spots small payments your bank didn't text about.",
+    a: "You don’t type payments in. Savvo reads your bank SMS and payment-app alerts, logs each UPI, card and bank payment, picks a category, merges the same payment reported twice and learns from your corrections. It also spots small payments your bank didn’t text about.",
   },
   {
     q: "Does my data leave my phone?",
-    a: "Your payments and messages don't. They're stored only on your phone, phone backups are turned off for Savvo, and they're never uploaded; they only leave when you export a report or share a card yourself. The app sends anonymous usage stats (which screens are used, never amounts or messages), and you can turn that off in Settings.",
+    a: "Your payments and messages don’t. They’re stored only on your phone, phone backups are turned off for Savvo, and they’re never uploaded; they only leave when you export a report or share a card yourself. The app sends anonymous usage stats (which screens are used, never amounts or messages), and you can turn that off in Settings.",
   },
   {
     q: "Why does it need SMS permission?",
-    a: "To log payments from your bank's messages without you typing. Savvo reads only business senders (like VM-HDFCBK), never messages from people. You can turn it off any time and still add payments by hand.",
+    a: "To log payments from your bank’s messages without you typing. Savvo reads only business senders (like VM-HDFCBK), never messages from people. You can turn it off any time and still add payments by hand.",
   },
   {
     q: "Which banks does it support?",
@@ -32,7 +34,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Does it work on iPhone?",
-    a: "Not yet. iPhones don't let apps read SMS, so the iPhone version will use a one-minute Shortcuts setup that forwards bank messages to Savvo. It's on the roadmap.",
+    a: "Not yet. iPhones don’t let apps read SMS, so the iPhone version will use a one-minute Shortcuts setup that forwards bank messages to Savvo. It’s on the roadmap.",
   },
   {
     q: "Will moving money between my own accounts count as spending?",

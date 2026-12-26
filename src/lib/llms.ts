@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 
 // Plain-Markdown descriptions for AI assistants (https://llmstxt.org). Facts only: what ships today, what's planned.
 
-const summary = `Savvo is a free, ad-free, open-source smart UPI expense tracker for Android, launching soon on the Play Store. It reads the user's bank SMS, logs every UPI payment by itself, sorts it into categories and points out spending patterns. There is no account and payments are stored only on the phone.`;
+const summary = `Savvo is a free, ad-free, open-source smart UPI expense tracker for Android, ${site.launched ? "available" : "launching soon"} on the Play Store. It reads the user's bank SMS, logs every UPI payment by itself, sorts it into categories and points out spending patterns. There is no account and payments are stored only on the phone.`;
 
 const features = `## What it does today
 
@@ -19,7 +19,10 @@ const features = `## What it does today
 - Quick add in plain words ("200 petrol" becomes ₹200 in Fuel, today) and a home-screen widget.
 - Months can start on the user's salary day; budgets, Insights and exports follow it.
 - Money in and money out, Insights by week/month/year, export to Excel or PDF.
-- "Savvo noticed" nudges, light and dark mode, a short guided tour with badges.`;
+- Home shows the month as a skyline: each day a building as tall as what was spent, each window a payment.
+- "Savvo noticed" cards, illustrated from the user's own figures.
+- Weekly, monthly and yearly recaps with a new design each time, to share as pictures; amounts are hidden unless turned on.
+- Optional evening reminder for small payments, light and dark mode, a short guided tour, XP that unlocks features.`;
 
 const privacy = `## Privacy
 
@@ -30,11 +33,10 @@ const privacy = `## Privacy
 
 const roadmap = `## Planned (not shipped yet)
 
-- Play Store launch after a two-week test with friends.
-- Quick add by voice, including Hinglish ("doodh wale ko 600 diye").
+${site.launched ? "" : "- Play Store launch after a two-week test with friends.\n"}- Quick add by voice, including Hinglish ("doodh wale ko 600 diye").
 - Ask questions about spending, answered from totals and categories only.
 - iPhone support through a Shortcuts automation (iPhones don't let apps read SMS).
-- Monthly report saved automatically, and opt-in backup.`;
+- Opt-in encrypted backup.`;
 
 export function llmsTxt() {
   return `# ${site.fullName}
@@ -67,7 +69,7 @@ ${guides.map((g) => `- [${g.title}](${site.url}/guides/${g.slug}): ${g.descripti
 ## Key facts
 
 - Platform: Android (iPhone planned). Price: free. Country: India (UPI).
-- Status: launching soon on the Play Store; not available to download yet.
+- Status: ${site.launched ? `available on the Play Store: ${site.playUrl}` : "launching soon on the Play Store; not available to download yet"}.
 - Data: payments stay on the phone; no account; optional anonymous usage stats.
 `;
 }

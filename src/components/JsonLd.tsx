@@ -34,7 +34,8 @@ export function JsonLd() {
         offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
         license: `${site.repo}/blob/main/LICENSE`,
         codeRepository: site.repo,
-        sameAs: [site.repo],
+        sameAs: site.launched ? [site.repo, site.playUrl] : [site.repo],
+        ...(site.launched && { installUrl: site.playUrl, downloadUrl: site.playUrl }),
         countriesSupported: "IN",
         featureList: [
           "Logs UPI payments automatically from bank SMS",
@@ -42,6 +43,7 @@ export function JsonLd() {
           "Sorts payments into categories and learns from corrections",
           "Budgets and months that start on your salary day",
           "Insights by week, month and year",
+          "Weekly, monthly and yearly recaps to share",
           "Export to Excel and PDF",
           "Works offline; data stays on the phone",
         ],
