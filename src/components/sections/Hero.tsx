@@ -6,7 +6,9 @@ import { CityStrip } from "@/components/art/CityStrip";
 import { SunMoon } from "@/components/art/scenery";
 import { ease, GetSavvo, TextLink } from "@/components/ui";
 import { december, sentence, TODAY } from "@/lib/city";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { introDelay } from "@/lib/intro";
+import { STAGE } from "@/lib/stage";
 import { HeroDemo } from "./HeroDemo";
 
 /** Arrives on load, a little later for each item. */
@@ -26,9 +28,10 @@ function In({ children, delay = 0, className }: { children: ReactNode; delay?: n
 
 /**
  * The app's Home as a landscape: a month of spending as a city, one building a day, with the phone logging payments
- * in front of it. Point at a building and the street says what that day was.
+ * in front of it. Point at a building and the street says what that day was; on phones, scrolling walks through them.
  */
 export function Hero() {
+  const root = useRef<HTMLElement>(null);
   const city = useRef<HTMLDivElement>(null);
   const [picked, setPicked] = useState<number | null>(null);
 
@@ -38,12 +41,41 @@ export function Hero() {
     setPicked(Math.min(december.length - 1, Math.max(0, i)));
   };
 
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(STAGE, () => {
+        ScrollTrigger.create({
+          trigger: city.current,
+          start: "bottom bottom",
+          end: "top 22%",
+          onUpdate: ({ progress: p }) =>
+            setPicked(p < 0.05 || p > 0.86 ? null : Math.round(((p - 0.05) / 0.81) * TODAY)),
+        });
+        // The words stay behind a little and make room for the phone.
+        gsap.to("[data-words]", {
+          y: 110,
+          opacity: 0,
+          ease: "none",
+          scrollTrigger: {
+            trigger: root.current,
+            start: "top top",
+            end: () => `+=${innerHeight * 0.75}`,
+            scrub: true,
+          },
+        });
+        return () => setPicked(null);
+      });
+    },
+    { scope: root },
+  );
+
   // Low at both ends of the month, high in the middle; always between the headline and the phone.
   const at = picked === null ? null : (picked + 0.5) / december.length;
   return (
-    <section id="top" className="relative overflow-hidden bg-sky text-onsky lg:h-[100svh] lg:min-h-[680px]">
+    <section ref={root} id="top" className="relative overflow-hidden bg-sky text-onsky lg:h-[100svh] lg:min-h-[680px]">
       <div className="wrap relative z-20 pt-[104px] lg:pt-[clamp(108px,16.5svh,230px)]">
-        <div>
+        <div data-words>
           <In>
             <h1 className="display text-[clamp(46px,min(6.4vw,12.4svh),114px)] max-lg:text-[clamp(40px,12.6vw,92px)]">
               Every payment,
@@ -65,12 +97,14 @@ export function Hero() {
 
       <div className="relative mt-12 h-[600px] lg:static lg:mt-0 lg:h-auto">
         <div
-          className="pointer-events-none absolute z-0 size-[clamp(48px,5.6vw,92px)] -translate-x-1/2 transition-[left,top] duration-500 ease-[var(--ease-out-cubic)] max-lg:!top-[6%] max-lg:!left-[86%]"
-          style={
-            at === null
-              ? { left: "59.5%", top: "24%" }
-              : { left: `${58 + at * 3}%`, top: `${29 - Math.sin(Math.PI * at) * 13}%` }
-          }
+          className="pointer-events-none absolute z-0 size-[clamp(48px,5.6vw,92px)] -translate-x-1/2 transition-[left,top] duration-500 ease-[var(--ease-out-cubic)] max-lg:!top-[var(--sun-y)] max-lg:!left-[var(--sun-x)]"
+          style={{
+            left: at === null ? "59.5%" : `${58 + at * 3}%`,
+            top: at === null ? "24%" : `${29 - Math.sin(Math.PI * at) * 13}%`,
+            // On phones it crosses behind the phone, from one side to the other.
+            ["--sun-x" as string]: `${at === null ? 86 : 10 + at * 82}%`,
+            ["--sun-y" as string]: `${at === null ? 6 : 12 - Math.sin(Math.PI * at) * 16}%`,
+          }}
           aria-hidden
         >
           <SunMoon className="size-full" />
