@@ -42,13 +42,11 @@ export function LegalPage({
   return (
     <>
       <Nav />
-      <main className="bg-paper pt-32 pb-24 sm:pt-36">
-        <article className="legal mx-auto max-w-3xl px-5">
-          <h1 className="text-[36px] leading-[1.08] font-extrabold tracking-[-0.025em] text-heading sm:text-[48px]">
-            {title}
-          </h1>
-          {updated && <p className="mt-3 text-[14px] text-ink2">Last updated {longDate(updated)}</p>}
-          <div className="legal-lead mt-6">{lead}</div>
+      <main className="bg-page pt-32 pb-28 lg:pt-44 lg:pb-40">
+        <article className="legal mx-auto max-w-[760px] px-5">
+          <h1 className="display text-[clamp(42px,5vw,68px)]">{title}</h1>
+          {updated && <p className="!mt-4 !text-[16px] text-ink2">Last updated {longDate(updated)}</p>}
+          <div className="legal-lead mt-7">{lead}</div>
           {children}
         </article>
       </main>

@@ -63,8 +63,9 @@ export function GuidePage({ guide, lead, children }: { guide: Guide; lead: React
       <p>
         {site.name} is a free, ad-free UPI expense tracker for Android. It logs payments from your bank SMS and
         payment-app alerts, sorts them into categories and keeps everything on your phone. It&apos;s{" "}
-        <a href={site.repo}>open source</a> and launching soon on the Play Store. <Link href="/">See how it works</Link>
-        , or read the other <Link href="/guides">guides</Link>.
+        <a href={site.repo}>open source</a> and{" "}
+        {site.launched ? <a href={site.playUrl}>on Google Play</a> : "launching soon on the Play Store"}.{" "}
+        <Link href="/">See how it works</Link>, or read the other <Link href="/guides">guides</Link>.
       </p>
     </LegalPage>
   );

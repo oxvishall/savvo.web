@@ -22,7 +22,7 @@ export default function GuidesPage() {
             <Link href={`/guides/${g.slug}`}>{g.title}</Link>
           </h2>
           <p>{g.description}</p>
-          <p className="text-[14px]">{longDate(g.updated)}</p>
+          <p className="!mt-2 !text-[16px] text-ink2">{longDate(g.updated)}</p>
         </section>
       ))}
     </LegalPage>
