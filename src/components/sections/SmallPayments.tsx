@@ -9,12 +9,14 @@ import {
   Cloud,
   Envelope,
   PostBox,
+  SunMoon,
   sceneColors as c,
   Tank,
   Tree,
 } from "@/components/art/scenery";
 import { ease } from "@/components/ui";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { STAGE } from "@/lib/stage";
 
 const come = (delay: number, from: { x?: number; y?: number }) => ({
   initial: { opacity: 0, ...from },
@@ -150,7 +152,7 @@ const stops: { title: string; body: string; street: string; art: ReactNode }[] =
 
 /**
  * The payments other trackers miss, as one street. On wide screens the section pins and scrolling walks along it,
- * the far city moving slower behind; on phones the stops stack.
+ * the far city moving slower behind; on phones the same walk fits the screen, one stop at a time.
  */
 export function SmallPayments() {
   const root = useRef<HTMLElement>(null);
@@ -178,6 +180,28 @@ export function SmallPayments() {
           .to(el, { x: () => -distance() }, 0)
           .to(far.current, { x: () => -distance() * 0.4 }, 0);
       });
+      mm.add(STAGE, () => {
+        const el = street.current!;
+        const distance = () => el.offsetWidth - root.current!.offsetWidth;
+        gsap
+          .timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: {
+              trigger: root.current,
+              start: "top top",
+              end: "bottom bottom",
+              scrub: 0.25,
+              invalidateOnRefresh: true,
+            },
+          })
+          .to(el, { x: () => -distance() }, 0)
+          .to(far.current, { x: () => -distance() * 0.35 }, 0)
+          .fromTo("[data-walked]", { scaleX: 0 }, { scaleX: 1 }, 0)
+          // The day goes by on the way: up to noon and down again.
+          .to("[data-sun]", { x: () => root.current!.offsetWidth * 0.66 }, 0)
+          .to("[data-sun]", { y: () => -innerHeight * 0.08, duration: 0.25, ease: "sine.out" }, 0)
+          .to("[data-sun]", { y: 0, duration: 0.25, ease: "sine.in" }, 0.25);
+      });
     },
     { scope: root },
   );
@@ -185,55 +209,79 @@ export function SmallPayments() {
   return (
     <section
       ref={root}
-      className="scene peach relative overflow-hidden motion-reduce:lg:overflow-x-auto lg:h-[100svh] lg:min-h-[640px]"
+      className="scene peach relative overflow-hidden motion-reduce:lg:overflow-x-auto lg:h-[100svh] lg:min-h-[640px] stage:h-[calc(100lvh+390vw)] stage:overflow-visible"
       aria-labelledby="small-title"
     >
-      <svg
-        ref={far}
-        viewBox="0 0 2400 210"
-        className="absolute bottom-16 left-0 hidden h-[24svh] w-auto max-w-none lg:block"
-        aria-hidden
-      >
-        {[
-          90, 140, 110, 176, 128, 82, 150, 196, 134, 100, 164, 118, 146, 88, 180, 132, 104, 158, 122, 94, 170, 126, 140,
-          98,
-        ].map((h, i) => (
-          <rect key={i} x={i * 100} y={210 - h} width="97" height={h} fill={c.far} />
-        ))}
-      </svg>
+      <div className="lg:h-full stage:sticky stage:top-0 stage:h-lvh stage:overflow-clip">
+        <span
+          data-sun
+          className="absolute top-[47%] left-[9vw] hidden size-[16vw] max-w-[110px] max-h-[110px] stage:block"
+          aria-hidden
+        >
+          <SunMoon className="size-full" />
+        </span>
+        <svg
+          ref={far}
+          viewBox="0 0 2400 210"
+          className="absolute bottom-16 left-0 hidden h-[24svh] w-auto max-w-none lg:block stage:bottom-[calc(60px+var(--bar))] stage:block stage:h-[32svh]"
+          aria-hidden
+        >
+          {[
+            90, 140, 110, 176, 128, 82, 150, 196, 134, 100, 164, 118, 146, 88, 180, 132, 104, 158, 122, 94, 170, 126,
+            140, 98,
+          ].map((h, i) => (
+            <rect key={i} x={i * 100} y={210 - h} width="97" height={h} fill={c.far} />
+          ))}
+        </svg>
 
-      <div ref={street} className="relative lg:flex lg:h-full lg:w-max lg:pr-[6vw]">
-        <div className="wrap flex flex-col justify-center pt-20 lg:mx-0 lg:w-[46vw] lg:max-w-none lg:pt-0 lg:pr-[4vw] lg:pb-[16svh] lg:pl-[max(var(--edge),calc((100vw-1520px)/2+var(--edge)))]">
-          <h2 id="small-title" className="display h2">
-            The small payments count too
-          </h2>
-          <p className="lead mt-5 max-w-[27em] text-[var(--s-ink2)]">
-            Chai, autos and snacks are where a month quietly goes. They’re also what most trackers miss.
-          </p>
-        </div>
-
-        {stops.map((s) => (
-          <article key={s.title} className="flex flex-col pt-14 lg:h-full lg:w-[clamp(540px,46vw,800px)] lg:pt-[14svh]">
-            <div className="max-lg:wrap lg:px-6">
-              <h3 className="display h3">{s.title}</h3>
-              <p className="mt-2.5 max-w-[30em] text-[17px] leading-[1.5] text-[var(--s-ink2)]">{s.body}</p>
-            </div>
-            <div className="mt-auto pt-6 max-lg:mx-auto max-lg:w-full max-lg:max-w-[520px] max-lg:px-3 lg:px-2">
-              <svg
-                viewBox="0 0 460 270"
-                className="block w-full lg:max-h-[50svh] overflow-visible"
-                preserveAspectRatio="xMidYMax meet"
-                aria-hidden
-              >
-                {s.art}
-              </svg>
-            </div>
-            <p className="z-10 flex h-14 shrink-0 items-center justify-center bg-[var(--s-deep)] px-6 text-center text-[15px] font-medium text-[#ffe9a0] lg:h-16 lg:text-[17px]">
-              {s.street}
+        <div
+          ref={street}
+          className="relative lg:flex lg:h-full lg:w-max lg:pr-[6vw] stage:flex stage:h-full stage:w-max"
+        >
+          <div className="wrap flex flex-col justify-center pt-20 stage:w-screen stage:justify-start stage:pt-[13svh] lg:mx-0 lg:w-[46vw] lg:max-w-none lg:pt-0 lg:pr-[4vw] lg:pb-[16svh] lg:pl-[max(var(--edge),calc((100vw-1520px)/2+var(--edge)))]">
+            <h2 id="small-title" className="display h2">
+              The small payments count too
+            </h2>
+            <p className="lead mt-5 max-w-[27em] text-[var(--s-ink2)]">
+              Chai, autos and snacks are where a month quietly goes. They’re also what most trackers miss.
             </p>
-          </article>
-        ))}
-        <span className="absolute inset-x-0 bottom-0 hidden h-16 bg-[var(--s-deep)] lg:block" aria-hidden />
+          </div>
+
+          {stops.map((s) => (
+            <article
+              key={s.title}
+              className="flex flex-col pt-14 lg:h-full lg:w-[clamp(540px,46vw,800px)] lg:pt-[14svh] stage:h-full stage:w-screen stage:pt-[clamp(56px,11svh,92px)]"
+            >
+              <div className="max-lg:wrap lg:px-6">
+                <h3 className="display h3">{s.title}</h3>
+                <p className="mt-2.5 max-w-[30em] text-[17px] leading-[1.5] text-[var(--s-ink2)]">{s.body}</p>
+              </div>
+              <div className="mt-auto pt-6 max-lg:mx-auto max-lg:w-full max-lg:max-w-[520px] max-lg:px-3 lg:px-2">
+                <svg
+                  viewBox="0 0 460 270"
+                  className="block w-full lg:max-h-[50svh] overflow-visible"
+                  preserveAspectRatio="xMidYMax meet"
+                  aria-hidden
+                >
+                  {s.art}
+                </svg>
+              </div>
+              <p className="z-10 flex h-14 shrink-0 items-center justify-center bg-[var(--s-deep)] px-6 text-center text-[15px] font-medium text-[#ffe9a0] lg:h-16 lg:text-[17px] stage:h-[calc(60px+var(--bar))] stage:pb-[var(--bar)]">
+                {s.street}
+              </p>
+            </article>
+          ))}
+          <span
+            className="absolute inset-x-0 bottom-0 hidden h-16 bg-[var(--s-deep)] lg:block stage:block stage:h-[calc(60px+var(--bar))]"
+            aria-hidden
+          />
+        </div>
+        {/* How far along the street you are, as its kerb. */}
+        <span
+          data-walked
+          className="absolute inset-x-0 bottom-[calc(57px+var(--bar))] z-20 hidden h-[3px] origin-left bg-[#ffe9a0] stage:block"
+          aria-hidden
+        />
       </div>
     </section>
   );
