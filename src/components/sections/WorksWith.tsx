@@ -1,7 +1,7 @@
-import { Reveal } from "@/components/ui";
+import { Fragment } from "react";
 
 // Kept in step with the app: SMS formats with tests in sms_parser_test.dart, and payment_apps.dart.
-const banks = ["HDFC Bank", "SBI", "ICICI Bank", "Axis Bank", "SBI Card", "Paytm", "+ a generic reader for other banks"];
+const banks = ["HDFC Bank", "SBI", "ICICI Bank", "Axis Bank", "SBI Card", "Paytm", "and many other banks"];
 const apps = [
   "Google Pay",
   "PhonePe",
@@ -21,54 +21,67 @@ const apps = [
   "Kotak",
 ];
 
-/** One endless strip of names; the list is repeated once so the loop is seamless. */
-function Row({ items, reverse = false, label }: { items: string[]; reverse?: boolean; label: string }) {
+/** One endless line of names, a little building between each two; repeated once so the loop has no seam. */
+function Strip({
+  items,
+  label,
+  reverse = false,
+  seconds,
+}: {
+  items: string[];
+  label: string;
+  reverse?: boolean;
+  seconds: number;
+}) {
   return (
-    <div className="marquee-wrap overflow-hidden py-1.5 [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
+    <div className="marquee-wrap overflow-hidden border-b border-rule py-5 lg:py-7">
       <ul
-        className={`marquee flex w-max gap-3 px-1.5 ${reverse ? "marquee-reverse" : ""}`}
-        style={{ ["--marquee-duration" as string]: `${items.length * 3.2}s` }}
+        className={`marquee flex w-max items-center ${reverse ? "marquee-reverse" : ""}`}
+        style={{ ["--marquee-duration" as string]: `${seconds}s` }}
         aria-label={label}
       >
-        {[...items, ...items].map((name, i) => {
-          const copy = i >= items.length;
-          return (
-            <li
-              key={i}
-              data-copy={copy || undefined}
-              aria-hidden={copy || undefined}
-              className="flex items-center gap-2.5 rounded-full bg-surface py-2 pr-5 pl-2 text-[15px] font-medium whitespace-nowrap text-heading ring-1 ring-line"
-            >
-              <span className="grid size-7 place-items-center rounded-full bg-mint/40 text-[12px] font-bold text-accent" aria-hidden>
-                {name.replace(/^\+ /, "").charAt(0).toUpperCase()}
-              </span>
-              {name}
-            </li>
-          );
-        })}
+        {[0, 1].map((copy) => (
+          <Fragment key={copy}>
+            {items.map((name, i) => (
+              <li
+                key={name}
+                data-copy={copy || undefined}
+                aria-hidden={copy ? true : undefined}
+                className="flex items-end whitespace-nowrap"
+              >
+                <span className="display text-[clamp(30px,3.7vw,58px)]">{name}</span>
+                <svg viewBox="0 0 34 40" className="mx-[clamp(20px,2.4vw,40px)] h-[clamp(20px,2.2vw,36px)]" aria-hidden>
+                  <rect y={i % 3 === 0 ? 8 : 18} width="16" height="32" fill="var(--color-bld)" />
+                  <rect
+                    x="18"
+                    y={i % 3 === 1 ? 0 : 12}
+                    width="16"
+                    height="40"
+                    fill={i % 2 ? "var(--color-deep)" : "var(--color-bld)"}
+                  />
+                </svg>
+              </li>
+            ))}
+          </Fragment>
+        ))}
       </ul>
     </div>
   );
 }
 
+/** The banks and payment apps Savvo understands, going by. */
 export function WorksWith() {
   return (
-    <section className="bg-paper py-24 sm:py-28">
-      <Reveal className="mx-auto max-w-3xl px-5 text-center">
-        <h2 className="text-[32px] leading-[1.1] font-extrabold tracking-[-0.025em] text-heading sm:text-[44px]">
-          Works with your bank and payment apps
-        </h2>
-      </Reveal>
-      <div className="mt-10 space-y-3">
-        <p className="text-center text-[15px] font-semibold text-ink2">Bank SMS</p>
-        <Row items={banks} label="Bank SMS formats Savvo reads" />
-        <p className="pt-4 text-center text-[15px] font-semibold text-ink2">
-          Payment app alerts
-        </p>
-        <Row items={apps} reverse label="Payment apps whose alerts Savvo can read" />
+    <section className="bg-page pt-20 lg:pt-28" aria-labelledby="works-title">
+      <h2 id="works-title" className="wrap display h2 pb-9 lg:pb-12">
+        Works with your bank and your apps
+      </h2>
+      <div className="border-t border-rule">
+        <Strip items={banks} label="Bank SMS formats Savvo reads" seconds={34} />
+        <Strip items={apps} label="Payment apps whose alerts Savvo can read" reverse seconds={62} />
       </div>
-      <p className="mx-auto mt-8 max-w-xl px-5 text-center text-[12.5px] text-ink2">
-        Names belong to their owners. Savvo isn&apos;t affiliated with or endorsed by any bank or payment app.
+      <p className="wrap pt-4 text-[14px] text-ink2">
+        Names belong to their owners. Savvo isn’t affiliated with or endorsed by any bank or payment app.
       </p>
     </section>
   );
