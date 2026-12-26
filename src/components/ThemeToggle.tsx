@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore, type MouseEvent } from "react";
 
 type Theme = "light" | "dark";
 
@@ -33,12 +33,26 @@ export function ThemeToggle() {
     return () => media.removeEventListener("change", onSystem);
   }, []);
 
-  const toggle = () => {
+  const toggle = (e: MouseEvent<HTMLButtonElement>) => {
     const next: Theme = theme === "dark" ? "light" : "dark";
-    apply(next);
     try {
       localStorage.setItem("theme", next);
     } catch {}
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still || !document.startViewTransition) return apply(next);
+    // The new theme grows out of the button, like the app's.
+    const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
+    const x = left + width / 2;
+    const y = top + height / 2;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document
+      .startViewTransition(() => apply(next))
+      .ready.then(() =>
+        document.documentElement.animate(
+          { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+          { duration: 550, easing: "cubic-bezier(.33,1,.68,1)", pseudoElement: "::view-transition-new(root)" },
+        ),
+      );
   };
 
   const dark = theme === "dark";
@@ -46,17 +60,17 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="grid size-11 place-items-center rounded-full text-heading transition-colors hover:bg-line"
+      className="grid size-11 place-items-center rounded-full"
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.svg
           key={theme}
           viewBox="0 0 24 24"
-          className="size-5"
+          className="size-[22px]"
           fill="none"
           stroke="currentColor"
-          strokeWidth="2"
+          strokeWidth="1.7"
           strokeLinecap="round"
           strokeLinejoin="round"
           initial={{ rotate: -60, opacity: 0, scale: 0.6 }}

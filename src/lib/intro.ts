@@ -1,12 +1,16 @@
-/** How long the launch screen stays before it lifts away. */
-export const INTRO_MS = 1500;
+/** When the loading screen starts to leave, and when it's gone, in ms. */
+export const INTRO_LEAVE_MS = 1750;
+export const INTRO_GONE_MS = 2350;
 
-/** True while this page load shows the launch screen (the head script sets data-intro="seen" on repeat loads). */
+/**
+ * True while this page load shows the loading screen. The head script sets data-intro="seen" on repeat loads;
+ * the loading screen sets "done" when it leaves.
+ */
 export function introPlaying() {
-  return typeof document !== "undefined" && document.documentElement.dataset.intro !== "seen";
+  return typeof document !== "undefined" && !document.documentElement.dataset.intro;
 }
 
-/** Extra delay, in seconds, for entrance animations so they play after the launch screen, not behind it. */
+/** Extra delay, in seconds, so the hero's words arrive as the loading screen leaves, not behind it. */
 export function introDelay() {
-  return introPlaying() ? INTRO_MS / 1000 + 0.1 : 0;
+  return introPlaying() ? INTRO_LEAVE_MS / 1000 + 0.1 : 0;
 }
