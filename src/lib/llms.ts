@@ -16,7 +16,8 @@ const features = `## What it does today
 - Logs payments while the app is closed too, with one quiet notification a few minutes later (optional).
 - Merges the same payment arriving as an SMS and an app alert, so nothing is counted twice; self transfers are left out of totals.
 - 19 built-in categories plus custom ones; correcting a payee once teaches Savvo for good.
-- Quick add in plain words ("200 petrol" becomes ₹200 in Fuel, today) and a home-screen widget.
+- Quick add in plain words ("200 petrol" becomes ₹200 in Fuel, today).
+- A home-screen widget, added from Settings: the month's skyline and total, an eye icon that hides the amount, and one-tap Food, Auto, Groceries and Other buttons that open Quick add. A small version shows today and the last seven days.
 - Months can start on the user's salary day; budgets, Insights and exports follow it.
 - Money in and money out, Insights by week/month/year, export to Excel or PDF.
 - Home shows the month as a skyline: each day a building as tall as what was spent, each window a payment.

@@ -8,6 +8,7 @@ import { ease, Reveal, RupeeFigure } from "@/components/ui";
 import { rupees } from "@/lib/city";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { STAGE } from "@/lib/stage";
+import { HomeWidget } from "./HomeWidget";
 import { TryQuickAdd } from "./TryQuickAdd";
 
 // The same made-up December as the hero.
@@ -169,7 +170,6 @@ const more: [string, string][] = [
   ["An evening reminder", "Any small payments today? You choose the time, or turn it off."],
   ["Money in, kept apart", "Salary and refunds never mix with spending. Transfers to yourself don’t count."],
   ["Excel and PDF", "Last week, this month, a year or your own dates. Made on your phone."],
-  ["A home screen widget", "Tap a category, type the amount, done."],
   ["XP as you go", "Logging payments earns XP, and XP opens new features. It never goes down."],
 ];
 
@@ -265,6 +265,8 @@ export function Features() {
         </Reveal>
         <TryQuickAdd />
       </div>
+
+      <HomeWidget />
 
       <div className="wrap pt-28 lg:pt-44">
         <Reveal>
