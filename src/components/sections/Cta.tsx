@@ -1,39 +1,52 @@
 "use client";
 
+import { useRef } from "react";
+import { CityStrip } from "@/components/art/CityStrip";
 import { Mark } from "@/components/brand/Mark";
-import { AndroidIcon, Button, GitHubIcon } from "@/components/ui";
+import { GetSavvo, Reveal, TextLink } from "@/components/ui";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { site } from "@/lib/site";
 
-/** Closing call to action: launching soon, watch the repo to hear first. */
+/** Morning again: the logo comes up over the city as you reach the end of the page, which stands on the footer. */
 export function Cta() {
+  const root = useRef<HTMLElement>(null);
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          "[data-sun]",
+          { y: "115%" },
+          {
+            y: 0,
+            ease: "none",
+            scrollTrigger: { trigger: root.current, start: "top 60%", end: "bottom 96%", scrub: 0.4 },
+          },
+        );
+      });
+    },
+    { scope: root },
+  );
+
   return (
-    <section className="bg-paper px-3 pb-24 sm:px-5 sm:pb-32">
-      <div className="relative mx-auto max-w-6xl overflow-hidden on-mint rounded-[32px] bg-mint px-6 py-20 text-center sm:px-12 sm:py-24">
-        <div className="relative flex flex-col items-center">
-          <div className="grid size-24 place-items-center rounded-[26px] bg-surface">
-            <Mark size={86} animate />
-          </div>
-          <p className="mt-8 inline-flex items-center gap-2 rounded-full bg-btn px-4 py-1.5 text-[13px] font-semibold text-btn-fg">
-            <AndroidIcon className="size-3.5" /> Google Play · coming soon
-          </p>
-          <h2 className="mt-5 max-w-3xl text-[40px] leading-[1.02] font-extrabold tracking-[-0.03em] text-heading sm:text-[64px]">
-            Be the first to get savvy.
-          </h2>
-          <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-heading/75 sm:text-[19px]">
-            Savvo is launching soon on Android. Watch the repo on GitHub and you&apos;ll know the day it lands.
-          </p>
-          <div className="mt-9 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
-            <Button href={site.releases} external>
-              <AndroidIcon className="size-4" /> Get notified at launch
-            </Button>
-            <Button href={site.repo} external variant="glass">
-              <GitHubIcon className="size-4" /> Star on GitHub
-            </Button>
-          </div>
-          <p className="mt-6 text-[13px] text-heading/60">
-            On GitHub: Watch → Custom → Releases. Free, open source, no account.
-          </p>
+    <section ref={root} className="on-sky relative overflow-hidden bg-sky pt-24 text-onsky lg:pt-32">
+      <Reveal className="wrap flex flex-col items-center text-center">
+        <h2 className="display text-[clamp(46px,7.4vw,124px)]">{site.tagline}</h2>
+        <p className="lead mt-6 max-w-[30em] text-onsky2">
+          {site.launched
+            ? "Free on Android. No ads and no account."
+            : "Free on Android, with no ads and no account. Watch the repo on GitHub and you’ll know the day it’s out."}
+        </p>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-2">
+          <GetSavvo />
+          <TextLink href={site.repo}>See it on GitHub</TextLink>
         </div>
+      </Reveal>
+      <div className="relative mt-14 lg:mt-10">
+        <div data-sun className="mx-auto w-[clamp(120px,14vw,220px)]" aria-hidden>
+          <Mark size={220} className="h-auto w-full" />
+        </div>
+        <CityStrip className="relative -mt-9 lg:-mt-16" />
       </div>
     </section>
   );
