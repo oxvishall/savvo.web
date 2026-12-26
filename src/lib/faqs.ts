@@ -20,7 +20,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Does my data leave my phone?",
-    a: "Your payments and messages don't. They're stored only on your phone, phone backups are turned off for Savvo, and they're never uploaded; they only leave when you export a report yourself. The app sends anonymous usage stats (which screens are used, never amounts or messages), and you can turn that off in Settings.",
+    a: "Your payments and messages don't. They're stored only on your phone, phone backups are turned off for Savvo, and they're never uploaded; they only leave when you export a report or share a card yourself. The app sends anonymous usage stats (which screens are used, never amounts or messages), and you can turn that off in Settings.",
   },
   {
     q: "Why does it need SMS permission?",

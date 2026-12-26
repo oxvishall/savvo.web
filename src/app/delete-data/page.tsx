@@ -52,14 +52,14 @@ export default function DeleteDataPage() {
 
       <h2>Stop Savvo reading new messages</h2>
       <p>
-        Turn off bank SMS, Notification access or Usage access as described on{" "}
+        Turn off bank SMS, payment app alerts or usage access in Savvo&apos;s Settings → Permissions, or as described on{" "}
         <a href="/permissions">Permissions</a>. Payments already logged stay until you delete them.
       </p>
 
-      <h2>Reports you exported</h2>
+      <h2>Reports and cards you sent or saved</h2>
       <p>
-        Excel or PDF reports you exported are separate files. They stay wherever you saved or sent them; delete them
-        there.
+        Excel or PDF reports you exported, and cards you shared or saved to your pictures, are separate files. They
+        stay wherever you saved or sent them; delete them there.
       </p>
 
       <h2>Questions</h2>

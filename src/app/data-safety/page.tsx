@@ -47,7 +47,7 @@ export default function DataSafetyPage() {
           <tbody>
             <tr>
               <td>App activity: app interactions</td>
-              <td>App opens, which tab is shown, and five feature events (no amounts, payees or text)</td>
+              <td>App opens, which tab is shown, and six feature events (no amounts, payees or text)</td>
             </tr>
             <tr>
               <td>Device or other IDs</td>
@@ -61,7 +61,7 @@ export default function DataSafetyPage() {
       <p>
         <strong>None.</strong> Firebase processes usage stats for us as a service provider; it isn&apos;t shared with
         anyone else. There are no advertising or crash-reporting SDKs. Your payments only leave your phone when you
-        export a report and choose where to send it.
+        export a report or share a card, and choose where to send it.
       </p>
 
       <h2>Data processed only on your phone</h2>

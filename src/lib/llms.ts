@@ -13,6 +13,7 @@ const features = `## What it does today
 - Reads payment-app alerts for small payments banks don't text about (Google Pay, PhonePe, Paytm, BHIM, Amazon Pay, CRED, MobiKwik, Freecharge, super.money, Navi and the HDFC, SBI, ICICI, Axis and Kotak bank apps). Alerts that aren't payments are dropped.
 - Asks "Did you pay with Google Pay?" when a payment app was open and nothing was logged (optional Usage access; times only, never the screen).
 - Shows a "Missing amount" card when the bank balance drops more than the logged payments explain. Never adds a payment on its own.
+- Logs payments while the app is closed too, with one quiet notification a few minutes later (optional).
 - Merges the same payment arriving as an SMS and an app alert, so nothing is counted twice; self transfers are left out of totals.
 - 19 built-in categories plus custom ones; correcting a payee once teaches Savvo for good.
 - Quick add in plain words ("200 petrol" becomes ₹200 in Fuel, today) and a home-screen widget.
@@ -24,12 +25,11 @@ const privacy = `## Privacy
 
 - No account, no sign-up. Payments live in an on-device database and are never uploaded.
 - Android and iCloud backups are switched off for Savvo, so history is never copied off the phone silently.
-- SMS, payees and amounts never leave the phone unless the user exports a report. The app sends anonymous usage stats (Firebase Analytics: screens and feature use only), which users can turn off in Settings. No ads, no advertising ID.
+- SMS, payees and amounts never leave the phone unless the user exports a report or shares a card (amounts are hidden on cards unless turned on). The app sends anonymous usage stats (Firebase Analytics: screens and feature use only), which users can turn off in Settings. No ads, no advertising ID.
 - Open source under the ${site.license} license: ${site.repo}`;
 
 const roadmap = `## Planned (not shipped yet)
 
-- Logging while the app is closed, with a notification per payment.
 - Play Store launch after a two-week test with friends.
 - Quick add by voice, including Hinglish ("doodh wale ko 600 diye").
 - Ask questions about spending, answered from totals and categories only.
@@ -54,7 +54,7 @@ Tagline: ${site.tagline}.
 - [Releases](${site.releases}): watch for the launch
 - [Privacy policy](${site.url}/privacy): what the app reads and that it all stays on the phone
 - [Data safety](${site.url}/data-safety): only anonymous usage stats collected; nothing shared
-- [Permissions](${site.url}/permissions): SMS, Notification access and Usage access, and why
+- [Permissions](${site.url}/permissions): SMS, Notification access, Usage access and notifications, and why
 - [Delete your data](${site.url}/delete-data)
 - [Terms of use](${site.url}/terms)
 - [Support](${site.url}/support): ${site.contactEmail}

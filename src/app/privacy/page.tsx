@@ -46,7 +46,13 @@ export default function PrivacyPage() {
           payment came from.
         </li>
         <li>On first setup it reads the last 6 months of bank messages; after that, new ones as they arrive.</li>
-        <li>You can turn bank SMS off in Savvo&apos;s Settings and still add payments by hand.</li>
+        <li>
+          If you let Savvo confirm saved payments, it also notices a new bank message while it&apos;s closed and logs
+          the payment a couple of minutes later. This happens on the phone too.
+        </li>
+        <li>
+          You can turn bank SMS off in <strong>Settings → Permissions</strong> and still add payments by hand.
+        </li>
       </ul>
 
       <h3>Payment app alerts (Notification access, optional)</h3>
@@ -69,6 +75,15 @@ export default function PrivacyPage() {
         <li>Nothing is stored except your &ldquo;No&rdquo; answers, so you aren&apos;t asked twice.</li>
       </ul>
 
+      <h3>Notifications Savvo shows you (optional)</h3>
+      <ul>
+        <li>
+          A quiet note when a payment was saved, an evening reminder about small payments, and a word when a recap is
+          ready. Each has its own switch in <strong>Settings → Notifications</strong>.
+        </li>
+        <li>They are made on your phone. Savvo has no server that sends notifications, and never shows ads in them.</li>
+      </ul>
+
       <h3>What you enter</h3>
       <p>
         Your monthly income, budget, salary day, categories, notes and payments you add yourself, plus app settings
@@ -87,10 +102,21 @@ export default function PrivacyPage() {
 
       <h2>Sharing</h2>
       <p>
-        Savvo doesn&apos;t share your data with anyone. The only way data leaves your phone is when <strong>you</strong>{" "}
-        export a report (Excel or PDF) and pick where to send it with Android&apos;s share sheet; the app or person you
-        send it to then has that copy.
+        Savvo doesn&apos;t share your data with anyone. Your payments only leave the phone when <strong>you</strong>{" "}
+        send something, and the app or person you send it to then has that copy:
       </p>
+      <ul>
+        <li>
+          <strong>A report</strong> (Excel or PDF) you export, sent wherever you choose in Android&apos;s share sheet.
+        </li>
+        <li>
+          <strong>A card</strong> you share or save: a recap of a week, month or year, or something Savvo noticed. It
+          can show categories, percentages, dates and how many payments you made. Amounts are left out unless you turn
+          them on for that recap. Cards never include your messages, account numbers, notes or who you paid, except
+          food delivery apps by name. A saved card goes to your phone&apos;s pictures, where other apps you allow can
+          see it.
+        </li>
+      </ul>
       <p>
         Savvo contains no advertising or crash-reporting SDKs. The only third-party service is Firebase Analytics for
         the anonymous usage stats described below. Google Play installs and updates the app and handles any
@@ -100,8 +126,9 @@ export default function PrivacyPage() {
       <h2>Usage stats</h2>
       <p>
         To learn which features people use, the app sends anonymous usage stats through Google&apos;s Firebase
-        Analytics: when the app is opened, which tab is shown, and five events (finishing setup, turning on bank SMS,
-        adding a payment by hand, unlocking a feature, exporting a report). Firebase adds a random app instance ID,
+        Analytics: when the app is opened, which tab is shown, and six events (finishing setup, turning on bank SMS,
+        adding a payment by hand, unlocking a feature, exporting a report, and sharing or saving a card, with only the
+        kind of card, such as &ldquo;week&rdquo;). Firebase adds a random app instance ID,
         your device model, Android version and approximate location (city or country, worked out from your IP address).
       </p>
       <p>

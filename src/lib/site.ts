@@ -16,9 +16,9 @@ export const site = {
   /** Who makes Savvo (the Play developer). */
   developer: "oxvishall",
   /** Effective date of the privacy policy and terms. */
-  policyUpdated: "2026-12-22",
+  policyUpdated: "2026-12-26",
   /** Last meaningful content change; used by the sitemap. */
-  updated: "2026-12-22",
+  updated: "2026-12-26",
   keywords: [
     "UPI expense tracker",
     "expense tracker",
